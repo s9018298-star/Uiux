@@ -1317,7 +1317,7 @@ textarea.input { resize: vertical; min-height: 72px; }
         <div class="stat-card">
           <div class="stat-label">元件總數</div>
           <div class="stat-row">
-            <div class="stat-num">16</div>
+            <div class="stat-num">24</div>
             <span class="stat-trend up">&#9650; 100%</span>
           </div>
           <div class="stat-spark">
@@ -1690,6 +1690,189 @@ textarea.input { resize: vertical; min-height: 72px; }
         rows.forEach(function(r){ tbody.appendChild(r); });
       });
     });
+  }
+
+  /* ═══ NEW: Stepper ═══ */
+  var stepper = document.getElementById('stepperDemo');
+  if (stepper) {
+    var steps = stepper.querySelectorAll('.step');
+    var stepLabels = ['建立帳號','個人資料','付款方式','完成'];
+    steps.forEach(function(s){
+      s.querySelector('.step-circle').addEventListener('click', function(){
+        var idx = parseInt(s.getAttribute('data-step'));
+        steps.forEach(function(st){
+          var si = parseInt(st.getAttribute('data-step'));
+          st.classList.remove('done','active');
+          var circle = st.querySelector('.step-circle');
+          if (si < idx) { st.classList.add('done'); circle.innerHTML = '&#10003;'; }
+          else if (si === idx) { st.classList.add('active'); circle.textContent = si; }
+          else { circle.textContent = si; }
+        });
+      });
+    });
+  }
+
+  /* ═══ NEW: Segmented Control ═══ */
+  var seg = document.getElementById('segDemo');
+  if (seg) {
+    var segBtns = seg.querySelectorAll('.seg-btn');
+    var indicator = seg.querySelector('.seg-indicator');
+    function updateSeg(idx) {
+      segBtns.forEach(function(b,i){ b.classList.toggle('active', i === idx); });
+      var active = segBtns[idx];
+      indicator.style.width = active.offsetWidth + 'px';
+      indicator.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+    }
+    segBtns.forEach(function(b, i){
+      b.addEventListener('click', function(){ updateSeg(i); });
+    });
+    requestAnimationFrame(function(){ updateSeg(0); });
+    window.addEventListener('resize', function(){ var a = seg.querySelector('.seg-btn.active'); if(a){ var i = Array.prototype.indexOf.call(segBtns, a); updateSeg(i); } });
+  }
+
+  /* ═══ NEW: Star Rating ═══ */
+  var starDemo = document.getElementById('starDemo');
+  if (starDemo) {
+    var stars = starDemo.querySelectorAll('.star-btn');
+    var starText = starDemo.querySelector('.star-text');
+    var currentRating = 0;
+    stars.forEach(function(s){
+      s.addEventListener('click', function(){
+        var val = parseInt(s.getAttribute('data-star'));
+        currentRating = val;
+        stars.forEach(function(st){
+          var sv = parseInt(st.getAttribute('data-star'));
+          st.classList.toggle('filled', sv <= val);
+        });
+        starText.textContent = val + '.0 / 5.0';
+      });
+      s.addEventListener('mouseenter', function(){
+        var val = parseInt(s.getAttribute('data-star'));
+        stars.forEach(function(st){
+          var sv = parseInt(st.getAttribute('data-star'));
+          st.classList.toggle('filled', sv <= val);
+        });
+      });
+    });
+    starDemo.querySelector('.stars').addEventListener('mouseleave', function(){
+      stars.forEach(function(st){
+        var sv = parseInt(st.getAttribute('data-star'));
+        st.classList.toggle('filled', sv <= currentRating);
+      });
+    });
+  }
+
+  /* ═══ NEW: Search Bar ═══ */
+  var searchDemo = document.getElementById('searchDemo');
+  if (searchDemo) {
+    var searchInput = searchDemo.querySelector('input');
+    var searchResults = searchDemo.querySelector('.search-results');
+    var allItems = searchDemo.querySelectorAll('.search-item');
+    searchInput.addEventListener('input', function(){
+      var q = this.value.trim().toLowerCase();
+      if (!q) { searchResults.classList.remove('show'); return; }
+      var any = false;
+      allItems.forEach(function(item){
+        var label = item.getAttribute('data-result').toLowerCase();
+        var show = label.indexOf(q) !== -1;
+        item.style.display = show ? '' : 'none';
+        if (show) any = true;
+      });
+      searchResults.classList.toggle('show', any);
+    });
+    searchInput.addEventListener('blur', function(){ setTimeout(function(){ searchResults.classList.remove('show'); }, 200); });
+    searchInput.addEventListener('focus', function(){ if (this.value.trim()) this.dispatchEvent(new Event('input')); });
+  }
+
+  /* ═══ NEW: Checkbox List ═══ */
+  var checkDemo = document.getElementById('checkDemo');
+  var checkCount = document.getElementById('checkCount');
+  if (checkDemo) {
+    function updateCheckCount(){
+      var total = checkDemo.querySelectorAll('[data-check]').length;
+      var done = checkDemo.querySelectorAll('[data-check].checked').length;
+      checkCount.textContent = '已完成 ' + done + ' / ' + total;
+    }
+    checkDemo.querySelectorAll('[data-check]').forEach(function(item){
+      item.addEventListener('click', function(){
+        item.classList.toggle('checked');
+        updateCheckCount();
+      });
+    });
+  }
+
+  /* ═══ NEW: Command Palette ═══ */
+  var cmdBackdrop = document.getElementById('cmdBackdrop');
+  var cmdPanel = document.getElementById('cmdPanel');
+  var cmdOpen = document.getElementById('cmdOpen');
+  if (cmdBackdrop && cmdPanel && cmdOpen) {
+    function openCmd(){ cmdBackdrop.classList.add('open'); cmdPanel.querySelector('.cmd-search').value = ''; cmdPanel.querySelector('.cmd-search').focus(); cmdPanel.querySelectorAll('.cmd-item').forEach(function(i){ i.style.display = ''; }); }
+    function closeCmd(){ cmdBackdrop.classList.remove('open'); }
+    cmdOpen.addEventListener('click', openCmd);
+    cmdBackdrop.addEventListener('click', closeCmd);
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && cmdBackdrop.classList.contains('open')) closeCmd();
+    });
+    var cmdSearch = cmdPanel.querySelector('.cmd-search');
+    var cmdItems = cmdPanel.querySelectorAll('.cmd-item');
+    cmdSearch.addEventListener('input', function(){
+      var q = this.value.trim().toLowerCase();
+      cmdItems.forEach(function(item){
+        var txt = item.textContent.toLowerCase();
+        item.style.display = txt.indexOf(q) !== -1 ? '' : 'none';
+      });
+    });
+    cmdItems.forEach(function(item){
+      item.addEventListener('click', function(){ closeCmd(); });
+    });
+  }
+
+  /* ═══ NEW: Calendar ═══ */
+  var calGrid = document.getElementById('calGrid');
+  var calTitle = document.getElementById('calTitle');
+  if (calGrid && calTitle) {
+    var now = new Date();
+    var calYear = now.getFullYear();
+    var calMonth = now.getMonth();
+    var selectedDay = null;
+    var monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+    var dowNames = ['日','一','二','三','四','五','六'];
+    function renderCal(){
+      calTitle.textContent = calYear + ' 年 ' + monthNames[calMonth];
+      calGrid.innerHTML = '';
+      dowNames.forEach(function(d){
+        var el = document.createElement('div');
+        el.className = 'cal-dow';
+        el.textContent = d;
+        calGrid.appendChild(el);
+      });
+      var first = new Date(calYear, calMonth, 1).getDay();
+      var days = new Date(calYear, calMonth + 1, 0).getDate();
+      for (var i = 0; i < first; i++){
+        var empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        calGrid.appendChild(empty);
+      }
+      var todayD = now.getDate(), todayM = now.getMonth(), todayY = now.getFullYear();
+      for (var d = 1; d <= days; d++){
+        var dayEl = document.createElement('div');
+        dayEl.className = 'cal-day';
+        dayEl.textContent = d;
+        if (d === todayD && calMonth === todayM && calYear === todayY) dayEl.classList.add('today');
+        if (d === selectedDay && calMonth === now.getMonth() && calYear === now.getFullYear()) dayEl.classList.add('selected');
+        (function(dd){
+          dayEl.addEventListener('click', function(){
+            calGrid.querySelectorAll('.cal-day.selected').forEach(function(s){ s.classList.remove('selected'); });
+            if (selectedDay === dd) { selectedDay = null; }
+            else { selectedDay = dd; this.classList.add('selected'); }
+          });
+        })(d);
+        calGrid.appendChild(dayEl);
+      }
+    }
+    document.getElementById('calPrev').addEventListener('click', function(){ calMonth--; if(calMonth < 0){ calMonth = 11; calYear--; } renderCal(); });
+    document.getElementById('calNext').addEventListener('click', function(){ calMonth++; if(calMonth > 11){ calMonth = 0; calYear++; } renderCal(); });
+    renderCal();
   }
 })();
 </script>
