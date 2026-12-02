@@ -1,0 +1,763 @@
+<title>UIUX360 Gallery</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* ── Tokens ── */
+:root {
+  --bg: #FAFAF8;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F4F4F2;
+  --bg-subtle: #EAEAE6;
+  --fg: #1A1A1E;
+  --fg-2: #52525B;
+  --fg-3: #A1A1AA;
+  --fg-dim: #D4D4D8;
+  --primary: #4F46E5;
+  --primary-h: #4338CA;
+  --primary-fg: #FFFFFF;
+  --primary-m: rgba(79,70,229,0.1);
+  --accent: #EC6547;
+  --accent-h: #DC5539;
+  --accent-fg: #FFFFFF;
+  --success: #16A34A;
+  --success-m: rgba(22,163,74,0.1);
+  --warning: #D97706;
+  --warning-m: rgba(217,119,6,0.1);
+  --error: #DC2626;
+  --error-m: rgba(220,38,38,0.1);
+  --border: #E4E4E7;
+  --border-h: #D4D4D8;
+  --ring: rgba(79,70,229,0.35);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.04);
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-full: 9999px;
+  --ease: cubic-bezier(0.16,1,0.3,1);
+  --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 300ms;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #09090B; --bg-surface: #18181B; --bg-muted: #27272A; --bg-subtle: #3F3F46;
+    --fg: #FAFAFA; --fg-2: #A1A1AA; --fg-3: #71717A; --fg-dim: #3F3F46;
+    --primary: #6366F1; --primary-h: #818CF8; --primary-m: rgba(99,102,241,0.15);
+    --accent: #F0806C; --accent-h: #F4998A;
+    --success: #22C55E; --success-m: rgba(34,197,94,0.15);
+    --warning: #F59E0B; --warning-m: rgba(245,158,11,0.15);
+    --error: #EF4444; --error-m: rgba(239,68,68,0.15);
+    --border: #27272A; --border-h: #3F3F46;
+    --ring: rgba(99,102,241,0.4);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 4px 8px rgba(0,0,0,0.3);
+    --shadow-lg: 0 10px 20px rgba(0,0,0,0.3); --shadow-xl: 0 20px 30px rgba(0,0,0,0.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #09090B; --bg-surface: #18181B; --bg-muted: #27272A; --bg-subtle: #3F3F46;
+  --fg: #FAFAFA; --fg-2: #A1A1AA; --fg-3: #71717A; --fg-dim: #3F3F46;
+  --primary: #6366F1; --primary-h: #818CF8; --primary-m: rgba(99,102,241,0.15);
+  --accent: #F0806C; --accent-h: #F4998A;
+  --success: #22C55E; --success-m: rgba(34,197,94,0.15);
+  --warning: #F59E0B; --warning-m: rgba(245,158,11,0.15);
+  --error: #EF4444; --error-m: rgba(239,68,68,0.15);
+  --border: #27272A; --border-h: #3F3F46;
+  --ring: rgba(99,102,241,0.4);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 4px 8px rgba(0,0,0,0.3);
+  --shadow-lg: 0 10px 20px rgba(0,0,0,0.3); --shadow-xl: 0 20px 30px rgba(0,0,0,0.4);
+  color-scheme: dark;
+}
+
+/* ── Base ── */
+*,*::before,*::after{box-sizing:border-box}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 880px; margin: 0 auto; }
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.header-left h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.header-left h1 .num { color: var(--primary); }
+.header-left p {
+  font-size: 0.8rem;
+  color: var(--fg-3);
+  margin-top: 2px;
+}
+.theme-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+  flex-shrink: 0;
+}
+.theme-btn:hover { border-color: var(--border-h); background: var(--bg-muted); }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-btn .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .icon-moon { display: block; }
+
+/* ── Bento Grid ── */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .bento { grid-template-columns: 1fr; }
+  .bento .span-2 { grid-column: span 1; }
+}
+.span-2 { grid-column: span 2; }
+
+/* ── Component Card ── */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 1.5rem;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  overflow: hidden;
+}
+.card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary), 0 0 30px var(--primary-m);
+}
+.card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-bottom: 1rem;
+}
+.card-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.card-demo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+/* ── Button ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 9px 18px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  white-space: nowrap;
+  user-select: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+
+.btn-primary { background: var(--primary); color: var(--primary-fg); }
+.btn-primary:hover { background: var(--primary-h); }
+
+.btn-secondary { background: var(--bg-muted); color: var(--fg); border-color: var(--border); }
+.btn-secondary:hover { background: var(--bg-subtle); border-color: var(--border-h); }
+
+.btn-outline { background: transparent; color: var(--fg); border-color: var(--border); }
+.btn-outline:hover { background: var(--bg-muted); border-color: var(--border-h); }
+
+.btn-ghost { background: transparent; color: var(--fg-2); }
+.btn-ghost:hover { background: var(--bg-muted); color: var(--fg); }
+
+.btn-destructive { background: var(--error); color: #fff; }
+.btn-destructive:hover { background: #B91C1C; }
+
+.btn:disabled, .btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.btn .spinner {
+  width: 14px; height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Input ── */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.input-wrap svg {
+  position: absolute;
+  left: 12px;
+  width: 16px; height: 16px;
+  color: var(--fg-3);
+  pointer-events: none;
+}
+.input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  outline: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.input::placeholder { color: var(--fg-3); }
+.input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
+.input-icon { padding-left: 36px; }
+.input-error { border-color: var(--error); }
+.input-error:focus { border-color: var(--error); box-shadow: 0 0 0 3px rgba(220,38,38,0.2); }
+.error-msg { font-size: 0.75rem; color: var(--error); margin-top: 4px; }
+textarea.input { resize: vertical; min-height: 72px; }
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: var(--r-full);
+  white-space: nowrap;
+  line-height: 1;
+}
+.badge-sm { font-size: 0.65rem; padding: 3px 8px; }
+.badge-md { font-size: 0.75rem; padding: 4px 10px; }
+.badge-default { background: var(--bg-muted); color: var(--fg-2); }
+.badge-success { background: var(--success-m); color: var(--success); }
+.badge-warning { background: var(--warning-m); color: var(--warning); }
+.badge-error { background: var(--error-m); color: var(--error); }
+.badge-outline { background: transparent; color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--border); }
+
+/* ── Avatar ── */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--primary-fg);
+  background: var(--primary);
+  flex-shrink: 0;
+  user-select: none;
+  line-height: 1;
+}
+.avatar-sm { width: 28px; height: 28px; font-size: 0.65rem; }
+.avatar-md { width: 36px; height: 36px; font-size: 0.75rem; }
+.avatar-lg { width: 48px; height: 48px; font-size: 1rem; }
+.avatar-group { display: flex; }
+.avatar-group .avatar {
+  border: 2px solid var(--bg-surface);
+  margin-left: -8px;
+}
+.avatar-group .avatar:first-child { margin-left: 0; }
+.av-coral { background: var(--accent); }
+.av-green { background: var(--success); }
+.av-amber { background: var(--warning); }
+
+/* ── Toggle ── */
+.toggle {
+  position: relative;
+  width: 44px; height: 24px;
+  border-radius: var(--r-full);
+  background: var(--bg-subtle);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--dur) var(--ease);
+  flex-shrink: 0;
+}
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+.toggle[aria-checked="true"] { background: var(--primary); }
+.toggle[aria-checked="true"]::after { transform: translateX(20px); }
+.toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+.toggle-label { font-size: 0.8125rem; color: var(--fg); }
+.toggle-hint { font-size: 0.75rem; color: var(--fg-3); }
+
+/* ── Tooltip ── */
+.tip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.tip-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--fg-2);
+  cursor: default;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease);
+}
+.tip-trigger:hover { background: var(--bg-muted); }
+.tip-bubble {
+  position: absolute;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--fg);
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms var(--ease), transform 150ms var(--ease);
+  z-index: 10;
+}
+.tip-top .tip-bubble { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px); }
+.tip-bottom .tip-bubble { top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(-4px); }
+.tip-left .tip-bubble { right: calc(100% + 8px); top: 50%; transform: translateY(-50%) translateX(4px); }
+.tip-right .tip-bubble { left: calc(100% + 8px); top: 50%; transform: translateY(-50%) translateX(-4px); }
+
+.tip-wrap:hover .tip-bubble { opacity: 1; }
+.tip-top:hover .tip-bubble { transform: translateX(-50%) translateY(0); }
+.tip-bottom:hover .tip-bubble { transform: translateX(-50%) translateY(0); }
+.tip-left:hover .tip-bubble { transform: translateY(-50%) translateX(0); }
+.tip-right:hover .tip-bubble { transform: translateY(-50%) translateX(0); }
+
+/* ── Showcase Card (image placeholder) ── */
+.demo-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  width: 100%;
+  max-width: 240px;
+}
+.demo-card-img {
+  height: 90px;
+  background: linear-gradient(135deg, var(--primary-m) 0%, var(--accent) 50%, var(--primary) 100%);
+  opacity: 0.85;
+}
+.demo-card-body { padding: 12px; }
+.demo-card-title { font-size: 0.8125rem; font-weight: 600; margin-bottom: 2px; }
+.demo-card-text { font-size: 0.75rem; color: var(--fg-3); line-height: 1.4; }
+.demo-card-plain {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  max-width: 240px;
+  width: 100%;
+}
+.demo-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--fg-3);
+}
+.cards-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── Modal ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+.modal-panel {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -48%);
+  width: min(420px, calc(100% - 32px));
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-xl);
+  z-index: 201;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+}
+.modal-backdrop.open + .modal-panel,
+.modal-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 0;
+}
+.modal-header h3 { font-size: 1rem; font-weight: 700; }
+.modal-close {
+  display: flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: transparent;
+  color: var(--fg-3);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.modal-close:hover { background: var(--bg-muted); color: var(--fg); }
+.modal-close svg { width: 16px; height: 16px; }
+.modal-body {
+  padding: 16px 20px;
+  font-size: 0.85rem;
+  color: var(--fg-2);
+  line-height: 1.6;
+}
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 20px 20px;
+}
+
+/* ── Footer ── */
+.page-footer {
+  text-align: center;
+  padding: 2.5rem 0;
+  font-size: 0.75rem;
+  color: var(--fg-3);
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+.page-footer strong { color: var(--fg-2); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+
+<div class="wrap">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <h1>UIUX<span class="num">360</span></h1>
+      <p>Component Gallery &mdash; Phase 1</p>
+    </div>
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
+
+  <!-- Bento Grid -->
+  <div class="bento">
+
+    <!-- 1. Button -->
+    <div class="card span-2">
+      <div class="card-label">Button</div>
+      <div class="card-demo">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-outline">Outline</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-destructive">Delete</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+        <button class="btn btn-primary" aria-disabled="true"><span class="spinner"></span> Saving</button>
+      </div>
+    </div>
+
+    <!-- 4. Badge -->
+    <div class="card">
+      <div class="card-label">Badge</div>
+      <div class="card-demo" style="flex-direction:column; align-items:flex-start;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge badge-md badge-default">Default</span>
+          <span class="badge badge-md badge-success">Success</span>
+          <span class="badge badge-md badge-warning">Warning</span>
+          <span class="badge badge-md badge-error">Error</span>
+          <span class="badge badge-md badge-outline">Outline</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+          <span class="badge badge-sm badge-default">Small</span>
+          <span class="badge badge-sm badge-success">v2.1</span>
+          <span class="badge badge-sm badge-error">Bug</span>
+          <span class="badge badge-sm badge-outline">Draft</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Avatar -->
+    <div class="card">
+      <div class="card-label">Avatar</div>
+      <div class="card-demo" style="flex-direction:column; align-items:flex-start; gap:14px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="avatar avatar-sm">S</div>
+          <div class="avatar avatar-md av-coral">M</div>
+          <div class="avatar avatar-lg av-green">L</div>
+        </div>
+        <div class="avatar-group">
+          <div class="avatar avatar-md">JL</div>
+          <div class="avatar avatar-md av-coral">AK</div>
+          <div class="avatar avatar-md av-green">RB</div>
+          <div class="avatar avatar-md av-amber">YC</div>
+          <div class="avatar avatar-md badge-default" style="background:var(--bg-muted);color:var(--fg-3);font-size:0.65rem;">+3</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Input -->
+    <div class="card span-2">
+      <div class="card-label">Input</div>
+      <div class="card-demo-col">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <input class="input" type="text" placeholder="Enter your name" id="nameInput">
+          </div>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="input input-icon" type="text" placeholder="Search components...">
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <input class="input input-error" type="email" value="invalid-email" id="emailInput">
+            <div class="error-msg">Please enter a valid email address</div>
+          </div>
+          <div>
+            <textarea class="input" placeholder="Describe the component you need..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Toggle -->
+    <div class="card">
+      <div class="card-label">Toggle</div>
+      <div class="card-demo" style="flex-direction:column; align-items:stretch;">
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Dark mode</div>
+            <div class="toggle-hint">Switch interface theme</div>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" data-toggle></button>
+        </div>
+        <div class="toggle-row" style="border-top:1px solid var(--border); padding-top:12px;">
+          <div>
+            <div class="toggle-label">Notifications</div>
+            <div class="toggle-hint">Receive design updates</div>
+          </div>
+          <button class="toggle" role="switch" aria-checked="true" data-toggle></button>
+        </div>
+        <div class="toggle-row" style="border-top:1px solid var(--border); padding-top:12px;">
+          <div>
+            <div class="toggle-label">Auto-save</div>
+            <div class="toggle-hint">Save every 30 seconds</div>
+          </div>
+          <button class="toggle" role="switch" aria-checked="true" data-toggle></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Tooltip -->
+    <div class="card">
+      <div class="card-label">Tooltip</div>
+      <div class="card-demo" style="justify-content:center; gap:16px; padding:24px 0;">
+        <div class="tip-wrap tip-top">
+          <div class="tip-trigger">T</div>
+          <div class="tip-bubble">Top tooltip</div>
+        </div>
+        <div class="tip-wrap tip-bottom">
+          <div class="tip-trigger">B</div>
+          <div class="tip-bubble">Bottom tooltip</div>
+        </div>
+        <div class="tip-wrap tip-left">
+          <div class="tip-trigger">L</div>
+          <div class="tip-bubble">Left</div>
+        </div>
+        <div class="tip-wrap tip-right">
+          <div class="tip-trigger">R</div>
+          <div class="tip-bubble">Right</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Card -->
+    <div class="card span-2">
+      <div class="card-label">Card</div>
+      <div class="cards-row">
+        <div class="demo-card">
+          <div class="demo-card-img"></div>
+          <div class="demo-card-body">
+            <div class="demo-card-title">Component Preview</div>
+            <div class="demo-card-text">Visual snapshot of the rendered component in its default state.</div>
+          </div>
+        </div>
+        <div class="demo-card-plain">
+          <div class="demo-card-title">Design Tokens</div>
+          <div class="demo-card-text" style="margin-top:4px;">Reusable values for color, spacing, and typography that keep the system consistent.</div>
+          <div class="demo-card-footer" style="margin:12px -16px -16px; padding:10px 16px;">
+            <span>Updated 2 days ago</span>
+            <span class="badge badge-sm badge-success">Active</span>
+          </div>
+        </div>
+        <div class="demo-card-plain" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div class="avatar avatar-sm av-coral">TS</div>
+            <div>
+              <div class="demo-card-title" style="margin:0;">Team Settings</div>
+              <div class="demo-card-text">3 members</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <span class="badge badge-sm badge-default">Admin</span>
+            <span class="badge badge-sm badge-outline">Editor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Modal -->
+    <div class="card span-2">
+      <div class="card-label">Modal</div>
+      <div class="card-demo">
+        <button class="btn btn-primary" id="modalOpen">Open Dialog</button>
+        <span style="font-size:0.8rem; color:var(--fg-3);">Click to trigger a modal with backdrop blur, close via &times;, backdrop, or Escape</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <strong>8</strong> components &middot; Phase 1 &mdash; Design Tokens + Core Components &middot; UIUX<strong>360</strong>
+  </footer>
+</div>
+
+<!-- Modal markup (outside grid) -->
+<div class="modal-backdrop" id="modalBackdrop"></div>
+<div class="modal-panel" id="modalPanel">
+  <div class="modal-header">
+    <h3>Confirm Action</h3>
+    <button class="modal-close" id="modalClose" aria-label="Close dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="modal-body">
+    Are you sure you want to publish these design tokens? This will make them available to all team members in the workspace.
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-secondary modal-dismiss">Cancel</button>
+    <button class="btn btn-primary modal-dismiss">Publish</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* Theme toggle */
+  var toggle = document.getElementById('themeToggle');
+  var root = document.documentElement;
+  var stored;
+  try { stored = localStorage.getItem('uiux360-theme'); } catch(e){}
+  if (stored === 'dark' || stored === 'light') root.setAttribute('data-theme', stored);
+
+  toggle.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('uiux360-theme', next); } catch(e){}
+  });
+
+  /* Toggle switches */
+  document.querySelectorAll('[data-toggle]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = this.getAttribute('aria-checked') === 'true';
+      this.setAttribute('aria-checked', on ? 'false' : 'true');
+    });
+  });
+
+  /* Modal */
+  var backdrop = document.getElementById('modalBackdrop');
+  var panel = document.getElementById('modalPanel');
+  function openModal(){ backdrop.classList.add('open'); panel.classList.add('open'); }
+  function closeModal(){ backdrop.classList.remove('open'); panel.classList.remove('open'); }
+
+  document.getElementById('modalOpen').addEventListener('click', openModal);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+  document.querySelectorAll('.modal-dismiss').forEach(function(b){ b.addEventListener('click', closeModal); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && backdrop.classList.contains('open')) closeModal();
+  });
+})();
+</script>
