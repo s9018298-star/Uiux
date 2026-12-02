@@ -1,0 +1,540 @@
+<title>UIUX360 Interactions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* ── Tokens ── */
+:root {
+  --bg:#FAFAF8;--bg-s:#FFFFFF;--bg-m:#F4F4F2;--bg-sub:#EAEAE6;
+  --fg:#1A1A1E;--fg2:#52525B;--fg3:#A1A1AA;--fgd:#D4D4D8;
+  --pri:#4F46E5;--pri-h:#4338CA;--pri-fg:#FFF;--pri-m:rgba(79,70,229,0.1);
+  --acc:#EC6547;--acc-h:#DC5539;
+  --ok:#16A34A;--ok-m:rgba(22,163,74,0.1);
+  --warn:#D97706;--warn-m:rgba(217,119,6,0.1);
+  --err:#DC2626;--err-m:rgba(220,38,38,0.1);
+  --info:#2563EB;--info-m:rgba(37,99,235,0.1);
+  --brd:#E4E4E7;--brd-h:#D4D4D8;
+  --ring:rgba(79,70,229,0.35);
+  --sh-sm:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --sh-md:0 4px 6px -1px rgba(0,0,0,0.07),0 2px 4px -2px rgba(0,0,0,0.05);
+  --sh-lg:0 10px 15px -3px rgba(0,0,0,0.08),0 4px 6px -4px rgba(0,0,0,0.04);
+  --r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-full:9999px;
+  --ease:cubic-bezier(0.16,1,0.3,1);--ease-sp:cubic-bezier(0.34,1.56,0.64,1);
+  --df:120ms;--d:200ms;--ds:300ms;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#09090B;--bg-s:#18181B;--bg-m:#27272A;--bg-sub:#3F3F46;
+    --fg:#FAFAFA;--fg2:#A1A1AA;--fg3:#71717A;--fgd:#3F3F46;
+    --pri:#6366F1;--pri-h:#818CF8;--pri-m:rgba(99,102,241,0.15);
+    --acc:#F0806C;--acc-h:#F4998A;
+    --ok:#22C55E;--ok-m:rgba(34,197,94,0.15);
+    --warn:#F59E0B;--warn-m:rgba(245,158,11,0.15);
+    --err:#EF4444;--err-m:rgba(239,68,68,0.15);
+    --info:#3B82F6;--info-m:rgba(59,130,246,0.15);
+    --brd:#27272A;--brd-h:#3F3F46;
+    --ring:rgba(99,102,241,0.4);
+    --sh-sm:0 1px 3px rgba(0,0,0,0.3);--sh-md:0 4px 8px rgba(0,0,0,0.3);
+    --sh-lg:0 10px 20px rgba(0,0,0,0.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#09090B;--bg-s:#18181B;--bg-m:#27272A;--bg-sub:#3F3F46;
+  --fg:#FAFAFA;--fg2:#A1A1AA;--fg3:#71717A;--fgd:#3F3F46;
+  --pri:#6366F1;--pri-h:#818CF8;--pri-m:rgba(99,102,241,0.15);
+  --acc:#F0806C;--acc-h:#F4998A;
+  --ok:#22C55E;--ok-m:rgba(34,197,94,0.15);
+  --warn:#F59E0B;--warn-m:rgba(245,158,11,0.15);
+  --err:#EF4444;--err-m:rgba(239,68,68,0.15);
+  --info:#3B82F6;--info-m:rgba(59,130,246,0.15);
+  --brd:#27272A;--brd-h:#3F3F46;
+  --ring:rgba(99,102,241,0.4);
+  --sh-sm:0 1px 3px rgba(0,0,0,0.3);--sh-md:0 4px 8px rgba(0,0,0,0.3);
+  --sh-lg:0 10px 20px rgba(0,0,0,0.3);
+  color-scheme:dark;
+}
+
+/* ── Base ── */
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased;margin:0}
+.wrap{max-width:880px;margin:0 auto}
+
+/* ── Header ── */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0 2rem;gap:1rem;flex-wrap:wrap}
+.hdr-l h1{font-family:'Noto Serif TC',serif;font-size:1.5rem;font-weight:900;line-height:1.2;text-wrap:balance;margin:0}
+.hdr-l h1 .n{color:var(--pri)}
+.hdr-l p{font-size:.8rem;color:var(--fg3);margin:2px 0 0}
+.tbtn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--r-md);border:1px solid var(--brd);background:var(--bg-s);color:var(--fg2);cursor:pointer;transition:border-color var(--d) var(--ease),background var(--d) var(--ease);flex-shrink:0;padding:0}
+.tbtn:hover{border-color:var(--brd-h);background:var(--bg-m)}
+.tbtn svg{width:18px;height:18px}
+.tbtn .im{display:none}
+:root[data-theme="dark"] .tbtn .is{display:none}
+:root[data-theme="dark"] .tbtn .im{display:block}
+
+/* ── Grid ── */
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:600px){.bento{grid-template-columns:1fr}.s2{grid-column:span 1}}
+.s2{grid-column:span 2}
+
+/* ── Card ── */
+.cd{background:var(--bg-s);border:1px solid var(--brd);border-radius:var(--r-xl);padding:1.5rem;transition:border-color var(--d) var(--ease),box-shadow var(--d) var(--ease);overflow:hidden}
+.cd:hover{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri),0 0 30px var(--pri-m)}
+.cl{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:1rem}
+.cdm{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ── Shared btn ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:.8125rem;font-weight:600;line-height:1;padding:9px 18px;border-radius:var(--r-md);border:1px solid transparent;cursor:pointer;transition:background var(--df) var(--ease),transform var(--df) var(--ease);white-space:nowrap;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
+.btn-p{background:var(--pri);color:var(--pri-fg)}
+.btn-p:hover{background:var(--pri-h)}
+.btn-s{background:var(--bg-m);color:var(--fg);border-color:var(--brd)}
+.btn-s:hover{background:var(--bg-sub);border-color:var(--brd-h)}
+.btn-g{background:transparent;color:var(--fg2)}
+.btn-g:hover{background:var(--bg-m)}
+.btn-ok{background:var(--ok);color:#fff}.btn-ok:hover{filter:brightness(1.1)}
+.btn-err{background:var(--err);color:#fff}.btn-err:hover{filter:brightness(1.1)}
+.btn-warn{background:var(--warn);color:#fff}.btn-warn:hover{filter:brightness(1.1)}
+.btn-info{background:var(--info);color:#fff}.btn-info:hover{filter:brightness(1.1)}
+.btn-sm{font-size:.75rem;padding:6px 12px}
+
+/* ── 1. Toast ── */
+.toast-zone{position:fixed;bottom:16px;right:max(16px,env(safe-area-inset-right,0px));z-index:500;display:flex;flex-direction:column-reverse;gap:8px;pointer-events:none;max-width:360px;width:calc(100% - 32px)}
+.toast{pointer-events:auto;background:var(--bg-s);border:1px solid var(--brd);border-radius:var(--r-lg);padding:12px 14px;display:flex;align-items:flex-start;gap:10px;box-shadow:var(--sh-lg);position:relative;overflow:hidden;animation:toastIn var(--ds) var(--ease) both;min-width:0}
+.toast.out{animation:toastOut var(--d) var(--ease) both}
+.toast-stripe{position:absolute;left:0;top:0;bottom:0;width:3px}
+.toast-stripe.t-ok{background:var(--ok)}.toast-stripe.t-err{background:var(--err)}.toast-stripe.t-warn{background:var(--warn)}.toast-stripe.t-info{background:var(--info)}
+.toast-icon{flex-shrink:0;width:18px;height:18px;margin-top:1px}
+.toast-icon.ti-ok{color:var(--ok)}.toast-icon.ti-err{color:var(--err)}.toast-icon.ti-warn{color:var(--warn)}.toast-icon.ti-info{color:var(--info)}
+.toast-body{flex:1;min-width:0}
+.toast-title{font-size:.8125rem;font-weight:600;margin-bottom:2px}
+.toast-msg{font-size:.75rem;color:var(--fg2);line-height:1.4}
+.toast-x{flex-shrink:0;width:20px;height:20px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;color:var(--fg3);cursor:pointer;border-radius:4px;padding:0;transition:background var(--df) var(--ease)}
+.toast-x:hover{background:var(--bg-m);color:var(--fg)}
+.toast-x svg{width:14px;height:14px}
+.toast-prog{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--bg-m)}
+.toast-prog-bar{height:100%;width:100%;transform-origin:left;animation:progShrink 4s linear both}
+.toast-prog-bar.tp-ok{background:var(--ok)}.toast-prog-bar.tp-err{background:var(--err)}.toast-prog-bar.tp-warn{background:var(--warn)}.toast-prog-bar.tp-info{background:var(--info)}
+@keyframes toastIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(100%)}}
+@keyframes progShrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* ── 2. Dropdown ── */
+.dd-wrap{position:relative;display:inline-block}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:180px;background:var(--bg-s);border:1px solid var(--brd);border-radius:var(--r-lg);padding:4px;box-shadow:var(--sh-lg);z-index:50;opacity:0;transform:scale(.95) translateY(-4px);pointer-events:none;transition:opacity 150ms var(--ease),transform 150ms var(--ease)}
+.dd-menu.open{opacity:1;transform:scale(1) translateY(0);pointer-events:auto}
+.dd-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r-sm);font-size:.8125rem;cursor:pointer;border:none;background:transparent;color:var(--fg);width:100%;text-align:left;font-family:inherit;transition:background var(--df) var(--ease)}
+.dd-item:hover{background:var(--bg-m)}
+.dd-item svg{width:15px;height:15px;color:var(--fg3);flex-shrink:0}
+.dd-item.danger{color:var(--err)}
+.dd-item.danger svg{color:var(--err)}
+.dd-sep{height:1px;background:var(--brd);margin:4px 0}
+
+/* ── 3. Tabs ── */
+.tabs-bar{display:flex;border-bottom:1px solid var(--brd);position:relative;gap:0}
+.tab-btn{padding:10px 18px;font-size:.8125rem;font-weight:600;color:var(--fg3);background:transparent;border:none;cursor:pointer;font-family:inherit;position:relative;transition:color var(--d) var(--ease)}
+.tab-btn:hover{color:var(--fg2)}
+.tab-btn.active{color:var(--pri)}
+.tab-ink{position:absolute;bottom:-1px;height:2px;background:var(--pri);border-radius:1px;transition:left 250ms var(--ease),width 250ms var(--ease)}
+.tab-panels{position:relative;min-height:80px;padding-top:1rem}
+.tab-panel{display:none;animation:fadeTab var(--d) var(--ease) both}
+.tab-panel.active{display:block}
+@keyframes fadeTab{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.tab-panel p{font-size:.85rem;color:var(--fg2);line-height:1.6;max-width:65ch}
+
+/* ── 4. Accordion ── */
+.acc-item{border-bottom:1px solid var(--brd)}
+.acc-item:last-child{border-bottom:none}
+.acc-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 0;font-size:.875rem;font-weight:600;color:var(--fg);background:transparent;border:none;cursor:pointer;font-family:inherit;text-align:left;gap:8px}
+.acc-btn svg{width:16px;height:16px;color:var(--fg3);flex-shrink:0;transition:transform var(--d) var(--ease)}
+.acc-item.open .acc-btn svg{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height var(--ds) var(--ease)}
+.acc-item.open .acc-body{max-height:200px}
+.acc-inner{padding:0 0 14px;font-size:.8125rem;color:var(--fg2);line-height:1.6}
+
+/* ── 5. Progress ── */
+.prog-row{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.prog-linear{flex:1;min-width:200px}
+.prog-track{height:6px;background:var(--bg-m);border-radius:var(--r-full);overflow:hidden}
+.prog-fill{height:100%;border-radius:var(--r-full);background:var(--pri);width:0%;transition:width 1.5s var(--ease)}
+.prog-label{font-size:.75rem;color:var(--fg3);margin-top:6px;font-variant-numeric:tabular-nums}
+.prog-ring{position:relative;width:64px;height:64px;flex-shrink:0}
+.prog-ring svg{transform:rotate(-90deg)}
+.prog-ring circle{fill:none;stroke-width:5}
+.prog-ring .track{stroke:var(--bg-m)}
+.prog-ring .fill{stroke:var(--pri);stroke-linecap:round;transition:stroke-dasharray 1.5s var(--ease)}
+.prog-ring .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;font-variant-numeric:tabular-nums}
+.steps{display:flex;align-items:center;gap:0;margin-top:1rem}
+.step-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;color:var(--fg3);background:var(--bg-s);position:relative;z-index:1;transition:all var(--d) var(--ease)}
+.step-dot.done{background:var(--pri);border-color:var(--pri);color:var(--pri-fg)}
+.step-dot.current{border-color:var(--pri);color:var(--pri)}
+.step-line{width:40px;height:2px;background:var(--brd);flex-shrink:0}
+.step-line.done{background:var(--pri)}
+
+/* ── 6. Skeleton ── */
+.skel-card{display:flex;flex-direction:column;gap:10px}
+.sk{background:var(--bg-m);border-radius:var(--r-md);position:relative;overflow:hidden}
+.sk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,var(--bg-sub) 50%,transparent 100%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk-img{height:80px;width:100%;border-radius:var(--r-md)}
+.sk-title{height:16px;width:55%;border-radius:4px}
+.sk-text{height:12px;width:85%;border-radius:4px}
+.sk-text2{height:12px;width:65%;border-radius:4px}
+.skel-loaded{display:none}
+.skel-loaded .loaded-img{height:80px;width:100%;border-radius:var(--r-md);background:linear-gradient(135deg,var(--pri-m),var(--pri));display:flex;align-items:center;justify-content:center;color:var(--pri-fg);font-size:.75rem;font-weight:600}
+.skel-loaded .loaded-title{font-size:.875rem;font-weight:600;margin-top:4px}
+.skel-loaded .loaded-text{font-size:.8rem;color:var(--fg2);line-height:1.5}
+
+/* ── 7. Alert ── */
+.alert{display:flex;gap:10px;padding:12px 14px;border-radius:var(--r-lg);border-left:3px solid;position:relative;margin-bottom:8px;transition:opacity var(--d) var(--ease),transform var(--d) var(--ease)}
+.alert.closing{opacity:0;transform:translateX(8px)}
+.alert-info{background:var(--info-m);border-left-color:var(--info)}
+.alert-ok{background:var(--ok-m);border-left-color:var(--ok)}
+.alert-warn{background:var(--warn-m);border-left-color:var(--warn)}
+.alert-err{background:var(--err-m);border-left-color:var(--err)}
+.alert-ico{flex-shrink:0;width:18px;height:18px;margin-top:1px}
+.alert-info .alert-ico{color:var(--info)}
+.alert-ok .alert-ico{color:var(--ok)}
+.alert-warn .alert-ico{color:var(--warn)}
+.alert-err .alert-ico{color:var(--err)}
+.alert-content{flex:1;min-width:0}
+.alert-t{font-size:.8125rem;font-weight:600;margin-bottom:2px}
+.alert-d{font-size:.75rem;color:var(--fg2);line-height:1.4}
+.alert-x{position:absolute;top:10px;right:10px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;color:var(--fg3);cursor:pointer;border-radius:4px;padding:0;transition:color var(--df) var(--ease)}
+.alert-x:hover{color:var(--fg)}
+.alert-x svg{width:12px;height:12px}
+
+/* ── 8. Hover effects ── */
+.hfx{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:600px){.hfx{grid-template-columns:repeat(2,1fr)}}
+.hfx-card{background:var(--bg-m);border-radius:var(--r-lg);height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:.75rem;color:var(--fg2);cursor:pointer;border:1px solid transparent;transition-duration:var(--d);transition-timing-function:var(--ease)}
+.hfx-card .dot{width:20px;height:20px;border-radius:50%;background:var(--pri)}
+.hfx-lift{transition-property:transform,box-shadow}
+.hfx-lift:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.hfx-glow{transition-property:box-shadow,border-color}
+.hfx-glow:hover{border-color:var(--pri);box-shadow:0 0 24px var(--pri-m)}
+.hfx-scale{transition-property:transform}
+.hfx-scale:hover{transform:scale(1.05)}
+.hfx-tilt{transition-property:transform;perspective:400px}
+.hfx-tilt:hover{transform:perspective(400px) rotateY(-5deg) rotateX(3deg)}
+
+/* ── 9. Loading states ── */
+.ldg{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;justify-content:center;padding:1rem 0}
+.ldg-item{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ldg-label{font-size:.7rem;color:var(--fg3);letter-spacing:.06em;text-transform:uppercase}
+.spinner{width:24px;height:24px;border:2.5px solid var(--bg-m);border-top-color:var(--pri);border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots{display:flex;gap:4px}
+.dots span{width:7px;height:7px;border-radius:50%;background:var(--pri);opacity:.3;animation:dotB 1.2s ease-in-out infinite}
+.dots span:nth-child(2){animation-delay:.15s}
+.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dotB{0%,60%,100%{opacity:.3;transform:scale(1)}30%{opacity:1;transform:scale(1.3)}}
+.shim-bar{width:100px;height:10px;border-radius:var(--r-full);background:var(--bg-m);position:relative;overflow:hidden}
+.shim-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--bg-sub),transparent);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
+.mini-skel{width:80px;display:flex;flex-direction:column;gap:6px}
+.mini-skel div{border-radius:4px}
+
+/* ── Footer ── */
+.ft{text-align:center;padding:2.5rem 0;font-size:.75rem;color:var(--fg3);border-top:1px solid var(--brd);margin-top:2rem}
+.ft strong{color:var(--fg2);font-variant-numeric:tabular-nums}
+.ft a{color:var(--fg2);text-decoration:underline;text-underline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
+<div class="wrap">
+  <header class="hdr">
+    <div class="hdr-l">
+      <h1>UIUX<span class="n">360</span></h1>
+      <p>Interactions &amp; Patterns &mdash; Phase 2</p>
+    </div>
+    <button class="tbtn" id="themeToggle" aria-label="Toggle theme">
+      <svg class="is" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="im" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
+
+  <div class="bento">
+
+    <!-- 1. Toast -->
+    <div class="cd s2">
+      <div class="cl">Toast / Notification</div>
+      <div class="cdm">
+        <button class="btn btn-ok btn-sm" onclick="showToast('ok')">Success</button>
+        <button class="btn btn-err btn-sm" onclick="showToast('err')">Error</button>
+        <button class="btn btn-warn btn-sm" onclick="showToast('warn')">Warning</button>
+        <button class="btn btn-info btn-sm" onclick="showToast('info')">Info</button>
+        <span style="font-size:.75rem;color:var(--fg3)">Auto-dismiss in 4 s, max 3 visible</span>
+      </div>
+    </div>
+
+    <!-- 2. Dropdown -->
+    <div class="cd">
+      <div class="cl">Dropdown Menu</div>
+      <div class="cdm">
+        <div class="dd-wrap" id="ddWrap">
+          <button class="btn btn-s" id="ddTrigger">Options <svg style="width:14px;height:14px;margin-left:2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu" id="ddMenu">
+            <button class="dd-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Edit</button>
+            <button class="dd-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Duplicate</button>
+            <button class="dd-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.3-1.3"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 12h18"/></svg>Archive</button>
+            <div class="dd-sep"></div>
+            <button class="dd-item danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Accordion -->
+    <div class="cd">
+      <div class="cl">Accordion</div>
+      <div>
+        <div class="acc-item open" data-acc>
+          <button class="acc-btn">What is UIUX360?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="acc-body"><div class="acc-inner">A full-cycle design studio covering aesthetics, prototypes, animations, and browser acceptance in one unified system.</div></div>
+        </div>
+        <div class="acc-item" data-acc>
+          <button class="acc-btn">Why token-first?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="acc-body"><div class="acc-inner">Tokens let you swap themes in one line and keep every component consistent without manual color hunting.</div></div>
+        </div>
+        <div class="acc-item" data-acc>
+          <button class="acc-btn">How does it integrate?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="acc-body"><div class="acc-inner">Existing skills like prototype-builder and smooth-ui-components plug directly into the four pillars without overlap.</div></div>
+        </div>
+        <div class="acc-item" data-acc>
+          <button class="acc-btn">Who is it for?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="acc-body"><div class="acc-inner">PMs prototyping ideas, designers validating specs, and developers building production-grade interfaces.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Tabs -->
+    <div class="cd s2">
+      <div class="cl">Tabs</div>
+      <div>
+        <div class="tabs-bar" id="tabsBar">
+          <button class="tab-btn active" data-tab="t-overview">Overview</button>
+          <button class="tab-btn" data-tab="t-comps">Components</button>
+          <button class="tab-btn" data-tab="t-tokens">Tokens</button>
+          <button class="tab-btn" data-tab="t-motion">Motion</button>
+          <div class="tab-ink" id="tabInk"></div>
+        </div>
+        <div class="tab-panels">
+          <div class="tab-panel active" id="t-overview"><p>UIUX360 provides a unified design system with four pillars: aesthetics, components, interactions, and acceptance testing. Every element follows a shared token vocabulary.</p></div>
+          <div class="tab-panel" id="t-comps"><p>Phase 1 ships 8 core components: Button, Input, Card, Badge, Avatar, Toggle, Tooltip, and Modal. Each supports light and dark themes out of the box.</p></div>
+          <div class="tab-panel" id="t-tokens"><p>Design tokens define colors, typography, spacing, radii, shadows, and motion curves. Change a token once and every component that uses it updates automatically.</p></div>
+          <div class="tab-panel" id="t-motion"><p>Animations follow the ease-out under 300 ms rule. Only transform and opacity are animated for 60 fps performance. Spring easing adds personality to toggles and modals.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Progress -->
+    <div class="cd s2">
+      <div class="cl">Progress</div>
+      <div>
+        <div class="prog-row">
+          <div class="prog-linear">
+            <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+            <div class="prog-label"><span id="progVal">0</span>%</div>
+          </div>
+          <div class="prog-ring">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <circle class="track" cx="32" cy="32" r="28" />
+              <circle class="fill" id="ringFill" cx="32" cy="32" r="28" stroke-dasharray="0 176" />
+            </svg>
+            <div class="val" id="ringVal">0%</div>
+          </div>
+          <button class="btn btn-p btn-sm" id="progStart">Animate</button>
+        </div>
+        <div class="steps">
+          <div class="step-dot done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="step-line done"></div>
+          <div class="step-dot done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="step-line"></div>
+          <div class="step-dot current">3</div>
+          <div class="step-line"></div>
+          <div class="step-dot">4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Skeleton -->
+    <div class="cd">
+      <div class="cl">Skeleton Loading</div>
+      <div>
+        <div class="skel-card" id="skelView">
+          <div class="sk sk-img"></div>
+          <div class="sk sk-title"></div>
+          <div class="sk sk-text"></div>
+          <div class="sk sk-text2"></div>
+        </div>
+        <div class="skel-loaded" id="skelLoaded">
+          <div class="loaded-img">Component Preview</div>
+          <div class="loaded-title">Design Tokens</div>
+          <div class="loaded-text">Reusable values for color, spacing, and typography that keep the system consistent.</div>
+        </div>
+        <button class="btn btn-s btn-sm" id="skelToggle" style="margin-top:10px">Toggle loaded</button>
+      </div>
+    </div>
+
+    <!-- 7. Alert -->
+    <div class="cd s2">
+      <div class="cl">Alert / Callout</div>
+      <div id="alertZone">
+        <div class="alert alert-info">
+          <svg class="alert-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <div class="alert-content"><div class="alert-t">New version available</div><div class="alert-d">UIUX360 v2.0 includes 12 additional components and improved dark mode tokens.</div></div>
+          <button class="alert-x" onclick="closeAlert(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="alert alert-ok">
+          <svg class="alert-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+          <div class="alert-content"><div class="alert-t">Tokens synced</div><div class="alert-d">All design tokens have been exported to the production stylesheet.</div></div>
+          <button class="alert-x" onclick="closeAlert(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="alert alert-warn">
+          <svg class="alert-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div class="alert-content"><div class="alert-t">Contrast ratio low</div><div class="alert-d">The muted text on the card background does not meet WCAG AA at small sizes.</div></div>
+          <button class="alert-x" onclick="closeAlert(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="alert alert-err">
+          <svg class="alert-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <div class="alert-content"><div class="alert-t">Build failed</div><div class="alert-d">Token compilation error in colors.css line 42: undefined variable --color-brand.</div></div>
+          <button class="alert-x" onclick="closeAlert(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Hover Effects -->
+    <div class="cd s2">
+      <div class="cl">Hover Effects</div>
+      <div class="hfx">
+        <div class="hfx-card hfx-lift"><div class="dot"></div>Lift</div>
+        <div class="hfx-card hfx-glow"><div class="dot"></div>Glow</div>
+        <div class="hfx-card hfx-scale"><div class="dot"></div>Scale</div>
+        <div class="hfx-card hfx-tilt"><div class="dot"></div>Tilt</div>
+      </div>
+    </div>
+
+    <!-- 9. Loading States -->
+    <div class="cd s2">
+      <div class="cl">Loading States</div>
+      <div class="ldg">
+        <div class="ldg-item"><div class="spinner"></div><div class="ldg-label">Spinner</div></div>
+        <div class="ldg-item"><div class="dots"><span></span><span></span><span></span></div><div class="ldg-label">Dots</div></div>
+        <div class="ldg-item"><div class="shim-bar"></div><div class="ldg-label">Shimmer</div></div>
+        <div class="ldg-item">
+          <div class="mini-skel">
+            <div class="sk" style="height:30px;width:100%"></div>
+            <div class="sk" style="height:8px;width:80%"></div>
+            <div class="sk" style="height:8px;width:60%"></div>
+          </div>
+          <div class="ldg-label">Skeleton</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="ft">
+    <strong>9</strong> patterns &middot; Phase 2 &mdash; Interactions &amp; Micro-interactions &middot; <a href="gallery.html">Phase 1 Gallery</a> &middot; UIUX<strong>360</strong>
+  </footer>
+</div>
+
+<!-- Toast container -->
+<div class="toast-zone" id="toastZone"></div>
+
+<script>
+(function(){
+  /* ── Theme ── */
+  var root=document.documentElement,tb=document.getElementById('themeToggle');
+  try{var s=localStorage.getItem('uiux360-theme');if(s==='dark'||s==='light')root.setAttribute('data-theme',s)}catch(e){}
+  tb.addEventListener('click',function(){var c=root.getAttribute('data-theme'),n=c==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('uiux360-theme',n)}catch(e){}});
+
+  /* ── Toast ── */
+  var tz=document.getElementById('toastZone'),tq=[];
+  var tData={
+    ok:{title:'Success',msg:'Design tokens published to production.',stripe:'t-ok',ico:'ti-ok',path:'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3'},
+    err:{title:'Error',msg:'Failed to compile token stylesheet.',stripe:'t-err',ico:'ti-err',path:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM15 9l-6 6M9 9l6 6'},
+    warn:{title:'Warning',msg:'Contrast ratio below WCAG AA standard.',stripe:'t-warn',ico:'ti-warn',path:'m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3ZM12 9v4M12 17h.01'},
+    info:{title:'Info',msg:'New component update available for Tabs.',stripe:'t-info',ico:'ti-info',path:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 16v-4M12 8h.01'}
+  };
+  window.showToast=function(type){
+    var d=tData[type];if(!d)return;
+    while(tq.length>=3){var old=tq.shift();if(old.parentNode)dismissToast(old)}
+    var el=document.createElement('div');el.className='toast';
+    el.innerHTML='<div class="toast-stripe '+d.stripe+'"></div>'
+      +'<svg class="toast-icon '+d.ico+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d.path+'"/></svg>'
+      +'<div class="toast-body"><div class="toast-title">'+d.title+'</div><div class="toast-msg">'+d.msg+'</div></div>'
+      +'<button class="toast-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
+      +'<div class="toast-prog"><div class="toast-prog-bar tp-'+type+'"></div></div>';
+    el.querySelector('.toast-x').onclick=function(){dismissToast(el)};
+    tz.appendChild(el);tq.push(el);
+    el._timer=setTimeout(function(){dismissToast(el)},4000);
+  };
+  function dismissToast(el){
+    clearTimeout(el._timer);
+    el.classList.add('out');
+    var i=tq.indexOf(el);if(i>-1)tq.splice(i,1);
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},200);
+  }
+
+  /* ── Dropdown ── */
+  var ddT=document.getElementById('ddTrigger'),ddM=document.getElementById('ddMenu'),ddW=document.getElementById('ddWrap');
+  ddT.addEventListener('click',function(e){e.stopPropagation();ddM.classList.toggle('open')});
+  document.addEventListener('click',function(e){if(!ddW.contains(e.target))ddM.classList.remove('open')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')ddM.classList.remove('open')});
+  ddM.querySelectorAll('.dd-item').forEach(function(it){it.addEventListener('click',function(){ddM.classList.remove('open')})});
+
+  /* ── Tabs ── */
+  var tabBar=document.getElementById('tabsBar'),ink=document.getElementById('tabInk'),btns=tabBar.querySelectorAll('.tab-btn');
+  function moveInk(btn){ink.style.left=btn.offsetLeft+'px';ink.style.width=btn.offsetWidth+'px'}
+  function activateTab(btn){
+    btns.forEach(function(b){b.classList.remove('active')});btn.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    moveInk(btn);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){activateTab(this)})});
+  moveInk(tabBar.querySelector('.tab-btn.active'));
+  window.addEventListener('resize',function(){moveInk(tabBar.querySelector('.tab-btn.active'))});
+
+  /* ── Accordion ── */
+  document.querySelectorAll('[data-acc]').forEach(function(item){
+    item.querySelector('.acc-btn').addEventListener('click',function(){
+      var wasOpen=item.classList.contains('open');
+      item.parentNode.querySelectorAll('[data-acc]').forEach(function(a){a.classList.remove('open')});
+      if(!wasOpen)item.classList.add('open');
+    });
+  });
+
+  /* ── Progress ── */
+  var pf=document.getElementById('progFill'),pv=document.getElementById('progVal'),rf=document.getElementById('ringFill'),rv=document.getElementById('ringVal'),circ=2*Math.PI*28;
+  document.getElementById('progStart').addEventListener('click',function(){
+    var v=0;pf.style.width='0%';rf.setAttribute('stroke-dasharray','0 '+circ);
+    var iv=setInterval(function(){
+      v+=1;if(v>100){clearInterval(iv);return}
+      pf.style.width=v+'%';pv.textContent=v;
+      var d=circ*(v/100);rf.setAttribute('stroke-dasharray',d.toFixed(1)+' '+circ);
+      rv.textContent=v+'%';
+    },30);
+  });
+
+  /* ── Skeleton ── */
+  var skelOn=true;
+  document.getElementById('skelToggle').addEventListener('click',function(){
+    skelOn=!skelOn;
+    document.getElementById('skelView').style.display=skelOn?'flex':'none';
+    document.getElementById('skelLoaded').style.display=skelOn?'none':'block';
+    this.textContent=skelOn?'Toggle loaded':'Toggle skeleton';
+  });
+
+  /* ── Alert close ── */
+  window.closeAlert=function(btn){
+    var al=btn.closest('.alert');al.classList.add('closing');
+    setTimeout(function(){al.style.display='none'},200);
+  };
+})();
+</script>
