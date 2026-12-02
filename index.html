@@ -1,0 +1,249 @@
+<title>UIUX360 Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+:root {
+  --bg: #09090B;
+  --bg-surface: #18181B;
+  --bg-muted: #27272A;
+  --fg: #FAFAFA;
+  --fg-secondary: #A1A1AA;
+  --fg-muted: #71717A;
+  --primary: #6366F1;
+  --primary-hover: #818CF8;
+  --accent: #F0806C;
+  --accent2: #5EDAAF;
+  --accent3: #F5C26B;
+  --border: #27272A;
+  --border-hover: #3F3F46;
+  --glass: rgba(255,255,255,0.04);
+  --glass-hover: rgba(255,255,255,0.08);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(0.16,1,0.3,1);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #FAFAF8;
+    --bg-surface: #FFFFFF;
+    --bg-muted: #F4F4F2;
+    --fg: #1A1A1E;
+    --fg-secondary: #52525B;
+    --fg-muted: #A1A1AA;
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+    --accent: #EC6547;
+    --accent2: #16A34A;
+    --accent3: #D97706;
+    --border: #E4E4E7;
+    --border-hover: #D4D4D8;
+    --glass: rgba(0,0,0,0.03);
+    --glass-hover: rgba(0,0,0,0.06);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #FAFAF8;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F4F4F2;
+  --fg: #1A1A1E;
+  --fg-secondary: #52525B;
+  --fg-muted: #A1A1AA;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #EC6547;
+  --accent2: #16A34A;
+  --accent3: #D97706;
+  --border: #E4E4E7;
+  --border-hover: #D4D4D8;
+  --glass: rgba(0,0,0,0.03);
+  --glass-hover: rgba(0,0,0,0.06);
+  color-scheme: light;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub {
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.orb {
+  width: 120px; height: 120px;
+  margin: 0 auto 2.5rem;
+  border-radius: 50%;
+  background: conic-gradient(from 180deg, var(--primary), var(--accent), var(--accent3), var(--accent2), var(--primary));
+  opacity: 0.25;
+  filter: blur(30px);
+  animation: spin 12s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  text-wrap: balance;
+  margin-bottom: 0.75rem;
+}
+h1 span { color: var(--primary); }
+
+.tagline {
+  font-size: 1.05rem;
+  color: var(--fg-secondary);
+  margin-bottom: 3rem;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+@media (max-width: 500px) { .nav { grid-template-columns: 1fr; } }
+
+.nav-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: left;
+  text-decoration: none;
+  color: var(--fg);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nav-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 40px rgba(99,102,241,0.08);
+  transform: translateY(-2px);
+}
+.nav-card:active { transform: scale(0.98); }
+
+.nav-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.nav-icon.c1 { background: rgba(99,102,241,0.12); color: var(--primary); }
+.nav-icon.c2 { background: rgba(240,128,108,0.1); color: var(--accent); }
+.nav-icon.c3 { background: rgba(94,218,175,0.1); color: var(--accent2); }
+.nav-icon.c4 { background: rgba(245,194,107,0.1); color: var(--accent3); }
+
+.nav-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.nav-desc {
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  line-height: 1.5;
+}
+
+.meta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.meta-item {
+  text-align: center;
+}
+.meta-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.3rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+.meta-label {
+  font-size: 0.7rem;
+  color: var(--fg-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+footer {
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+footer a { color: var(--fg-secondary); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+
+<div class="hub">
+  <div class="orb"></div>
+
+  <h1>UIUX<span>360</span></h1>
+  <p class="tagline">設計全流程工作室 — 從美感規範到瀏覽器驗收，四大支柱一站搞定</p>
+
+  <div class="meta">
+    <div class="meta-item"><div class="meta-num">4</div><div class="meta-label">支柱</div></div>
+    <div class="meta-item"><div class="meta-num">8</div><div class="meta-label">核心元件</div></div>
+    <div class="meta-item"><div class="meta-num">16</div><div class="meta-label">工具參考</div></div>
+    <div class="meta-item"><div class="meta-num">6</div><div class="meta-label">Skill 整合</div></div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-card">
+      <div class="nav-icon c1">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      </div>
+      <div class="nav-title">P1 美感與設計規範</div>
+      <div class="nav-desc">配色理論、字型搭配、間距韻律、Anti-slop 品質審查</div>
+    </div>
+    <div class="nav-card">
+      <div class="nav-icon c2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </div>
+      <div class="nav-title">P2 原型與基礎元件</div>
+      <div class="nav-desc">Button、Input、Card 等 8 大核心元件，Token-first 架構</div>
+    </div>
+    <div class="nav-card">
+      <div class="nav-icon c3">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m15.5 7.5 2.8-2.8"/><path d="M20 12h-4"/><path d="m15.5 16.5 2.8 2.8"/><path d="M12 18v4"/><path d="m4.9 19.1 2.8-2.8"/><path d="M4 12h4"/><path d="m4.9 4.9 2.8 2.8"/></svg>
+      </div>
+      <div class="nav-title">P3 動效與互動元件</div>
+      <div class="nav-desc">微互動、過場動畫、Toast、拖拉排序、圖表</div>
+    </div>
+    <div class="nav-card">
+      <div class="nav-icon c4">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div class="nav-title">P4 預覽與驗收</div>
+      <div class="nav-desc">RWD 測試、暗色模式檢查、瀏覽器驗收清單</div>
+    </div>
+  </div>
+
+  <footer>UIUX360 Studio &middot; Phase 1 &middot; <a href="showcase/gallery.html">Component Gallery</a></footer>
+</div>
