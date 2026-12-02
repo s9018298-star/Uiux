@@ -1,0 +1,944 @@
+<title>UIUX360 Acceptance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* ── Layout: tabbed tool workspace, utilitarian dashboard ── */
+:root {
+  --bg: #FAFAF8;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F4F4F2;
+  --bg-subtle: #EAEAE6;
+  --fg: #1A1A1E;
+  --fg-2: #52525B;
+  --fg-3: #A1A1AA;
+  --fg-dim: #D4D4D8;
+  --primary: #4F46E5;
+  --primary-h: #4338CA;
+  --primary-fg: #FFFFFF;
+  --primary-m: rgba(79,70,229,0.1);
+  --accent: #EC6547;
+  --accent-m: rgba(236,101,71,0.1);
+  --success: #16A34A;
+  --success-m: rgba(22,163,74,0.1);
+  --success-fg: #FFFFFF;
+  --warning: #D97706;
+  --warning-m: rgba(217,119,6,0.1);
+  --error: #DC2626;
+  --error-m: rgba(220,38,38,0.1);
+  --info: #2563EB;
+  --info-m: rgba(37,99,235,0.1);
+  --border: #E4E4E7;
+  --border-h: #D4D4D8;
+  --glass: rgba(0,0,0,0.03);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --ease: cubic-bezier(0.16,1,0.3,1);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #09090B;
+    --bg-surface: #18181B;
+    --bg-muted: #27272A;
+    --bg-subtle: #3F3F46;
+    --fg: #FAFAFA;
+    --fg-2: #A1A1AA;
+    --fg-3: #71717A;
+    --fg-dim: #52525B;
+    --primary: #6366F1;
+    --primary-h: #818CF8;
+    --primary-fg: #FFFFFF;
+    --primary-m: rgba(99,102,241,0.15);
+    --accent: #F0806C;
+    --accent-m: rgba(240,128,108,0.15);
+    --success: #22C55E;
+    --success-m: rgba(34,197,94,0.15);
+    --success-fg: #052E16;
+    --warning: #F59E0B;
+    --warning-m: rgba(245,158,11,0.15);
+    --error: #EF4444;
+    --error-m: rgba(239,68,68,0.15);
+    --info: #3B82F6;
+    --info-m: rgba(59,130,246,0.15);
+    --border: #27272A;
+    --border-h: #3F3F46;
+    --glass: rgba(255,255,255,0.04);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #09090B;
+  --bg-surface: #18181B;
+  --bg-muted: #27272A;
+  --bg-subtle: #3F3F46;
+  --fg: #FAFAFA;
+  --fg-2: #A1A1AA;
+  --fg-3: #71717A;
+  --fg-dim: #52525B;
+  --primary: #6366F1;
+  --primary-h: #818CF8;
+  --primary-fg: #FFFFFF;
+  --primary-m: rgba(99,102,241,0.15);
+  --accent: #F0806C;
+  --accent-m: rgba(240,128,108,0.15);
+  --success: #22C55E;
+  --success-m: rgba(34,197,94,0.15);
+  --success-fg: #052E16;
+  --warning: #F59E0B;
+  --warning-m: rgba(245,158,11,0.15);
+  --error: #EF4444;
+  --error-m: rgba(239,68,68,0.15);
+  --info: #3B82F6;
+  --info-m: rgba(59,130,246,0.15);
+  --border: #27272A;
+  --border-h: #3F3F46;
+  --glass: rgba(255,255,255,0.04);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  color-scheme: dark;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 2rem; }
+
+/* ── Header ── */
+.header { margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.header h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+.header h1 span { color: var(--primary); }
+.header .badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-m);
+  color: var(--primary);
+}
+.theme-btn {
+  margin-left: auto;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--fg-2);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s var(--ease);
+}
+.theme-btn:hover { border-color: var(--border-h); }
+.back-link {
+  font-size: 0.8rem; color: var(--fg-3); text-decoration: none;
+}
+.back-link:hover { color: var(--primary); }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex; gap: 2px;
+  background: var(--bg-muted);
+  border-radius: var(--radius);
+  padding: 3px;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+.tab {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 16px;
+  border: none; background: none;
+  font: inherit; font-size: 0.85rem; font-weight: 500;
+  color: var(--fg-3);
+  cursor: pointer;
+  border-radius: calc(var(--radius) - 3px);
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  white-space: nowrap;
+  text-align: center;
+}
+.tab:hover { color: var(--fg-2); }
+.tab.active {
+  background: var(--bg-surface);
+  color: var(--fg);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+.tab .icon { margin-right: 6px; }
+
+/* ── Panels ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── Card ── */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+/* ── Section Label ── */
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-bottom: 0.75rem;
+}
+
+/* ══════════════ PANEL 1: RWD Viewport Tester ══════════════ */
+.viewport-bar {
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.vp-preset {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  font: inherit; font-size: 0.78rem; font-weight: 500;
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+}
+.vp-preset:hover { border-color: var(--primary); color: var(--primary); }
+.vp-preset.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+.vp-custom {
+  display: flex; align-items: center; gap: 4px; margin-left: auto;
+}
+.vp-custom input {
+  width: 64px; padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--bg-muted);
+  font: inherit; font-size: 0.78rem;
+  color: var(--fg);
+  text-align: center;
+}
+.vp-custom input:focus { outline: none; border-color: var(--primary); }
+.vp-custom .x { color: var(--fg-3); font-size: 0.75rem; }
+
+.viewport-stage {
+  background: var(--bg-muted);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex; justify-content: center;
+  overflow: hidden;
+  min-height: 420px;
+  position: relative;
+}
+.viewport-frame {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: width 0.4s var(--ease), height 0.3s var(--ease);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+.viewport-frame iframe {
+  width: 100%; height: 100%;
+  border: none; display: block;
+}
+.vp-ruler {
+  position: absolute; bottom: 8px; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--fg-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.page-select {
+  display: flex; gap: 8px; margin-bottom: 1rem; align-items: center;
+}
+.page-select label { font-size: 0.8rem; color: var(--fg-2); font-weight: 500; }
+.page-select select {
+  flex: 1; max-width: 300px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  font: inherit; font-size: 0.8rem;
+  color: var(--fg);
+  cursor: pointer;
+}
+.page-select select:focus { outline: none; border-color: var(--primary); }
+
+/* ══════════════ PANEL 2: Dark Mode Checker ══════════════ */
+.dm-controls {
+  display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap;
+}
+.dm-btn {
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  font: inherit; font-size: 0.78rem; font-weight: 500;
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+}
+.dm-btn:hover { border-color: var(--primary); color: var(--primary); }
+.dm-btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+.dm-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 700px) { .dm-compare { grid-template-columns: 1fr; } }
+
+.dm-pane {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+.dm-pane-label {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+.dm-pane-label.light { background: rgba(255,255,255,0.85); color: #1A1A1E; }
+.dm-pane-label.dark { background: rgba(0,0,0,0.6); color: #FAFAFA; }
+.dm-pane iframe { width: 100%; height: 320px; border: none; display: block; }
+
+.token-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+.token-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+}
+.token-swatch {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.token-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--fg-2);
+  line-height: 1.3;
+}
+.token-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--fg-3);
+}
+
+/* Contrast checker */
+.contrast-tool {
+  display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;
+  margin-bottom: 1rem;
+}
+.contrast-input {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.contrast-input label {
+  font-size: 0.72rem; font-weight: 500; color: var(--fg-2);
+}
+.contrast-input input[type="text"] {
+  width: 120px; padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--bg-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--fg);
+}
+.contrast-input input:focus { outline: none; border-color: var(--primary); }
+.contrast-result {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--radius-xs);
+  font-size: 0.82rem; font-weight: 600;
+}
+.contrast-ratio {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem; font-weight: 700;
+}
+.contrast-badges { display: flex; gap: 6px; }
+.contrast-badge {
+  font-size: 0.65rem; font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.pass { background: var(--success-m); color: var(--success); }
+.fail { background: var(--error-m); color: var(--error); }
+
+/* ══════════════ PANEL 3: Accessibility Checklist ══════════════ */
+.a11y-progress {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.a11y-ring {
+  width: 56px; height: 56px; flex-shrink: 0;
+  position: relative;
+}
+.a11y-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.a11y-ring-bg { stroke: var(--bg-muted); }
+.a11y-ring-fill { stroke: var(--primary); transition: stroke-dashoffset 0.5s var(--ease); }
+.a11y-ring-text {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem; font-weight: 700;
+  color: var(--primary);
+}
+.a11y-stats { display: flex; gap: 1.5rem; }
+.a11y-stat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.a11y-stat-label { font-size: 0.7rem; color: var(--fg-3); }
+
+.a11y-category { margin-bottom: 1.25rem; }
+.a11y-cat-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+.a11y-cat-icon {
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+}
+.a11y-cat-title { font-size: 0.85rem; font-weight: 600; flex: 1; }
+.a11y-cat-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem; color: var(--fg-3);
+}
+.a11y-cat-chevron {
+  color: var(--fg-3);
+  transition: transform 0.2s var(--ease);
+}
+.a11y-cat-header.open .a11y-cat-chevron { transform: rotate(180deg); }
+
+.a11y-items { display: none; }
+.a11y-items.open { display: block; }
+
+.a11y-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0 8px 32px;
+  border-bottom: 1px solid var(--glass);
+}
+.a11y-item:last-child { border-bottom: none; }
+.a11y-check {
+  width: 18px; height: 18px; flex-shrink: 0;
+  margin-top: 2px;
+  border: 2px solid var(--border-h);
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s var(--ease);
+  background: var(--bg-surface);
+}
+.a11y-check:hover { border-color: var(--primary); }
+.a11y-check.checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+.a11y-check.checked svg { opacity: 1; }
+.a11y-check svg { opacity: 0; transition: opacity 0.1s; }
+.a11y-label { font-size: 0.82rem; color: var(--fg-2); line-height: 1.5; }
+.a11y-label strong { color: var(--fg); font-weight: 600; }
+.a11y-item.done .a11y-label { text-decoration: line-through; color: var(--fg-3); }
+
+.a11y-reset {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  font: inherit; font-size: 0.75rem;
+  color: var(--fg-3);
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+}
+.a11y-reset:hover { border-color: var(--error); color: var(--error); }
+
+/* ── Utility ── */
+.mt-1 { margin-top: 1rem; }
+.mt-half { margin-top: 0.5rem; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+
+<div class="wrap">
+  <!-- Header -->
+  <div class="header">
+    <a href="../index.html" class="back-link">&larr; Studio</a>
+    <h1>UIUX<span>360</span> Acceptance</h1>
+    <span class="badge">P4 Preview</span>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-panel="rwd" onclick="switchTab(this)">
+      <span class="icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+      </span>
+      RWD Test
+    </button>
+    <button class="tab" role="tab" data-panel="darkmode" onclick="switchTab(this)">
+      <span class="icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </span>
+      Dark Mode
+    </button>
+    <button class="tab" role="tab" data-panel="a11y" onclick="switchTab(this)">
+      <span class="icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+      Accessibility
+    </button>
+  </div>
+
+  <!-- ═══════ Panel 1: RWD ═══════ -->
+  <div class="panel active" id="panel-rwd">
+    <div class="page-select">
+      <label for="rwd-page">Page:</label>
+      <select id="rwd-page" onchange="loadPage(this.value)">
+        <option value="gallery.html">Component Gallery (P2)</option>
+        <option value="interactions.html">Interactions (P3)</option>
+        <option value="../index.html">Studio Hub</option>
+      </select>
+    </div>
+
+    <div class="viewport-bar">
+      <button class="vp-preset" data-w="375" data-h="667" onclick="setViewport(this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+        Mobile
+      </button>
+      <button class="vp-preset" data-w="768" data-h="1024" onclick="setViewport(this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>
+        Tablet
+      </button>
+      <button class="vp-preset active" data-w="1024" data-h="768" onclick="setViewport(this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>
+        Desktop
+      </button>
+      <button class="vp-preset" data-w="1440" data-h="900" onclick="setViewport(this)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><rect x="1" y="4" width="22" height="14" rx="2"/><path d="M1 18h22"/></svg>
+        Wide
+      </button>
+      <div class="vp-custom">
+        <input type="number" id="vp-w" value="1024" min="280" max="2560" onchange="applyCustomVP()">
+        <span class="x">&times;</span>
+        <input type="number" id="vp-h" value="768" min="200" max="1600" onchange="applyCustomVP()">
+      </div>
+    </div>
+
+    <div class="viewport-stage">
+      <div class="viewport-frame" id="vp-frame" style="width:100%;max-width:1024px;height:500px;">
+        <iframe id="rwd-iframe" src="gallery.html" loading="lazy"></iframe>
+      </div>
+      <div class="vp-ruler" id="vp-ruler">1024 &times; 768</div>
+    </div>
+  </div>
+
+  <!-- ═══════ Panel 2: Dark Mode ═══════ -->
+  <div class="panel" id="panel-darkmode">
+    <div class="page-select">
+      <label for="dm-page">Page:</label>
+      <select id="dm-page" onchange="loadDMPage(this.value)">
+        <option value="gallery.html">Component Gallery (P2)</option>
+        <option value="interactions.html">Interactions (P3)</option>
+        <option value="../index.html">Studio Hub</option>
+      </select>
+    </div>
+
+    <p class="section-label">Side-by-Side Comparison</p>
+    <div class="dm-compare">
+      <div class="dm-pane">
+        <span class="dm-pane-label light">Light</span>
+        <iframe id="dm-light" src="gallery.html" loading="lazy"></iframe>
+      </div>
+      <div class="dm-pane">
+        <span class="dm-pane-label dark">Dark</span>
+        <iframe id="dm-dark" src="gallery.html" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <p class="section-label">Contrast Checker</p>
+    <div class="card">
+      <div class="contrast-tool">
+        <div class="contrast-input">
+          <label for="cc-fg">Foreground</label>
+          <input type="text" id="cc-fg" value="#1A1A1E" oninput="checkContrast()">
+        </div>
+        <div class="contrast-input">
+          <label for="cc-bg">Background</label>
+          <input type="text" id="cc-bg" value="#FAFAF8" oninput="checkContrast()">
+        </div>
+        <div>
+          <div class="contrast-result" id="cc-result">
+            <span class="contrast-ratio" id="cc-ratio">19.4:1</span>
+            <div class="contrast-badges">
+              <span class="contrast-badge pass" id="cc-aa">AA &#10003;</span>
+              <span class="contrast-badge pass" id="cc-aaa">AAA &#10003;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="cc-preview" style="padding:12px 16px;border-radius:var(--radius-xs);margin-top:8px;font-size:0.85rem;">
+        Sample text for contrast preview
+      </div>
+    </div>
+
+    <p class="section-label mt-1">Token Palette</p>
+    <div class="token-grid" id="token-grid"></div>
+  </div>
+
+  <!-- ═══════ Panel 3: Accessibility ═══════ -->
+  <div class="panel" id="panel-a11y">
+    <div class="a11y-progress">
+      <div class="a11y-ring">
+        <svg viewBox="0 0 36 36">
+          <circle class="a11y-ring-bg" cx="18" cy="18" r="15.5" fill="none" stroke-width="3"/>
+          <circle class="a11y-ring-fill" id="a11y-circle" cx="18" cy="18" r="15.5" fill="none" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="97.39" stroke-dashoffset="97.39"/>
+        </svg>
+        <div class="a11y-ring-text" id="a11y-pct">0%</div>
+      </div>
+      <div>
+        <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">WCAG 2.1 AA Checklist</div>
+        <div style="font-size:0.75rem;color:var(--fg-3);">
+          <span class="a11y-stats">
+            <span><span class="a11y-stat-num" id="a11y-done">0</span> <span class="a11y-stat-label">done</span></span>
+            <span><span class="a11y-stat-num" id="a11y-total">0</span> <span class="a11y-stat-label">total</span></span>
+          </span>
+        </div>
+      </div>
+      <button class="a11y-reset" style="margin-left:auto;" onclick="resetChecklist()">Reset All</button>
+    </div>
+
+    <div id="a11y-list"></div>
+  </div>
+</div>
+
+<script>
+// ── Theme ──
+function toggleTheme() {
+  const root = document.documentElement;
+  const current = root.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : current === 'light' ? null : 'dark';
+  if (next) root.setAttribute('data-theme', next);
+  else root.removeAttribute('data-theme');
+  try { localStorage.setItem('uiux360-theme', next || 'system'); } catch(e) {}
+}
+try {
+  const saved = localStorage.getItem('uiux360-theme');
+  if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+} catch(e) {}
+
+// ── Tabs ──
+function switchTab(el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-' + el.dataset.panel).classList.add('active');
+}
+
+// ═══ Panel 1: RWD ═══
+let currentW = 1024, currentH = 768;
+function setViewport(btn) {
+  document.querySelectorAll('.vp-preset').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentW = parseInt(btn.dataset.w);
+  currentH = parseInt(btn.dataset.h);
+  applyViewport();
+}
+function applyCustomVP() {
+  currentW = Math.max(280, Math.min(2560, parseInt(document.getElementById('vp-w').value) || 1024));
+  currentH = Math.max(200, Math.min(1600, parseInt(document.getElementById('vp-h').value) || 768));
+  document.querySelectorAll('.vp-preset').forEach(b => b.classList.remove('active'));
+  applyViewport();
+}
+function applyViewport() {
+  const frame = document.getElementById('vp-frame');
+  const stage = document.querySelector('.viewport-stage');
+  const stageW = stage.clientWidth - 48;
+  const scale = Math.min(1, stageW / currentW);
+  const displayW = currentW * scale;
+  const displayH = currentH * scale;
+  frame.style.width = currentW + 'px';
+  frame.style.height = currentH + 'px';
+  frame.style.transform = `scale(${scale})`;
+  frame.style.transformOrigin = 'top center';
+  stage.style.height = (displayH + 48) + 'px';
+  document.getElementById('vp-w').value = currentW;
+  document.getElementById('vp-h').value = currentH;
+  document.getElementById('vp-ruler').textContent = currentW + ' × ' + currentH;
+}
+function loadPage(url) {
+  document.getElementById('rwd-iframe').src = url;
+}
+window.addEventListener('resize', () => applyViewport());
+
+// ═══ Panel 2: Dark Mode ═══
+function loadDMPage(url) {
+  const lightFrame = document.getElementById('dm-light');
+  const darkFrame = document.getElementById('dm-dark');
+  lightFrame.src = url;
+  darkFrame.src = url;
+  darkFrame.onload = function() {
+    try { darkFrame.contentDocument.documentElement.setAttribute('data-theme','dark'); } catch(e) {}
+  };
+}
+document.getElementById('dm-dark').onload = function() {
+  try { this.contentDocument.documentElement.setAttribute('data-theme','dark'); } catch(e) {}
+};
+
+// Contrast checker
+function hexToRgb(hex) {
+  hex = hex.replace('#','');
+  if (hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+  const n = parseInt(hex, 16);
+  return [(n>>16)&255, (n>>8)&255, n&255];
+}
+function luminance(r,g,b) {
+  const [rs,gs,bs] = [r,g,b].map(c => {
+    c = c/255;
+    return c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4);
+  });
+  return 0.2126*rs + 0.7152*gs + 0.0722*bs;
+}
+function contrastRatio(hex1, hex2) {
+  const [r1,g1,b1] = hexToRgb(hex1);
+  const [r2,g2,b2] = hexToRgb(hex2);
+  const l1 = luminance(r1,g1,b1);
+  const l2 = luminance(r2,g2,b2);
+  const lighter = Math.max(l1,l2), darker = Math.min(l1,l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+function checkContrast() {
+  const fg = document.getElementById('cc-fg').value;
+  const bg = document.getElementById('cc-bg').value;
+  if (!/^#[0-9a-fA-F]{3,6}$/.test(fg) || !/^#[0-9a-fA-F]{3,6}$/.test(bg)) return;
+  const ratio = contrastRatio(fg, bg);
+  document.getElementById('cc-ratio').textContent = ratio.toFixed(1) + ':1';
+  const aa = ratio >= 4.5;
+  const aaa = ratio >= 7;
+  document.getElementById('cc-aa').className = 'contrast-badge ' + (aa ? 'pass' : 'fail');
+  document.getElementById('cc-aa').innerHTML = 'AA ' + (aa ? '&#10003;' : '&#10007;');
+  document.getElementById('cc-aaa').className = 'contrast-badge ' + (aaa ? 'pass' : 'fail');
+  document.getElementById('cc-aaa').innerHTML = 'AAA ' + (aaa ? '&#10003;' : '&#10007;');
+  const preview = document.getElementById('cc-preview');
+  preview.style.background = bg;
+  preview.style.color = fg;
+}
+checkContrast();
+
+// Token palette display
+const tokens = [
+  { name: '--bg', light: '#FAFAF8', dark: '#09090B' },
+  { name: '--bg-surface', light: '#FFFFFF', dark: '#18181B' },
+  { name: '--bg-muted', light: '#F4F4F2', dark: '#27272A' },
+  { name: '--fg', light: '#1A1A1E', dark: '#FAFAFA' },
+  { name: '--fg-2', light: '#52525B', dark: '#A1A1AA' },
+  { name: '--fg-3', light: '#A1A1AA', dark: '#71717A' },
+  { name: '--primary', light: '#4F46E5', dark: '#6366F1' },
+  { name: '--accent', light: '#EC6547', dark: '#F0806C' },
+  { name: '--success', light: '#16A34A', dark: '#22C55E' },
+  { name: '--warning', light: '#D97706', dark: '#F59E0B' },
+  { name: '--error', light: '#DC2626', dark: '#EF4444' },
+  { name: '--info', light: '#2563EB', dark: '#3B82F6' },
+  { name: '--border', light: '#E4E4E7', dark: '#27272A' },
+];
+function renderTokens() {
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const override = document.documentElement.getAttribute('data-theme');
+  const useDark = override === 'dark' || (override !== 'light' && isDark);
+  const grid = document.getElementById('token-grid');
+  grid.innerHTML = tokens.map(t => {
+    const val = useDark ? t.dark : t.light;
+    return `<div class="token-item">
+      <div class="token-swatch" style="background:${val}"></div>
+      <div><div class="token-name">${t.name}</div><div class="token-value">${val}</div></div>
+    </div>`;
+  }).join('');
+}
+renderTokens();
+new MutationObserver(renderTokens).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+// ═══ Panel 3: Accessibility Checklist ═══
+const a11yData = [
+  {
+    cat: 'Perceivable',
+    icon: '&#x1f441;',
+    color: 'var(--info)',
+    bgColor: 'var(--info-m)',
+    items: [
+      { id: 'p1', text: '<strong>Non-text content</strong> — All images have descriptive alt text; decorative images use alt=""' },
+      { id: 'p2', text: '<strong>Color contrast</strong> — Text meets 4.5:1 ratio (normal) or 3:1 (large/bold) against background' },
+      { id: 'p3', text: '<strong>Resize text</strong> — Content remains readable and functional at 200% zoom' },
+      { id: 'p4', text: '<strong>Responsive layout</strong> — No horizontal scrolling at 320px width; content reflows properly' },
+      { id: 'p5', text: '<strong>Color independence</strong> — Information is not conveyed by color alone; icons or labels supplement color cues' },
+      { id: 'p6', text: '<strong>Typography</strong> — Body text uses relative units (rem/em); line height is at least 1.5' },
+      { id: 'p7', text: '<strong>Media captions</strong> — Audio/video content has captions or transcripts when applicable' },
+    ]
+  },
+  {
+    cat: 'Operable',
+    icon: '&#x2328;',
+    color: 'var(--accent)',
+    bgColor: 'var(--accent-m)',
+    items: [
+      { id: 'o1', text: '<strong>Keyboard navigation</strong> — All interactive elements are reachable and operable via keyboard alone' },
+      { id: 'o2', text: '<strong>Focus visible</strong> — Focus indicator is clearly visible on all interactive elements (minimum 2px outline)' },
+      { id: 'o3', text: '<strong>Focus order</strong> — Tab order follows a logical reading sequence; no focus traps' },
+      { id: 'o4', text: '<strong>Skip navigation</strong> — A "Skip to main content" link is available on pages with repeated navigation' },
+      { id: 'o5', text: '<strong>Touch targets</strong> — Interactive elements are at least 44&times;44px for touch accessibility' },
+      { id: 'o6', text: '<strong>Motion control</strong> — Animations respect prefers-reduced-motion; no auto-playing motion > 5s' },
+      { id: 'o7', text: '<strong>No timing</strong> — Users are not forced to respond within a time limit, or can extend/disable timers' },
+    ]
+  },
+  {
+    cat: 'Understandable',
+    icon: '&#x1f4ac;',
+    color: 'var(--success)',
+    bgColor: 'var(--success-m)',
+    items: [
+      { id: 'u1', text: '<strong>Language</strong> — Page has a lang attribute on &lt;html&gt;; content changes are marked with lang=""' },
+      { id: 'u2', text: '<strong>Consistent navigation</strong> — Navigation patterns are consistent across pages' },
+      { id: 'u3', text: '<strong>Error identification</strong> — Form errors are clearly described and associated with their fields' },
+      { id: 'u4', text: '<strong>Labels</strong> — All form inputs have visible labels or accessible names (aria-label)' },
+      { id: 'u5', text: '<strong>Instructions</strong> — Required fields are indicated; input formats are explained before submission' },
+      { id: 'u6', text: '<strong>Predictable</strong> — Changing settings or focus does not trigger unexpected context changes' },
+    ]
+  },
+  {
+    cat: 'Robust',
+    icon: '&#x1f527;',
+    color: 'var(--warning)',
+    bgColor: 'var(--warning-m)',
+    items: [
+      { id: 'r1', text: '<strong>Valid HTML</strong> — No duplicate IDs; elements are properly nested and closed' },
+      { id: 'r2', text: '<strong>ARIA roles</strong> — ARIA roles, states and properties are used correctly (role, aria-label, aria-expanded)' },
+      { id: 'r3', text: '<strong>Semantic HTML</strong> — Headings (h1-h6) form a logical outline; lists use &lt;ul&gt;/&lt;ol&gt;; tables use &lt;th&gt;' },
+      { id: 'r4', text: '<strong>Name, Role, Value</strong> — Custom components expose accessible name, role and state to assistive tech' },
+      { id: 'r5', text: '<strong>Status messages</strong> — Dynamic content changes are announced with aria-live or role="alert"' },
+      { id: 'r6', text: '<strong>Dark mode</strong> — All tokens resolve in both themes; no hardcoded colors leak through' },
+    ]
+  }
+];
+
+let checkedItems = {};
+try { checkedItems = JSON.parse(localStorage.getItem('uiux360-a11y') || '{}'); } catch(e) {}
+
+function renderChecklist() {
+  const container = document.getElementById('a11y-list');
+  let total = 0, done = 0;
+  container.innerHTML = a11yData.map(cat => {
+    const catDone = cat.items.filter(i => checkedItems[i.id]).length;
+    total += cat.items.length;
+    done += catDone;
+    return `
+      <div class="a11y-category">
+        <div class="a11y-cat-header${catDone === cat.items.length ? ' open' : ' open'}" onclick="toggleCat(this)">
+          <div class="a11y-cat-icon" style="background:${cat.bgColor};color:${cat.color}">${cat.icon}</div>
+          <div class="a11y-cat-title">${cat.cat}</div>
+          <div class="a11y-cat-count">${catDone}/${cat.items.length}</div>
+          <svg class="a11y-cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="a11y-items open">
+          ${cat.items.map(item => `
+            <div class="a11y-item${checkedItems[item.id] ? ' done' : ''}" data-id="${item.id}">
+              <div class="a11y-check${checkedItems[item.id] ? ' checked' : ''}" onclick="toggleCheck('${item.id}', this)">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div class="a11y-label">${item.text}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('a11y-total').textContent = total;
+  document.getElementById('a11y-done').textContent = done;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('a11y-pct').textContent = pct + '%';
+  const circle = document.getElementById('a11y-circle');
+  const circumference = 97.39;
+  circle.style.strokeDashoffset = circumference - (circumference * pct / 100);
+}
+
+function toggleCheck(id, el) {
+  checkedItems[id] = !checkedItems[id];
+  try { localStorage.setItem('uiux360-a11y', JSON.stringify(checkedItems)); } catch(e) {}
+  renderChecklist();
+}
+
+function toggleCat(header) {
+  header.classList.toggle('open');
+  const items = header.nextElementSibling;
+  items.classList.toggle('open');
+}
+
+function resetChecklist() {
+  checkedItems = {};
+  try { localStorage.removeItem('uiux360-a11y'); } catch(e) {}
+  renderChecklist();
+}
+
+renderChecklist();
+applyViewport();
+</script>
