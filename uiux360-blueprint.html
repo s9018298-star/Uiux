@@ -1,0 +1,795 @@
+<title>UIUX360 Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* Layout: Immersive studio blueprint — editorial vertical scroll with frosted glass panels */
+:root {
+  --bg: #0A0F1C;
+  --bg-surface: rgba(15, 22, 42, 0.7);
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-hover: rgba(255, 255, 255, 0.08);
+  --fg: #E8ECF4;
+  --fg-muted: #8892A8;
+  --fg-dim: #566180;
+  --accent-indigo: #6C7AE8;
+  --accent-coral: #F0806C;
+  --accent-mint: #5EDAAF;
+  --accent-amber: #F5C26B;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(108, 122, 232, 0.4);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --glow-indigo: 0 0 60px rgba(108, 122, 232, 0.15);
+  --glow-coral: 0 0 60px rgba(240, 128, 108, 0.12);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F5F3F0;
+    --bg-surface: rgba(255, 255, 255, 0.85);
+    --bg-glass: rgba(255, 255, 255, 0.6);
+    --bg-glass-hover: rgba(255, 255, 255, 0.8);
+    --fg: #1A1D2B;
+    --fg-muted: #5C6274;
+    --fg-dim: #9098AD;
+    --accent-indigo: #4F5BD5;
+    --accent-coral: #E06550;
+    --accent-mint: #2BAD7E;
+    --accent-amber: #D4A030;
+    --border: rgba(0, 0, 0, 0.08);
+    --border-active: rgba(79, 91, 213, 0.3);
+    --glow-indigo: 0 0 60px rgba(79, 91, 213, 0.1);
+    --glow-coral: 0 0 60px rgba(224, 101, 80, 0.08);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F5F3F0;
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  --bg-glass: rgba(255, 255, 255, 0.6);
+  --bg-glass-hover: rgba(255, 255, 255, 0.8);
+  --fg: #1A1D2B;
+  --fg-muted: #5C6274;
+  --fg-dim: #9098AD;
+  --accent-indigo: #4F5BD5;
+  --accent-coral: #E06550;
+  --accent-mint: #2BAD7E;
+  --accent-amber: #D4A030;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-active: rgba(79, 91, 213, 0.3);
+  --glow-indigo: 0 0 60px rgba(79, 91, 213, 0.1);
+  --glow-coral: 0 0 60px rgba(224, 101, 80, 0.08);
+  color-scheme: light;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 960px; margin: 0 auto; }
+
+/* Hero */
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 4rem);
+  padding-bottom: 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -120px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(108,122,232,0.15) 0%, rgba(240,128,108,0.08) 50%, transparent 70%);
+  pointer-events: none;
+  animation: pulse 8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-mint); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  position: relative;
+}
+.hero h1 .accent { color: var(--accent-indigo); }
+.hero p.sub {
+  font-size: 1.05rem;
+  color: var(--fg-muted);
+  max-width: 540px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+}
+
+/* Stats row */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.stat {
+  text-align: center;
+}
+.stat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--accent-indigo);
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Section */
+section { margin-bottom: 4rem; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  letter-spacing: 0.08em;
+}
+.section-header h2 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Pillar card */
+.pillar {
+  background: var(--bg-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.pillar:hover {
+  border-color: var(--border-active);
+  box-shadow: var(--glow-indigo);
+}
+.pillar-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+}
+.pillar-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.pillar-icon.p1 { background: rgba(108,122,232,0.15); color: var(--accent-indigo); }
+.pillar-icon.p2 { background: rgba(240,128,108,0.12); color: var(--accent-coral); }
+.pillar-icon.p3 { background: rgba(94,218,175,0.12); color: var(--accent-mint); }
+.pillar-icon.p4 { background: rgba(245,194,107,0.12); color: var(--accent-amber); }
+.pillar-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.pillar-desc {
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+/* Scenario cards */
+.scenarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+.scenario {
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.scenario:hover { background: var(--bg-glass-hover); }
+.scenario-trigger {
+  color: var(--fg-dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.scenario-text {
+  color: var(--fg);
+  line-height: 1.5;
+}
+.scenario-output {
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* Tool tags */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1rem;
+}
+.tool-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--bg-glass);
+  color: var(--fg-muted);
+  transition: background 0.2s, color 0.2s;
+}
+.tool-tag:hover { background: var(--bg-glass-hover); color: var(--fg); }
+.tool-tag .dot-sm {
+  width: 5px; height: 5px; border-radius: 50%;
+}
+.dot-ref { background: var(--accent-indigo); }
+.dot-skill { background: var(--accent-mint); }
+.dot-lib { background: var(--accent-coral); }
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  margin-bottom: 2rem;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Skill integration table */
+.integration {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+}
+.integration th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.integration td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.integration tr:last-child td { border-bottom: none; }
+.integration .skill-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent-mint);
+}
+.integration .pillar-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.p1-badge { background: rgba(108,122,232,0.15); color: var(--accent-indigo); }
+.p2-badge { background: rgba(240,128,108,0.12); color: var(--accent-coral); }
+.p3-badge { background: rgba(94,218,175,0.12); color: var(--accent-mint); }
+.p4-badge { background: rgba(245,194,107,0.12); color: var(--accent-amber); }
+
+/* Flow */
+.flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 2rem 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.flow-step {
+  flex: 1;
+  min-width: 180px;
+  scroll-snap-align: start;
+  padding: 1.2rem;
+  text-align: center;
+  position: relative;
+}
+.flow-step::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid var(--fg-dim);
+  opacity: 0.3;
+}
+.flow-step:last-child::after { display: none; }
+.flow-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--fg-dim);
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+.flow-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+.flow-detail {
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+  line-height: 1.4;
+}
+
+/* Pros/Cons */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+@media (max-width: 600px) { .analysis-grid { grid-template-columns: 1fr; } }
+.analysis-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.2rem;
+}
+.analysis-card h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.analysis-card.pros h4 { color: var(--accent-mint); }
+.analysis-card.cons h4 { color: var(--accent-coral); }
+.analysis-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.analysis-card li {
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+  line-height: 1.5;
+  padding-left: 16px;
+  position: relative;
+}
+.analysis-card li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.analysis-card.pros li::before { background: var(--accent-mint); }
+.analysis-card.cons li::before { background: var(--accent-coral); }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 3rem 0;
+  color: var(--fg-dim);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+footer strong { color: var(--fg-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge"><span class="dot"></span> Blueprint v1.0</div>
+    <h1>UIUX<span class="accent">360</span> 工作室</h1>
+    <p class="sub">從美感規範到瀏覽器驗收，四大支柱覆蓋設計全流程。<br>貼上需求，取得對應的元件、動效與品質標準。</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">設計支柱</div></div>
+      <div class="stat"><div class="stat-num">16</div><div class="stat-label">開源工具參考</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">整合既有 Skills</div></div>
+      <div class="stat"><div class="stat-num">12</div><div class="stat-label">使用者情境</div></div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:var(--accent-mint)"></span> 既有 Skill</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--accent-indigo)"></span> 設計參考</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--accent-coral)"></span> 元件/工具庫</div>
+  </div>
+
+  <!-- Workflow -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">00</span>
+      <h2>設計工作流</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">STEP 01</div>
+        <div class="flow-label" style="color:var(--accent-indigo)">需求輸入</div>
+        <div class="flow-detail">貼上 PRD、截圖、口語描述或設計稿</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STEP 02</div>
+        <div class="flow-label" style="color:var(--accent-indigo)">品質審查</div>
+        <div class="flow-detail">自動套用設計規範，審查配色、字型、間距</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STEP 03</div>
+        <div class="flow-label" style="color:var(--accent-coral)">元件產出</div>
+        <div class="flow-detail">依需求匹配對應的元件、動效、佈局模式</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STEP 04</div>
+        <div class="flow-label" style="color:var(--accent-mint)">互動強化</div>
+        <div class="flow-detail">加入微互動、過場動畫、回饋效果</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STEP 05</div>
+        <div class="flow-label" style="color:var(--accent-amber)">驗收交付</div>
+        <div class="flow-detail">跨裝置預覽、瀏覽器測試、視覺回歸</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 1 -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">P1</span>
+      <h2>美感與設計規範</h2>
+    </div>
+    <div class="pillar">
+      <div class="pillar-top">
+        <div class="pillar-icon p1">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        </div>
+        <div>
+          <div class="pillar-title">設計品質的守門員</div>
+          <div class="pillar-desc">整合業界頂尖設計 skill 的品質判斷標準：配色理論、字型搭配、間距韻律、對比度可及性。不是教你規則，而是在你產出時自動把關。</div>
+        </div>
+      </div>
+
+      <div class="scenarios">
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「這個配色看起來很廉價，幫我調整」</div>
+          <div class="scenario-output">→ 分析對比度、色相關係，產出符合 WCAG AA 的調色建議</div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「幫我選一組適合金融產品的字型」</div>
+          <div class="scenario-output">→ 推薦 serif + sans-serif 配對，附上 scale 與 weight 規範</div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「這頁面哪裡不對，看起來很 AI」</div>
+          <div class="scenario-output">→ 審查 anti-slop 清單：是否落入 cream+serif、gradient hero 等窠臼</div>
+        </div>
+      </div>
+
+      <div class="tools">
+        <span class="tool-tag"><span class="dot-sm dot-ref"></span> taste-skill 品質層</span>
+        <span class="tool-tag"><span class="dot-sm dot-ref"></span> impeccable 審查</span>
+        <span class="tool-tag"><span class="dot-sm dot-ref"></span> ui-ux-pro-max 色票</span>
+        <span class="tool-tag"><span class="dot-sm dot-skill"></span> morning-fog-studio</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Tailwind CSS</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Open Props</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 2 -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">P2</span>
+      <h2>原型、樣式與基礎元件</h2>
+    </div>
+    <div class="pillar">
+      <div class="pillar-top">
+        <div class="pillar-icon p2">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div>
+          <div class="pillar-title">能點的骨架，能用的元件</div>
+          <div class="pillar-desc">以 shadcn/ui 的 copy-paste 哲學為核心，結合 DIP 色票體系產出可互動的 HTML Prototype。從 Button 到 Data Table，40+ 基礎元件隨取即用，且你擁有全部原始碼。</div>
+        </div>
+      </div>
+
+      <div class="scenarios">
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「幫我做一個後台的表單頁面 prototype」</div>
+          <div class="scenario-output">→ 調用 prototype-builder，套用 DIP 色票，產出可互動的 HTML</div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「我需要 Card + Badge + Avatar 的組合」</div>
+          <div class="scenario-output">→ 產出帶 token 的元件 snippet，可直接嵌入現有頁面</div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「列出所有可用的基礎元件」</div>
+          <div class="scenario-output">→ 展示 Bento 元件牆，分類瀏覽、點擊預覽、複製程式碼</div>
+        </div>
+      </div>
+
+      <div class="tools">
+        <span class="tool-tag"><span class="dot-sm dot-skill"></span> prototype-builder</span>
+        <span class="tool-tag"><span class="dot-sm dot-skill"></span> smooth-ui-components</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> shadcn/ui 40+ 元件</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Lucide 1600+ 圖示</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Tailwind CSS</span>
+        <span class="tool-tag"><span class="dot-sm dot-ref"></span> Penpot 設計稿</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 3 -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">P3</span>
+      <h2>微互動、動畫與常用元件</h2>
+    </div>
+    <div class="pillar">
+      <div class="pillar-top">
+        <div class="pillar-icon p3">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m15.5 7.5 2.8-2.8"/><path d="M20 12h-4"/><path d="m15.5 16.5 2.8 2.8"/><path d="M12 18v4"/><path d="m4.9 19.1 2.8-2.8"/><path d="M4 12h4"/><path d="m4.9 4.9 2.8 2.8"/></svg>
+        </div>
+        <div>
+          <div class="pillar-title">讓介面活起來</div>
+          <div class="pillar-desc">融合 Emil Kowalski 的動畫工藝標準與 Motion/Magic UI 的元件庫。從 hover 回饋到頁面過場，從 Toast 通知到拖拉排序，涵蓋所有「讓產品感覺絲滑」的互動模式。</div>
+        </div>
+      </div>
+
+      <div class="scenarios">
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「這個列表要能拖拉排序」</div>
+          <div class="scenario-output">→ 參考 dnd-kit 模式，產出帶 spring 動畫的可拖拉列表</div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「加一個成功提示的 toast」</div>
+          <div class="scenario-output">→ 參考 Sonner 風格，產出帶滑入動畫的 toast 元件</div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「做一組炫砲的 landing page 動畫」</div>
+          <div class="scenario-output">→ 調用 Magic UI 模式：Shimmer Button、Border Beam、Particles 等</div>
+        </div>
+      </div>
+
+      <div class="tools">
+        <span class="tool-tag"><span class="dot-sm dot-skill"></span> smooth-ui-components</span>
+        <span class="tool-tag"><span class="dot-sm dot-ref"></span> emilkowalski/skills 動畫</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Motion (Framer)</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Magic UI 150+</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Floating UI</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Sonner Toast</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> dnd-kit 拖拉</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Recharts 圖表</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 4 -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">P4</span>
+      <h2>預覽與瀏覽器驗收</h2>
+    </div>
+    <div class="pillar">
+      <div class="pillar-top">
+        <div class="pillar-icon p4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div>
+          <div class="pillar-title">看到的就是交付的</div>
+          <div class="pillar-desc">整合 Storybook 的元件隔離預覽概念、Playwright 的跨瀏覽器自動化測試，以及 artifact-emulator 的截圖驗收。確保每個元件在每個裝置、每個瀏覽器上都如預期呈現。</div>
+        </div>
+      </div>
+
+      <div class="scenarios">
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「這頁面在手機上是不是跑版了」</div>
+          <div class="scenario-output">→ 用 artifact-emulator 截圖桌面/手機版，對比呈現</div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「幫我做驗收清單」</div>
+          <div class="scenario-output">→ 產出覆蓋 RWD、暗色模式、可及性、效能的檢核表</div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-trigger">使用者說</div>
+          <div class="scenario-text">「這個元件要能獨立預覽和測試」</div>
+          <div class="scenario-output">→ 以 Storybook 概念產出隔離預覽頁，附互動控制面板</div>
+        </div>
+      </div>
+
+      <div class="tools">
+        <span class="tool-tag"><span class="dot-sm dot-skill"></span> artifact-emulator</span>
+        <span class="tool-tag"><span class="dot-sm dot-skill"></span> po-review</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Storybook</span>
+        <span class="tool-tag"><span class="dot-sm dot-lib"></span> Playwright</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skill Integration -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">INT</span>
+      <h2>既有 Skill 整合對照</h2>
+    </div>
+    <div class="pillar" style="padding:0; overflow:hidden;">
+      <table class="integration">
+        <thead>
+          <tr>
+            <th>既有 Skill</th>
+            <th>對應支柱</th>
+            <th>在 UIUX360 的角色</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="skill-name">morning-fog-studio</span></td>
+            <td><span class="pillar-badge p1-badge">P1</span></td>
+            <td>DIP 品牌視覺語言 — 毛玻璃、靛藍粉橘、Noto Serif TC 字型體系，作為預設主題之一</td>
+          </tr>
+          <tr>
+            <td><span class="skill-name">smooth-ui-components</span></td>
+            <td><span class="pillar-badge p2-badge">P2</span> <span class="pillar-badge p3-badge">P3</span></td>
+            <td>微互動元件引擎 — 產出 bento 展示牆、絲滑元件 snippet，橫跨元件與動效兩個支柱</td>
+          </tr>
+          <tr>
+            <td><span class="skill-name">prototype-builder</span></td>
+            <td><span class="pillar-badge p2-badge">P2</span></td>
+            <td>原型快速產出 — 將功能需求轉為可互動 HTML，套用 DIP 色票</td>
+          </tr>
+          <tr>
+            <td><span class="skill-name">artifact-emulator</span></td>
+            <td><span class="pillar-badge p4-badge">P4</span></td>
+            <td>視覺驗收 — 截圖預覽產出的 artifact，確認桌面/手機呈現正確</td>
+          </tr>
+          <tr>
+            <td><span class="skill-name">po-review</span></td>
+            <td><span class="pillar-badge p4-badge">P4</span></td>
+            <td>產出物品質審查 — 以 PO 視角檢核完成度，作為交付前的最終確認</td>
+          </tr>
+          <tr>
+            <td><span class="skill-name">functional-map</span></td>
+            <td><span class="pillar-badge p1-badge">P1</span> <span class="pillar-badge p2-badge">P2</span></td>
+            <td>需求結構化 — 在設計前先釐清功能層級，確保元件規劃有所本</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Analysis -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">A</span>
+      <h2>利弊分析</h2>
+    </div>
+    <div class="analysis-grid">
+      <div class="analysis-card pros">
+        <h4>Pros 優勢</h4>
+        <ul>
+          <li>四支柱覆蓋設計全生命週期，不再各做各的</li>
+          <li>整合 6 個既有 skill，不重複造輪子</li>
+          <li>吸收頂尖開源工具的設計哲學（非搬運程式碼）</li>
+          <li>Token-first 架構，主題切換一行完成</li>
+          <li>使用者情境驅動，貼需求就能觸發對應流程</li>
+          <li>純 HTML/CSS/JS 產出，不綁框架，到處能用</li>
+        </ul>
+      </div>
+      <div class="analysis-card cons">
+        <h4>Cons 風險與緩解</h4>
+        <ul>
+          <li>範圍大 → 分 MVP 迭代：先 P1+P2 核心，再補 P3+P4</li>
+          <li>Skill 整合可能有觸發詞衝突 → 建立明確的路由邏輯</li>
+          <li>純 CSS 動畫有極限 → 預留 JS hook 接口，複雜動效用 script</li>
+          <li>設計參考工具更新快 → 規劃每季 review 機制</li>
+          <li>12 個情境不可能一次做完 → 先做高頻場景，低頻的按需擴充</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Next Steps -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">MVP</span>
+      <h2>建議下一步</h2>
+    </div>
+    <div class="pillar">
+      <div class="pillar-desc" style="font-size:0.95rem; color: var(--fg); line-height: 1.8;">
+        <strong style="color:var(--accent-indigo)">Phase 1</strong> — 建立 Design Token 系統 + 8 個核心基礎元件（Button, Input, Card, Badge, Avatar, Toggle, Tooltip, Modal），產出 Bento 展示牆作為元件目錄<br><br>
+        <strong style="color:var(--accent-coral)">Phase 2</strong> — 加入微互動層（hover / focus / loading 動畫）+ Toast / Dropdown / Tabs 等常用元件，整合 smooth-ui-components<br><br>
+        <strong style="color:var(--accent-mint)">Phase 3</strong> — 建立驗收流程：RWD 測試頁 + 暗色模式檢查 + 可及性清單，整合 artifact-emulator<br><br>
+        <strong style="color:var(--accent-amber)">Phase 4</strong> — 打造 UIUX360 Skill，將四大支柱的調度邏輯封裝成一個統一入口
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    UIUX<strong>360</strong> Studio Blueprint &middot; Built on DIP Design System &middot; 16 Open Source References
+  </footer>
+</div>
