@@ -27,8 +27,8 @@ animations/      → Motion library
   micro-interactions.css → Hover, press, loading, skeleton patterns
 
 showcase/        → Interactive demos
-  gallery.html      → 8 core components (P2)
-  interactions.html → 9 interaction patterns (P3)
+  gallery.html      → 24 core components (P2)
+  interactions.html → 20 interaction patterns (P3)
   preview.html      → Acceptance tools (P4)
 ```
 
@@ -75,7 +75,7 @@ showcase/        → Interactive demos
 - Variant options (size, state, theme)
 - Interactive states (hover, focus, active, disabled, loading)
 
-**16 Core Components (from `showcase/gallery.html`):**
+**24 Core Components (from `showcase/gallery.html`):**
 
 1. **Button** — 5 variants: primary, secondary, ghost, destructive, outline + disabled + loading spinner
 2. **Input** — Plain, with icon, error state, textarea
@@ -93,6 +93,14 @@ showcase/        → Interactive demos
 14. **Table** — Sortable column headers with data rows
 15. **Empty State** — Illustration + message + action CTA
 16. **Stat Card** — Number, label, trend indicator
+17. **Stepper** — 4-step progress with connecting lines and checkmarks
+18. **Segmented Control** — Pill selector with sliding background indicator
+19. **Star Rating** — 5-star clickable rating with scale animation
+20. **Search Bar** — Input with search icon, keyboard shortcut badge, results dropdown
+21. **Checkbox List** — Custom animated checkboxes with completion counter
+22. **Command Palette** — ⌘K modal with search and command items
+23. **Chat Bubble** — User/assistant message alternation with avatar initials
+24. **Calendar** — Mini month grid with today highlight and date selection
 
 **Component code patterns:**
 - `body { background: var(--color-bg); color: var(--color-fg); }` always explicit
@@ -133,7 +141,7 @@ showcase/        → Interactive demos
 - `.dot-pulse` — 3 bouncing dots
 - `.skeleton` / `.skeleton-text` / `.skeleton-avatar` — shimmer loading blocks
 
-**15 Interaction Patterns (from `showcase/interactions.html`):**
+**20 Interaction Patterns (from `showcase/interactions.html`):**
 1. **Toast** — Sonner-style, 4 types, auto-dismiss 4s, progress bar, max 3 stacked
 2. **Dropdown** — Scale+fade entrance, Escape to close, click-outside dismiss
 3. **Tabs** — Sliding ink indicator, animated content transition
@@ -149,6 +157,11 @@ showcase/        → Interactive demos
 13. **Before/After Slider** — Draggable image comparison divider
 14. **Counter Animation** — Number count-up with easing
 15. **Confetti** — CSS particle celebration effect
+16. **Streaming Text** — AI-style character-by-character typing with blinking cursor
+17. **Typing Indicator** — Three bouncing dots with stagger in chat bubble
+18. **Ripple Effect** — Material-style click ripple expanding from touch point
+19. **Floating Label** — Input label that animates up on focus/content
+20. **Like Animation** — Heart overshoot bounce with particle burst and counter
 
 **Motion rules (always enforce):**
 - ease-out for entrances, ease-in for exits
