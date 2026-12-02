@@ -820,6 +820,109 @@ textarea.input { resize: vertical; min-height: 72px; }
   transition: height var(--dur) var(--ease);
 }
 
+/* ── Stepper ── */
+.stepper{display:flex;align-items:center;gap:0;width:100%}
+.step{display:flex;align-items:center;gap:0;flex:1;position:relative}
+.step:last-child{flex:0 0 auto}
+.step-circle{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:var(--bg-surface);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;color:var(--fg-3);cursor:pointer;transition:all var(--dur) var(--ease);flex-shrink:0;position:relative;z-index:1}
+.step-circle:hover{border-color:var(--primary);color:var(--primary)}
+.step.active .step-circle{background:var(--primary);border-color:var(--primary);color:var(--primary-fg)}
+.step.done .step-circle{background:var(--success);border-color:var(--success);color:#fff}
+.step-line{flex:1;height:2px;background:var(--border);margin:0 8px;transition:background var(--dur) var(--ease)}
+.step.done .step-line{background:var(--success)}
+.step-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-size:.65rem;color:var(--fg-3);white-space:nowrap;text-align:center;pointer-events:none}
+.step.active .step-label{color:var(--primary);font-weight:600}
+.step.done .step-label{color:var(--success)}
+
+/* ── Segmented Control ── */
+.seg-wrap{position:relative;display:inline-flex;background:var(--bg-muted);border-radius:var(--r-md);padding:3px;gap:0}
+.seg-indicator{position:absolute;top:3px;left:3px;height:calc(100% - 6px);border-radius:var(--r-sm);background:var(--bg-surface);box-shadow:var(--shadow-sm);transition:transform var(--dur-slow) var(--ease),width var(--dur-slow) var(--ease);pointer-events:none;z-index:0}
+.seg-btn{position:relative;z-index:1;padding:6px 20px;font-family:inherit;font-size:.8125rem;font-weight:500;color:var(--fg-3);background:none;border:none;cursor:pointer;border-radius:var(--r-sm);transition:color var(--dur) var(--ease);user-select:none}
+.seg-btn.active{color:var(--fg);font-weight:600}
+.seg-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
+
+/* ── Search Bar ── */
+.search-box{position:relative;width:100%}
+.search-box input{width:100%;font-family:inherit;font-size:.8125rem;line-height:1.5;padding:10px 42px 10px 38px;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--bg);color:var(--fg);outline:none;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+.search-box input::placeholder{color:var(--fg-3)}
+.search-box .s-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--fg-3);pointer-events:none}
+.search-box .s-kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:.65rem;padding:2px 6px;border-radius:4px;border:1px solid var(--border);background:var(--bg-muted);color:var(--fg-3);pointer-events:none}
+.search-results{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden;display:none;z-index:50}
+.search-results.show{display:block}
+.search-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:background var(--dur-fast) var(--ease);font-size:.8125rem}
+.search-item:hover{background:var(--bg-muted)}
+.search-item .si-icon{width:28px;height:28px;border-radius:var(--r-sm);background:var(--primary-m);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0}
+.search-item .si-icon svg{width:14px;height:14px}
+.search-item .si-label{font-weight:500;color:var(--fg)}
+.search-item .si-hint{font-size:.7rem;color:var(--fg-3)}
+
+/* ── Star Rating ── */
+.star-wrap{display:flex;align-items:center;gap:12px}
+.stars{display:flex;gap:4px}
+.star-btn{background:none;border:none;cursor:pointer;padding:2px;color:var(--fg-dim);transition:color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease-spring);font-size:0;line-height:1}
+.star-btn:hover{transform:scale(1.2)}
+.star-btn.filled{color:#F59E0B}
+.star-btn svg{width:24px;height:24px}
+.star-text{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:500;color:var(--fg-2);font-variant-numeric:tabular-nums}
+
+/* ── Checkbox List ── */
+.check-list{display:flex;flex-direction:column;gap:6px;width:100%}
+.check-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-md);cursor:pointer;transition:background var(--dur-fast) var(--ease);user-select:none}
+.check-item:hover{background:var(--bg-muted)}
+.check-box{width:20px;height:20px;border-radius:var(--r-sm);border:2px solid var(--border);background:var(--bg-surface);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.check-item.checked .check-box{background:var(--primary);border-color:var(--primary)}
+.check-box svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.check-box svg path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset var(--dur-slow) var(--ease)}
+.check-item.checked .check-box svg path{stroke-dashoffset:0}
+.check-label{font-size:.8125rem;color:var(--fg);transition:color var(--dur) var(--ease)}
+.check-item.checked .check-label{color:var(--fg-3);text-decoration:line-through}
+.check-counter{font-size:.75rem;color:var(--fg-3);margin-top:4px;font-variant-numeric:tabular-nums}
+
+/* ── Command Palette ── */
+.cmd-trigger{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-surface);color:var(--fg-3);cursor:pointer;font-family:inherit;font-size:.8125rem;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.cmd-trigger:hover{border-color:var(--border-h);box-shadow:var(--shadow-sm)}
+.cmd-trigger .cmd-k{font-family:'JetBrains Mono',monospace;font-size:.65rem;padding:2px 6px;border-radius:4px;border:1px solid var(--border);background:var(--bg-muted)}
+.cmd-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:300;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease)}
+.cmd-backdrop.open{opacity:1;pointer-events:auto}
+.cmd-panel{position:fixed;top:20%;left:50%;transform:translate(-50%,-8px);width:min(440px,calc(100% - 32px));background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--shadow-xl);z-index:301;opacity:0;pointer-events:none;transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease);overflow:hidden}
+.cmd-backdrop.open~.cmd-panel{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.cmd-search{width:100%;padding:14px 16px;border:none;border-bottom:1px solid var(--border);background:transparent;font-family:inherit;font-size:.9rem;color:var(--fg);outline:none}
+.cmd-search::placeholder{color:var(--fg-3)}
+.cmd-list{padding:6px}
+.cmd-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:var(--r-md);cursor:pointer;transition:background var(--dur-fast) var(--ease)}
+.cmd-item:hover{background:var(--bg-muted)}
+.cmd-item-left{display:flex;align-items:center;gap:10px;font-size:.8125rem;font-weight:500;color:var(--fg)}
+.cmd-item-left svg{width:16px;height:16px;color:var(--fg-3)}
+.cmd-item .cmd-shortcut{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--fg-3);padding:2px 6px;border-radius:4px;background:var(--bg-muted)}
+
+/* ── Chat Bubble ── */
+.chat-wrap{display:flex;flex-direction:column;gap:10px;width:100%}
+.chat-row{display:flex;gap:8px;align-items:flex-end}
+.chat-row.user{flex-direction:row-reverse}
+.chat-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;flex-shrink:0;line-height:1}
+.chat-av.bot{background:var(--bg-muted);color:var(--fg-3)}
+.chat-av.human{background:var(--primary);color:var(--primary-fg)}
+.chat-msg{max-width:72%;padding:10px 14px;border-radius:var(--r-lg);font-size:.8125rem;line-height:1.5}
+.chat-row:not(.user) .chat-msg{background:var(--bg-muted);color:var(--fg);border-bottom-left-radius:4px}
+.chat-row.user .chat-msg{background:var(--primary);color:var(--primary-fg);border-bottom-right-radius:4px}
+
+/* ── Calendar ── */
+.cal{width:100%}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-title{font-size:.85rem;font-weight:600;color:var(--fg)}
+.cal-nav{display:flex;gap:4px}
+.cal-nav button{width:28px;height:28px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg-surface);color:var(--fg-2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--dur-fast) var(--ease)}
+.cal-nav button:hover{background:var(--bg-muted)}
+.cal-nav button svg{width:14px;height:14px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-dow{font-size:.65rem;font-weight:600;color:var(--fg-3);padding:4px 0}
+.cal-day{font-size:.75rem;padding:6px 2px;border-radius:var(--r-sm);cursor:pointer;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);color:var(--fg-2);user-select:none}
+.cal-day:hover{background:var(--bg-muted)}
+.cal-day.today{background:var(--primary);color:var(--primary-fg);font-weight:700}
+.cal-day.selected{background:var(--primary-m);color:var(--primary);font-weight:600}
+.cal-day.empty{visibility:hidden}
+
 /* ── Footer ── */
 .page-footer {
   text-align: center;
@@ -845,7 +948,7 @@ textarea.input { resize: vertical; min-height: 72px; }
   <header class="header">
     <div class="header-left">
       <h1>UIUX<span class="num">360</span> 元件庫</h1>
-      <p>16 個核心元件 &mdash; Token-first 設計系統</p>
+      <p>24 個核心元件 &mdash; Token-first 設計系統</p>
     </div>
     <button class="theme-btn" id="themeToggle" aria-label="切換主題">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -1278,11 +1381,179 @@ textarea.input { resize: vertical; min-height: 72px; }
       </div>
     </div>
 
+    <!-- ═══════════ EXPANSION: 17–24 ═══════════ -->
+
+    <!-- 17. Stepper 步驟器 -->
+    <div class="card span-2">
+      <div class="card-label">Stepper</div>
+      <div class="card-desc">步驟器 — 進度步驟 + 完成打勾 + 點擊切換</div>
+      <div class="card-demo" style="padding:16px 0 28px;">
+        <div class="stepper" id="stepperDemo">
+          <div class="step done" data-step="1">
+            <div class="step-circle">&#10003;</div>
+            <div class="step-label">建立帳號</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step active" data-step="2">
+            <div class="step-circle">2</div>
+            <div class="step-label">個人資料</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-circle">3</div>
+            <div class="step-label">付款方式</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step" data-step="4">
+            <div class="step-circle">4</div>
+            <div class="step-label">完成</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18. Segmented Control 分段控制 -->
+    <div class="card">
+      <div class="card-label">Segmented Control</div>
+      <div class="card-desc">分段控制 — 滑動背景指示器</div>
+      <div class="card-demo" style="justify-content:center; padding:12px 0;">
+        <div class="seg-wrap" id="segDemo">
+          <div class="seg-indicator"></div>
+          <button class="seg-btn active" data-seg="0">每日</button>
+          <button class="seg-btn" data-seg="1">每週</button>
+          <button class="seg-btn" data-seg="2">每月</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 19. Star Rating 星等評分 -->
+    <div class="card">
+      <div class="card-label">Star Rating</div>
+      <div class="card-desc">星等評分 — 點擊設定 + 縮放動畫</div>
+      <div class="card-demo" style="justify-content:center; padding:12px 0;">
+        <div class="star-wrap" id="starDemo">
+          <div class="stars">
+            <button class="star-btn" data-star="1" aria-label="1 星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+            <button class="star-btn" data-star="2" aria-label="2 星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+            <button class="star-btn" data-star="3" aria-label="3 星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+            <button class="star-btn" data-star="4" aria-label="4 星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+            <button class="star-btn" data-star="5" aria-label="5 星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+          </div>
+          <span class="star-text">0.0 / 5.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20. Search Bar 搜尋欄 -->
+    <div class="card span-2">
+      <div class="card-label">Search Bar</div>
+      <div class="card-desc">搜尋欄 — 圖示 + 鍵盤快捷鍵 + 下拉結果</div>
+      <div class="card-demo-col">
+        <div class="search-box" id="searchDemo">
+          <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="搜尋元件..." autocomplete="off">
+          <span class="s-kbd">&#8984;K</span>
+          <div class="search-results">
+            <div class="search-item" data-result="Button 按鈕">
+              <div class="si-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="8" rx="4"/></svg></div>
+              <div><div class="si-label">Button 按鈕</div><div class="si-hint">5 種樣式 + 載入中</div></div>
+            </div>
+            <div class="search-item" data-result="Badge 徽章">
+              <div class="si-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>
+              <div><div class="si-label">Badge 徽章</div><div class="si-hint">6 種色彩 × 2 尺寸</div></div>
+            </div>
+            <div class="search-item" data-result="Modal 對話框">
+              <div class="si-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+              <div><div class="si-label">Modal 對話框</div><div class="si-hint">背景模糊 + ESC 關閉</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 21. Checkbox List 核取清單 -->
+    <div class="card">
+      <div class="card-label">Checkbox List</div>
+      <div class="card-desc">核取清單 — 動畫勾選 + 完成計數</div>
+      <div class="card-demo" style="flex-direction:column;align-items:stretch;">
+        <div class="check-list" id="checkDemo">
+          <div class="check-item checked" data-check>
+            <div class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 5"/></svg></div>
+            <span class="check-label">設計稿審查</span>
+          </div>
+          <div class="check-item" data-check>
+            <div class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 5"/></svg></div>
+            <span class="check-label">元件開發</span>
+          </div>
+          <div class="check-item" data-check>
+            <div class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 5"/></svg></div>
+            <span class="check-label">單元測試</span>
+          </div>
+          <div class="check-item" data-check>
+            <div class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 5"/></svg></div>
+            <span class="check-label">部署上線</span>
+          </div>
+        </div>
+        <div class="check-counter" id="checkCount">已完成 1 / 4</div>
+      </div>
+    </div>
+
+    <!-- 22. Command Palette 指令面板 -->
+    <div class="card">
+      <div class="card-label">Command Palette</div>
+      <div class="card-desc">指令面板 — &#8984;K 觸發 + 搜尋 + 快捷鍵</div>
+      <div class="card-demo" style="justify-content:center;">
+        <button class="cmd-trigger" id="cmdOpen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          開啟指令面板...
+          <span class="cmd-k">&#8984;K</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 23. Chat Bubble 對話氣泡 -->
+    <div class="card span-2">
+      <div class="card-label">Chat Bubble</div>
+      <div class="card-desc">對話氣泡 — 使用者 / 助手交替排版 + 頭像</div>
+      <div class="card-demo-col">
+        <div class="chat-wrap">
+          <div class="chat-row user">
+            <div class="chat-av human">你</div>
+            <div class="chat-msg">幫我設計一個登入頁面</div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-av bot">AI</div>
+            <div class="chat-msg">好的，我來幫你規劃登入頁面的架構。建議包含 Email 輸入框、密碼欄位、記住我選項和社群登入按鈕。</div>
+          </div>
+          <div class="chat-row user">
+            <div class="chat-av human">你</div>
+            <div class="chat-msg">加上社群登入按鈕</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 24. Calendar 迷你日曆 -->
+    <div class="card">
+      <div class="card-label">Calendar</div>
+      <div class="card-desc">迷你日曆 — 月份切換 + 今日標示 + 選取</div>
+      <div class="cal" id="calDemo">
+        <div class="cal-head">
+          <span class="cal-title" id="calTitle"></span>
+          <div class="cal-nav">
+            <button id="calPrev" aria-label="上個月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button id="calNext" aria-label="下個月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </div>
+
   </div>
 
   <!-- Footer -->
   <footer class="page-footer">
-    <strong>16</strong> 個元件 &middot; Token-first 設計系統 &middot; UIUX<strong>360</strong> 元件庫
+    <strong>24</strong> 個元件 &middot; Token-first 設計系統 &middot; UIUX<strong>360</strong> 元件庫
   </footer>
 </div>
 
@@ -1301,6 +1572,18 @@ textarea.input { resize: vertical; min-height: 72px; }
   <div class="modal-footer">
     <button class="btn btn-secondary modal-dismiss">取消</button>
     <button class="btn btn-primary modal-dismiss">發佈</button>
+  </div>
+</div>
+
+<!-- Command Palette markup (outside grid) -->
+<div class="cmd-backdrop" id="cmdBackdrop"></div>
+<div class="cmd-panel" id="cmdPanel">
+  <input class="cmd-search" type="text" placeholder="輸入指令或搜尋..." autocomplete="off">
+  <div class="cmd-list">
+    <div class="cmd-item"><div class="cmd-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 新增頁面</div><span class="cmd-shortcut">&#8984;N</span></div>
+    <div class="cmd-item"><div class="cmd-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg> 切換主題</div><span class="cmd-shortcut">&#8984;D</span></div>
+    <div class="cmd-item"><div class="cmd-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 匯出檔案</div><span class="cmd-shortcut">&#8984;E</span></div>
+    <div class="cmd-item"><div class="cmd-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> 開啟設定</div><span class="cmd-shortcut">&#8984;,</span></div>
   </div>
 </div>
 

@@ -291,6 +291,50 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
   100%{opacity:0;transform:translateY(160px) rotate(720deg) scale(0.3)}
 }
 
+/* ── 16. Streaming Text ── */
+.stream-box{background:var(--bg-m);border-radius:var(--r-lg);padding:16px;min-height:60px;display:flex;align-items:flex-start;gap:10px}
+.stream-avatar{width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--pri-fg);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0}
+.stream-content{flex:1;font-size:.85rem;color:var(--fg2);line-height:1.6}
+.stream-cursor{display:inline-block;width:2px;height:1em;background:var(--pri);vertical-align:text-bottom;margin-left:1px;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── 17. Typing Indicator ── */
+.typing-bubble{display:inline-flex;align-items:center;gap:10px;background:var(--bg-m);border-radius:var(--r-xl);padding:10px 16px}
+.typing-dots{display:flex;gap:5px}
+.typing-dots span{width:8px;height:8px;border-radius:50%;background:var(--fg3);animation:typingBounce 1.4s ease-in-out infinite}
+.typing-dots span:nth-child(2){animation-delay:.15s}
+.typing-dots span:nth-child(3){animation-delay:.3s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+.typing-label{font-size:.75rem;color:var(--fg3)}
+
+/* ── 18. Ripple Effect ── */
+.ripple-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:.875rem;font-weight:600;padding:12px 32px;border-radius:var(--r-md);border:none;background:var(--pri);color:var(--pri-fg);cursor:pointer;transition:background var(--df) var(--ease)}
+.ripple-btn:hover{background:var(--pri-h)}
+.ripple-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
+.ripple-span{position:absolute;border-radius:50%;background:rgba(255,255,255,0.35);transform:scale(0);animation:rippleExpand .6s ease-out forwards;pointer-events:none}
+@keyframes rippleExpand{to{transform:scale(4);opacity:0}}
+
+/* ── 19. Floating Label ── */
+.fl-group{position:relative;margin-bottom:16px}
+.fl-input{width:100%;padding:14px 12px 6px;font-size:.875rem;font-family:inherit;border:1px solid var(--brd);border-radius:var(--r-md);background:var(--bg-s);color:var(--fg);outline:none;transition:border-color var(--d) var(--ease),box-shadow var(--d) var(--ease)}
+.fl-input:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--ring)}
+.fl-label{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.875rem;color:var(--fg3);pointer-events:none;transition:all var(--d) var(--ease);transform-origin:left center}
+.fl-input:focus~.fl-label,.fl-input:not(:placeholder-shown)~.fl-label{top:6px;transform:translateY(0);font-size:.65rem;color:var(--pri);font-weight:500}
+
+/* ── 20. Like Animation ── */
+.like-wrap{display:flex;align-items:center;gap:14px}
+.like-btn{width:48px;height:48px;border-radius:50%;border:2px solid var(--brd);background:var(--bg-s);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:border-color var(--d) var(--ease),transform var(--df) var(--ease-sp);padding:0}
+.like-btn:active{transform:scale(.92)}
+.like-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
+.like-btn.liked{border-color:#EF4444}
+.like-btn.liked .like-heart{fill:#EF4444;stroke:#EF4444}
+.like-heart{width:22px;height:22px;stroke:var(--fg3);fill:none;stroke-width:2;transition:fill var(--d) var(--ease),stroke var(--d) var(--ease)}
+.like-btn.liked .like-heart{animation:likePopHeart var(--ds) var(--ease-sp)}
+@keyframes likePopHeart{0%{transform:scale(1)}30%{transform:scale(1.4)}60%{transform:scale(.9)}100%{transform:scale(1)}}
+.like-count{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg2);min-width:2ch}
+.like-particle{position:absolute;width:6px;height:6px;border-radius:50%;background:#EF4444;opacity:0;pointer-events:none}
+@keyframes particleBurst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:var(--burst-to) scale(0)}}
+
 /* ── Footer ── */
 .ft{text-align:center;padding:2.5rem 0;font-size:.75rem;color:var(--fg3);border-top:1px solid var(--brd);margin-top:2rem}
 .ft strong{color:var(--fg2);font-variant-numeric:tabular-nums}
@@ -442,7 +486,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
       <div id="alertZone">
         <div class="alert alert-info">
           <svg class="alert-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          <div class="alert-content"><div class="alert-t">有新版本可用</div><div class="alert-d">UIUX360 v2.0 新增 15 種互動模式與改良的深色模式 Token。</div></div>
+          <div class="alert-content"><div class="alert-t">有新版本可用</div><div class="alert-d">UIUX360 v2.0 新增 20 種互動模式與改良的深色模式 Token。</div></div>
           <button class="alert-x" onclick="closeAlert(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
         <div class="alert alert-ok">
@@ -570,10 +614,72 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
       </div>
     </div>
 
+    <!-- 16. 串流文字 Streaming Text -->
+    <div class="cd s2">
+      <div class="cl">串流文字 Streaming Text</div>
+      <div class="stream-box">
+        <div class="stream-avatar">AI</div>
+        <div class="stream-content"><span id="streamText"></span><span class="stream-cursor" id="streamCursor"></span></div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+        <button class="btn btn-p btn-sm" id="streamStart">開始串流</button>
+        <span style="font-size:.75rem;color:var(--fg3)">逐字打出 + 閃爍游標</span>
+      </div>
+    </div>
+
+    <!-- 17. 打字指示器 Typing Indicator -->
+    <div class="cd">
+      <div class="cl">打字指示器 Typing Indicator</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+        <div class="typing-bubble">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+          <span class="typing-label">對方正在輸入</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18. 漣漪效果 Ripple Effect -->
+    <div class="cd">
+      <div class="cl">漣漪效果 Ripple Effect</div>
+      <div class="cdm" style="justify-content:center;padding:1rem 0">
+        <button class="ripple-btn" id="rippleBtn">點擊試試</button>
+      </div>
+      <div style="font-size:.75rem;color:var(--fg3);text-align:center">可連續點擊，漣漪會疊加</div>
+    </div>
+
+    <!-- 19. 浮動標籤 Floating Label -->
+    <div class="cd">
+      <div class="cl">浮動標籤 Floating Label</div>
+      <div>
+        <div class="fl-group">
+          <input type="text" class="fl-input" placeholder=" " id="flEmail">
+          <label class="fl-label" for="flEmail">電子郵件</label>
+        </div>
+        <div class="fl-group">
+          <input type="password" class="fl-input" placeholder=" " id="flPass">
+          <label class="fl-label" for="flPass">密碼</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20. 按讚動畫 Like Animation -->
+    <div class="cd s2">
+      <div class="cl">按讚動畫 Like Animation</div>
+      <div style="display:flex;align-items:center;justify-content:center;padding:.5rem 0">
+        <div class="like-wrap">
+          <button class="like-btn" id="likeBtn" aria-label="按讚">
+            <svg class="like-heart" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <span class="like-count" id="likeCount">42</span>
+          <span style="font-size:.75rem;color:var(--fg3)">點擊愛心，觀察粒子炸裂效果</span>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <footer class="ft">
-    <strong>15</strong> 種互動模式 &middot; UIUX<strong>360</strong> 互動效果庫 &middot; <a href="gallery.html">元件展示</a> &middot; <a href="preview.html">預覽驗收</a>
+    <strong>20</strong> 種互動模式 &middot; UIUX<strong>360</strong> 互動效果庫 &middot; <a href="gallery.html">元件展示</a> &middot; <a href="preview.html">預覽驗收</a>
   </footer>
 </div>
 
@@ -784,6 +890,65 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     setTimeout(function(){
       confArea.querySelectorAll('.confetti-piece').forEach(function(p){p.remove()});
     },2500);
+  });
+
+  /* ── 16. Streaming Text ── */
+  var streamEl=document.getElementById('streamText'),streamCur=document.getElementById('streamCursor');
+  var streamMsg='我正在為你生成設計方案，包含色彩搭配、版面規劃和互動動效...';
+  var streamTimer=null,streamRunning=false;
+  function runStream(){
+    if(streamRunning)return;
+    streamRunning=true;
+    streamEl.textContent='';streamCur.style.display='inline-block';
+    var i=0;
+    streamTimer=setInterval(function(){
+      if(i<streamMsg.length){
+        streamEl.textContent+=streamMsg[i];i++;
+      } else {
+        clearInterval(streamTimer);
+        setTimeout(function(){
+          streamCur.style.display='none';
+          setTimeout(function(){streamEl.textContent='';streamRunning=false},500);
+        },2000);
+      }
+    },80);
+  }
+  document.getElementById('streamStart').addEventListener('click',runStream);
+
+  /* ── 18. Ripple Effect ── */
+  document.getElementById('rippleBtn').addEventListener('click',function(e){
+    var rect=this.getBoundingClientRect();
+    var span=document.createElement('span');
+    span.className='ripple-span';
+    var size=Math.max(rect.width,rect.height);
+    span.style.width=span.style.height=size+'px';
+    span.style.left=(e.clientX-rect.left-size/2)+'px';
+    span.style.top=(e.clientY-rect.top-size/2)+'px';
+    this.appendChild(span);
+    setTimeout(function(){span.remove()},600);
+  });
+
+  /* ── 20. Like Animation ── */
+  var likeBtn=document.getElementById('likeBtn'),likeCount=document.getElementById('likeCount');
+  var liked=false,count=42;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;count+=liked?1:-1;
+    likeBtn.classList.toggle('liked',liked);
+    likeCount.textContent=count;
+    if(liked){
+      var angles=[0,60,120,180,240,300];
+      angles.forEach(function(deg){
+        var p=document.createElement('div');
+        p.className='like-particle';
+        var rad=deg*Math.PI/180;
+        var dx=Math.cos(rad)*24,dy=Math.sin(rad)*24;
+        p.style.setProperty('--burst-to','translate('+dx.toFixed(0)+'px,'+dy.toFixed(0)+'px)');
+        p.style.left='calc(50% - 3px)';p.style.top='calc(50% - 3px)';
+        p.style.animation='particleBurst .5s var(--ease) forwards';
+        likeBtn.appendChild(p);
+        setTimeout(function(){p.remove()},500);
+      });
+    }
   });
 })();
 </script>
