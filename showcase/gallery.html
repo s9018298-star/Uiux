@@ -1,4 +1,4 @@
-<title>UIUX360 Gallery</title>
+<title>UIUX360 元件庫</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
@@ -26,6 +26,8 @@
   --warning-m: rgba(217,119,6,0.1);
   --error: #DC2626;
   --error-m: rgba(220,38,38,0.1);
+  --info: #2563EB;
+  --info-m: rgba(37,99,235,0.1);
   --border: #E4E4E7;
   --border-h: #D4D4D8;
   --ring: rgba(79,70,229,0.35);
@@ -53,6 +55,7 @@
     --success: #22C55E; --success-m: rgba(34,197,94,0.15);
     --warning: #F59E0B; --warning-m: rgba(245,158,11,0.15);
     --error: #EF4444; --error-m: rgba(239,68,68,0.15);
+    --info: #60A5FA; --info-m: rgba(96,165,250,0.15);
     --border: #27272A; --border-h: #3F3F46;
     --ring: rgba(99,102,241,0.4);
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 4px 8px rgba(0,0,0,0.3);
@@ -68,6 +71,7 @@
   --success: #22C55E; --success-m: rgba(34,197,94,0.15);
   --warning: #F59E0B; --warning-m: rgba(245,158,11,0.15);
   --error: #EF4444; --error-m: rgba(239,68,68,0.15);
+  --info: #60A5FA; --info-m: rgba(96,165,250,0.15);
   --border: #27272A; --border-h: #3F3F46;
   --ring: rgba(99,102,241,0.4);
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 4px 8px rgba(0,0,0,0.3);
@@ -86,7 +90,7 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 880px; margin: 0 auto; }
+.wrap { max-width: 920px; margin: 0 auto; }
 
 /* ── Header ── */
 .header {
@@ -159,6 +163,11 @@ body {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--fg-3);
+  margin-bottom: 0.25rem;
+}
+.card-desc {
+  font-size: 0.75rem;
+  color: var(--fg-3);
   margin-bottom: 1rem;
 }
 .card-demo {
@@ -222,6 +231,19 @@ body {
   animation: spin 0.6s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+.btn-sm { font-size: 0.75rem; padding: 6px 12px; }
+.btn-icon {
+  width: 32px; height: 32px; padding: 0;
+  border-radius: var(--r-md);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--fg-2);
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.btn-icon:hover { background: var(--bg-subtle); border-color: var(--border-h); }
+.btn-icon svg { width: 14px; height: 14px; }
 
 /* ── Input ── */
 .input-wrap {
@@ -271,9 +293,11 @@ textarea.input { resize: vertical; min-height: 72px; }
 .badge-sm { font-size: 0.65rem; padding: 3px 8px; }
 .badge-md { font-size: 0.75rem; padding: 4px 10px; }
 .badge-default { background: var(--bg-muted); color: var(--fg-2); }
+.badge-primary { background: var(--primary-m); color: var(--primary); }
 .badge-success { background: var(--success-m); color: var(--success); }
 .badge-warning { background: var(--warning-m); color: var(--warning); }
 .badge-error { background: var(--error-m); color: var(--error); }
+.badge-info { background: var(--info-m); color: var(--info); }
 .badge-outline { background: transparent; color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--border); }
 
 /* ── Avatar ── */
@@ -487,6 +511,315 @@ textarea.input { resize: vertical; min-height: 72px; }
   padding: 0 20px 20px;
 }
 
+/* ── Breadcrumb ── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  flex-wrap: wrap;
+}
+.breadcrumb a {
+  color: var(--fg-3);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+.breadcrumb a:hover { color: var(--primary); }
+.breadcrumb-sep {
+  color: var(--fg-dim);
+  font-size: 0.7rem;
+}
+.breadcrumb-current {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* ── Pagination ── */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px; height: 32px;
+  padding: 0 8px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--fg-2);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  user-select: none;
+}
+.page-btn:hover { background: var(--bg-muted); border-color: var(--border-h); }
+.page-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.page-btn.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+.page-btn:disabled { opacity: 0.4; pointer-events: none; }
+.page-btn svg { width: 14px; height: 14px; }
+.page-ellipsis {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px;
+  color: var(--fg-3);
+  font-size: 0.8rem;
+  user-select: none;
+}
+
+/* ── Select ── */
+.select-wrap { position: relative; width: 100%; }
+.select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  padding: 8px 36px 8px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
+.select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--fg-3);
+  pointer-events: none;
+}
+
+/* ── Tag / Chip ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  color: var(--fg);
+  transition: background var(--dur-fast) var(--ease);
+}
+.tag-primary { background: var(--primary-m); border-color: var(--primary); color: var(--primary); }
+.tag-success { background: var(--success-m); border-color: var(--success); color: var(--success); }
+.tag-warning { background: var(--warning-m); border-color: var(--warning); color: var(--warning); }
+.tag-error { background: var(--error-m); border-color: var(--error); color: var(--error); }
+.tag-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--dur-fast) var(--ease);
+  padding: 0;
+  font-size: 0.65rem;
+  line-height: 1;
+}
+.tag-close:hover { opacity: 1; }
+
+/* ── Slider ── */
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--bg-subtle);
+  outline: none;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+.slider::-moz-range-thumb {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--ring);
+}
+.slider-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primary);
+  min-width: 36px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Table ── */
+.tbl-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.tbl th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--fg-3);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+.tbl th:hover { color: var(--fg); }
+.tbl th .sort-icon {
+  display: inline-block;
+  margin-left: 4px;
+  opacity: 0.4;
+  font-size: 0.6rem;
+  vertical-align: middle;
+}
+.tbl th.sorted .sort-icon { opacity: 1; color: var(--primary); }
+.tbl td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-2);
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: var(--bg-muted); }
+
+/* ── Empty State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  gap: 12px;
+}
+.empty-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--bg-muted);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--fg-3);
+}
+.empty-icon svg { width: 24px; height: 24px; }
+.empty-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+.empty-text {
+  font-size: 0.8rem;
+  color: var(--fg-3);
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+/* ── Stat Card ── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+@media (max-width: 400px) { .stat-grid { grid-template-columns: 1fr; } }
+.stat-card {
+  background: var(--bg-muted);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--fg-3);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.stat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.stat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  line-height: 1.2;
+}
+.stat-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.stat-trend.up { color: var(--success); }
+.stat-trend.down { color: var(--error); }
+.stat-spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 20px;
+  margin-top: 4px;
+}
+.stat-spark-bar {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--primary-m);
+  min-width: 4px;
+  transition: height var(--dur) var(--ease);
+}
+
 /* ── Footer ── */
 .page-footer {
   text-align: center;
@@ -511,10 +844,10 @@ textarea.input { resize: vertical; min-height: 72px; }
   <!-- Header -->
   <header class="header">
     <div class="header-left">
-      <h1>UIUX<span class="num">360</span></h1>
-      <p>Component Gallery &mdash; Phase 1</p>
+      <h1>UIUX<span class="num">360</span> 元件庫</h1>
+      <p>16 個核心元件 &mdash; Token-first 設計系統</p>
     </div>
-    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+    <button class="theme-btn" id="themeToggle" aria-label="切換主題">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
@@ -523,43 +856,48 @@ textarea.input { resize: vertical; min-height: 72px; }
   <!-- Bento Grid -->
   <div class="bento">
 
-    <!-- 1. Button -->
+    <!-- 1. Button 按鈕 -->
     <div class="card span-2">
       <div class="card-label">Button</div>
+      <div class="card-desc">按鈕 — 5 種樣式 + 停用 + 載入中</div>
       <div class="card-demo">
-        <button class="btn btn-primary">Primary</button>
-        <button class="btn btn-secondary">Secondary</button>
-        <button class="btn btn-outline">Outline</button>
-        <button class="btn btn-ghost">Ghost</button>
-        <button class="btn btn-destructive">Delete</button>
-        <button class="btn btn-primary" disabled>Disabled</button>
-        <button class="btn btn-primary" aria-disabled="true"><span class="spinner"></span> Saving</button>
+        <button class="btn btn-primary">主要</button>
+        <button class="btn btn-secondary">次要</button>
+        <button class="btn btn-outline">外框</button>
+        <button class="btn btn-ghost">幽靈</button>
+        <button class="btn btn-destructive">刪除</button>
+        <button class="btn btn-primary" disabled>停用</button>
+        <button class="btn btn-primary" aria-disabled="true"><span class="spinner"></span> 儲存中</button>
       </div>
     </div>
 
-    <!-- 4. Badge -->
+    <!-- 2. Badge 徽章 -->
     <div class="card">
       <div class="card-label">Badge</div>
+      <div class="card-desc">徽章 — 6 種色彩 × 2 尺寸</div>
       <div class="card-demo" style="flex-direction:column; align-items:flex-start;">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <span class="badge badge-md badge-default">Default</span>
-          <span class="badge badge-md badge-success">Success</span>
-          <span class="badge badge-md badge-warning">Warning</span>
-          <span class="badge badge-md badge-error">Error</span>
-          <span class="badge badge-md badge-outline">Outline</span>
+          <span class="badge badge-md badge-default">預設</span>
+          <span class="badge badge-md badge-primary">主要</span>
+          <span class="badge badge-md badge-success">成功</span>
+          <span class="badge badge-md badge-warning">警告</span>
+          <span class="badge badge-md badge-error">錯誤</span>
+          <span class="badge badge-md badge-info">資訊</span>
+          <span class="badge badge-md badge-outline">外框</span>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
-          <span class="badge badge-sm badge-default">Small</span>
+          <span class="badge badge-sm badge-default">小型</span>
           <span class="badge badge-sm badge-success">v2.1</span>
           <span class="badge badge-sm badge-error">Bug</span>
-          <span class="badge badge-sm badge-outline">Draft</span>
+          <span class="badge badge-sm badge-outline">草稿</span>
         </div>
       </div>
     </div>
 
-    <!-- 5. Avatar -->
+    <!-- 3. Avatar 頭像 -->
     <div class="card">
       <div class="card-label">Avatar</div>
+      <div class="card-desc">頭像 — S / M / L + 群組顯示</div>
       <div class="card-demo" style="flex-direction:column; align-items:flex-start; gap:14px;">
         <div style="display:flex; align-items:center; gap:10px;">
           <div class="avatar avatar-sm">S</div>
@@ -576,123 +914,367 @@ textarea.input { resize: vertical; min-height: 72px; }
       </div>
     </div>
 
-    <!-- 2. Input -->
+    <!-- 4. Input 輸入框 -->
     <div class="card span-2">
       <div class="card-label">Input</div>
+      <div class="card-desc">輸入框 — 一般 / 帶圖示 / 錯誤 / 多行文字</div>
       <div class="card-demo-col">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div>
-            <input class="input" type="text" placeholder="Enter your name" id="nameInput">
+            <input class="input" type="text" placeholder="請輸入您的姓名">
           </div>
           <div class="input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input class="input input-icon" type="text" placeholder="Search components...">
+            <input class="input input-icon" type="text" placeholder="搜尋元件...">
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div>
-            <input class="input input-error" type="email" value="invalid-email" id="emailInput">
-            <div class="error-msg">Please enter a valid email address</div>
+            <input class="input input-error" type="email" value="無效的信箱">
+            <div class="error-msg">請輸入有效的 Email 地址</div>
           </div>
           <div>
-            <textarea class="input" placeholder="Describe the component you need..."></textarea>
+            <textarea class="input" placeholder="描述你需要的元件..."></textarea>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 6. Toggle -->
+    <!-- 5. Toggle 開關 -->
     <div class="card">
       <div class="card-label">Toggle</div>
+      <div class="card-desc">開關切換 — 表單列 + 彈簧動畫</div>
       <div class="card-demo" style="flex-direction:column; align-items:stretch;">
         <div class="toggle-row">
           <div>
-            <div class="toggle-label">Dark mode</div>
-            <div class="toggle-hint">Switch interface theme</div>
+            <div class="toggle-label">深色模式</div>
+            <div class="toggle-hint">切換介面主題</div>
           </div>
           <button class="toggle" role="switch" aria-checked="false" data-toggle></button>
         </div>
         <div class="toggle-row" style="border-top:1px solid var(--border); padding-top:12px;">
           <div>
-            <div class="toggle-label">Notifications</div>
-            <div class="toggle-hint">Receive design updates</div>
+            <div class="toggle-label">推播通知</div>
+            <div class="toggle-hint">接收設計更新</div>
           </div>
           <button class="toggle" role="switch" aria-checked="true" data-toggle></button>
         </div>
         <div class="toggle-row" style="border-top:1px solid var(--border); padding-top:12px;">
           <div>
-            <div class="toggle-label">Auto-save</div>
-            <div class="toggle-hint">Save every 30 seconds</div>
+            <div class="toggle-label">自動儲存</div>
+            <div class="toggle-hint">每 30 秒自動儲存</div>
           </div>
           <button class="toggle" role="switch" aria-checked="true" data-toggle></button>
         </div>
       </div>
     </div>
 
-    <!-- 7. Tooltip -->
+    <!-- 6. Tooltip 提示氣泡 -->
     <div class="card">
       <div class="card-label">Tooltip</div>
+      <div class="card-desc">提示氣泡 — 上 / 下 / 左 / 右</div>
       <div class="card-demo" style="justify-content:center; gap:16px; padding:24px 0;">
         <div class="tip-wrap tip-top">
-          <div class="tip-trigger">T</div>
-          <div class="tip-bubble">Top tooltip</div>
+          <div class="tip-trigger">上</div>
+          <div class="tip-bubble">上方提示</div>
         </div>
         <div class="tip-wrap tip-bottom">
-          <div class="tip-trigger">B</div>
-          <div class="tip-bubble">Bottom tooltip</div>
+          <div class="tip-trigger">下</div>
+          <div class="tip-bubble">下方提示</div>
         </div>
         <div class="tip-wrap tip-left">
-          <div class="tip-trigger">L</div>
-          <div class="tip-bubble">Left</div>
+          <div class="tip-trigger">左</div>
+          <div class="tip-bubble">左邊</div>
         </div>
         <div class="tip-wrap tip-right">
-          <div class="tip-trigger">R</div>
-          <div class="tip-bubble">Right</div>
+          <div class="tip-trigger">右</div>
+          <div class="tip-bubble">右邊</div>
         </div>
       </div>
     </div>
 
-    <!-- 3. Card -->
+    <!-- 7. Card 卡片 -->
     <div class="card span-2">
       <div class="card-label">Card</div>
+      <div class="card-desc">卡片 — 圖片卡 / 一般卡 / 組合卡</div>
       <div class="cards-row">
         <div class="demo-card">
           <div class="demo-card-img"></div>
           <div class="demo-card-body">
-            <div class="demo-card-title">Component Preview</div>
-            <div class="demo-card-text">Visual snapshot of the rendered component in its default state.</div>
+            <div class="demo-card-title">元件預覽</div>
+            <div class="demo-card-text">元件在預設狀態下的視覺呈現快照。</div>
           </div>
         </div>
         <div class="demo-card-plain">
-          <div class="demo-card-title">Design Tokens</div>
-          <div class="demo-card-text" style="margin-top:4px;">Reusable values for color, spacing, and typography that keep the system consistent.</div>
+          <div class="demo-card-title">設計 Tokens</div>
+          <div class="demo-card-text" style="margin-top:4px;">可重複使用的色彩、間距與字型數值，確保系統一致性。</div>
           <div class="demo-card-footer" style="margin:12px -16px -16px; padding:10px 16px;">
-            <span>Updated 2 days ago</span>
-            <span class="badge badge-sm badge-success">Active</span>
+            <span>2 天前更新</span>
+            <span class="badge badge-sm badge-success">啟用中</span>
           </div>
         </div>
         <div class="demo-card-plain" style="display:flex; flex-direction:column; gap:10px;">
           <div style="display:flex; align-items:center; gap:8px;">
             <div class="avatar avatar-sm av-coral">TS</div>
             <div>
-              <div class="demo-card-title" style="margin:0;">Team Settings</div>
-              <div class="demo-card-text">3 members</div>
+              <div class="demo-card-title" style="margin:0;">團隊設定</div>
+              <div class="demo-card-text">3 位成員</div>
             </div>
           </div>
           <div style="display:flex; gap:6px;">
-            <span class="badge badge-sm badge-default">Admin</span>
-            <span class="badge badge-sm badge-outline">Editor</span>
+            <span class="badge badge-sm badge-default">管理員</span>
+            <span class="badge badge-sm badge-outline">編輯者</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 8. Modal -->
+    <!-- 8. Modal 對話框 -->
     <div class="card span-2">
       <div class="card-label">Modal</div>
+      <div class="card-desc">對話框 — 開啟 / 關閉 / ESC / 點擊背景關閉</div>
       <div class="card-demo">
-        <button class="btn btn-primary" id="modalOpen">Open Dialog</button>
-        <span style="font-size:0.8rem; color:var(--fg-3);">Click to trigger a modal with backdrop blur, close via &times;, backdrop, or Escape</span>
+        <button class="btn btn-primary" id="modalOpen">開啟對話框</button>
+        <span style="font-size:0.8rem; color:var(--fg-3);">點擊以觸發帶有模糊背景的對話框，可用 &times;、背景或 Escape 關閉</span>
+      </div>
+    </div>
+
+    <!-- ═══════════ NEW COMPONENTS ═══════════ -->
+
+    <!-- 9. Breadcrumb 麵包屑 -->
+    <div class="card span-2">
+      <div class="card-label">Breadcrumb</div>
+      <div class="card-desc">麵包屑 — 路徑導覽、當前頁面標示</div>
+      <div class="card-demo" style="flex-direction:column; gap:14px; align-items:flex-start;">
+        <nav class="breadcrumb" aria-label="麵包屑導覽">
+          <a href="javascript:void(0)">首頁</a>
+          <span class="breadcrumb-sep">&#8250;</span>
+          <a href="javascript:void(0)">元件庫</a>
+          <span class="breadcrumb-sep">&#8250;</span>
+          <a href="javascript:void(0)">表單元件</a>
+          <span class="breadcrumb-sep">&#8250;</span>
+          <span class="breadcrumb-current">Input 輸入框</span>
+        </nav>
+        <nav class="breadcrumb" aria-label="麵包屑導覽" style="font-size:0.75rem;">
+          <a href="javascript:void(0)">儀表板</a>
+          <span class="breadcrumb-sep">&#8250;</span>
+          <a href="javascript:void(0)">專案</a>
+          <span class="breadcrumb-sep">&#8250;</span>
+          <span class="breadcrumb-current">UIUX360 Studio</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 10. Pagination 分頁 -->
+    <div class="card span-2">
+      <div class="card-label">Pagination</div>
+      <div class="card-desc">分頁 — 上下頁 + 頁碼 + 省略號</div>
+      <div class="card-demo" style="justify-content: center;">
+        <nav class="pagination" id="paginationDemo" aria-label="分頁導覽">
+          <button class="page-btn" data-page="prev" aria-label="上一頁">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="page-btn active" data-page="1">1</button>
+          <button class="page-btn" data-page="2">2</button>
+          <button class="page-btn" data-page="3">3</button>
+          <span class="page-ellipsis">...</span>
+          <button class="page-btn" data-page="10">10</button>
+          <button class="page-btn" data-page="next" aria-label="下一頁">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 11. Select 下拉選單 -->
+    <div class="card">
+      <div class="card-label">Select</div>
+      <div class="card-desc">下拉選單 — 自訂樣式 + 分組</div>
+      <div class="card-demo-col">
+        <div class="select-wrap">
+          <select class="select">
+            <option value="" disabled selected>請選擇元件類型...</option>
+            <option>基礎元件</option>
+            <option>表單元件</option>
+            <option>導覽元件</option>
+            <option>回饋元件</option>
+            <option>資料展示元件</option>
+          </select>
+        </div>
+        <div class="select-wrap">
+          <select class="select">
+            <option value="" disabled selected>選擇框架...</option>
+            <optgroup label="前端框架">
+              <option>React</option>
+              <option>Vue</option>
+              <option>Svelte</option>
+            </optgroup>
+            <optgroup label="CSS 框架">
+              <option>Tailwind CSS</option>
+              <option>Vanilla CSS</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. Tag / Chip 標籤 -->
+    <div class="card">
+      <div class="card-label">Tag / Chip</div>
+      <div class="card-desc">標籤 — 可移除 × 多種色彩</div>
+      <div class="card-demo" style="flex-direction:column; align-items:flex-start; gap:10px;" id="tagDemo">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="tag" data-tag>設計系統 <button class="tag-close" aria-label="移除">&times;</button></span>
+          <span class="tag tag-primary" data-tag>Token <button class="tag-close" aria-label="移除">&times;</button></span>
+          <span class="tag tag-success" data-tag>已完成 <button class="tag-close" aria-label="移除">&times;</button></span>
+          <span class="tag tag-warning" data-tag>進行中 <button class="tag-close" aria-label="移除">&times;</button></span>
+          <span class="tag tag-error" data-tag>緊急 <button class="tag-close" aria-label="移除">&times;</button></span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. Slider 滑桿 -->
+    <div class="card span-2">
+      <div class="card-label">Slider / Range</div>
+      <div class="card-desc">滑桿 — 自訂範圍輸入 + 即時數值顯示</div>
+      <div class="card-demo-col" style="gap:16px;">
+        <div>
+          <div style="font-size:0.8rem; color:var(--fg-2); margin-bottom:6px;">透明度</div>
+          <div class="slider-wrap">
+            <input type="range" class="slider" min="0" max="100" value="75" data-slider>
+            <span class="slider-val">75%</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.8rem; color:var(--fg-2); margin-bottom:6px;">圓角大小</div>
+          <div class="slider-wrap">
+            <input type="range" class="slider" min="0" max="24" value="8" data-slider>
+            <span class="slider-val">8px</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.8rem; color:var(--fg-2); margin-bottom:6px;">動畫速度</div>
+          <div class="slider-wrap">
+            <input type="range" class="slider" min="50" max="500" value="200" step="10" data-slider>
+            <span class="slider-val">200ms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. Table 表格 -->
+    <div class="card span-2">
+      <div class="card-label">Table</div>
+      <div class="card-desc">表格 — 可排序欄位 + Hover 列高亮</div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="sortableTable">
+          <thead>
+            <tr>
+              <th data-sort="name">元件名稱 <span class="sort-icon">&#9650;</span></th>
+              <th data-sort="category">分類 <span class="sort-icon">&#9650;</span></th>
+              <th data-sort="variants">變體數 <span class="sort-icon">&#9650;</span></th>
+              <th data-sort="status">狀態 <span class="sort-icon">&#9650;</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="font-weight:600;color:var(--fg);">Button</td><td>基礎</td><td><span style="font-family:'JetBrains Mono',monospace;">7</span></td><td><span class="badge badge-sm badge-success">完成</span></td></tr>
+            <tr><td style="font-weight:600;color:var(--fg);">Input</td><td>表單</td><td><span style="font-family:'JetBrains Mono',monospace;">4</span></td><td><span class="badge badge-sm badge-success">完成</span></td></tr>
+            <tr><td style="font-weight:600;color:var(--fg);">Modal</td><td>回饋</td><td><span style="font-family:'JetBrains Mono',monospace;">3</span></td><td><span class="badge badge-sm badge-success">完成</span></td></tr>
+            <tr><td style="font-weight:600;color:var(--fg);">Toast</td><td>回饋</td><td><span style="font-family:'JetBrains Mono',monospace;">4</span></td><td><span class="badge badge-sm badge-warning">進行中</span></td></tr>
+            <tr><td style="font-weight:600;color:var(--fg);">Drawer</td><td>導覽</td><td><span style="font-family:'JetBrains Mono',monospace;">2</span></td><td><span class="badge badge-sm badge-default">規劃中</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 15. Empty State 空狀態 -->
+    <div class="card">
+      <div class="card-label">Empty State</div>
+      <div class="card-desc">空狀態 — 插圖 + 說明 + 操作按鈕</div>
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="empty-title">尚無檔案</div>
+        <div class="empty-text">拖曳或點擊上傳按鈕，將設計檔案加入此專案。</div>
+        <button class="btn btn-primary btn-sm">上傳檔案</button>
+      </div>
+    </div>
+
+    <!-- 16. Stat Card 數據卡片 -->
+    <div class="card">
+      <div class="card-label">Stat Card</div>
+      <div class="card-desc">數據卡片 — 數值 + 趨勢箭頭 + 迷你圖</div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">元件總數</div>
+          <div class="stat-row">
+            <div class="stat-num">16</div>
+            <span class="stat-trend up">&#9650; 100%</span>
+          </div>
+          <div class="stat-spark">
+            <div class="stat-spark-bar" style="height:30%;"></div>
+            <div class="stat-spark-bar" style="height:45%;"></div>
+            <div class="stat-spark-bar" style="height:40%;"></div>
+            <div class="stat-spark-bar" style="height:60%;"></div>
+            <div class="stat-spark-bar" style="height:55%;"></div>
+            <div class="stat-spark-bar" style="height:75%;"></div>
+            <div class="stat-spark-bar" style="height:100%;"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">設計 Tokens</div>
+          <div class="stat-row">
+            <div class="stat-num">48</div>
+            <span class="stat-trend up">&#9650; 12%</span>
+          </div>
+          <div class="stat-spark">
+            <div class="stat-spark-bar" style="height:60%;"></div>
+            <div class="stat-spark-bar" style="height:65%;"></div>
+            <div class="stat-spark-bar" style="height:70%;"></div>
+            <div class="stat-spark-bar" style="height:75%;"></div>
+            <div class="stat-spark-bar" style="height:72%;"></div>
+            <div class="stat-spark-bar" style="height:85%;"></div>
+            <div class="stat-spark-bar" style="height:90%;"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">涵蓋率</div>
+          <div class="stat-row">
+            <div class="stat-num">87%</div>
+            <span class="stat-trend up">&#9650; 5%</span>
+          </div>
+          <div class="stat-spark">
+            <div class="stat-spark-bar" style="height:50%;"></div>
+            <div class="stat-spark-bar" style="height:55%;"></div>
+            <div class="stat-spark-bar" style="height:60%;"></div>
+            <div class="stat-spark-bar" style="height:62%;"></div>
+            <div class="stat-spark-bar" style="height:70%;"></div>
+            <div class="stat-spark-bar" style="height:80%;"></div>
+            <div class="stat-spark-bar" style="height:87%;"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">待修問題</div>
+          <div class="stat-row">
+            <div class="stat-num">3</div>
+            <span class="stat-trend down">&#9660; 40%</span>
+          </div>
+          <div class="stat-spark">
+            <div class="stat-spark-bar" style="height:90%;"></div>
+            <div class="stat-spark-bar" style="height:80%;"></div>
+            <div class="stat-spark-bar" style="height:70%;"></div>
+            <div class="stat-spark-bar" style="height:55%;"></div>
+            <div class="stat-spark-bar" style="height:40%;"></div>
+            <div class="stat-spark-bar" style="height:35%;"></div>
+            <div class="stat-spark-bar" style="height:30%;"></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -700,7 +1282,7 @@ textarea.input { resize: vertical; min-height: 72px; }
 
   <!-- Footer -->
   <footer class="page-footer">
-    <strong>8</strong> components &middot; Phase 1 &mdash; Design Tokens + Core Components &middot; UIUX<strong>360</strong>
+    <strong>16</strong> 個元件 &middot; Token-first 設計系統 &middot; UIUX<strong>360</strong> 元件庫
   </footer>
 </div>
 
@@ -708,17 +1290,17 @@ textarea.input { resize: vertical; min-height: 72px; }
 <div class="modal-backdrop" id="modalBackdrop"></div>
 <div class="modal-panel" id="modalPanel">
   <div class="modal-header">
-    <h3>Confirm Action</h3>
-    <button class="modal-close" id="modalClose" aria-label="Close dialog">
+    <h3>確認操作</h3>
+    <button class="modal-close" id="modalClose" aria-label="關閉對話框">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
   </div>
   <div class="modal-body">
-    Are you sure you want to publish these design tokens? This will make them available to all team members in the workspace.
+    確定要發佈這些設計 Tokens 嗎？發佈後，工作區中的所有團隊成員都可以使用。
   </div>
   <div class="modal-footer">
-    <button class="btn btn-secondary modal-dismiss">Cancel</button>
-    <button class="btn btn-primary modal-dismiss">Publish</button>
+    <button class="btn btn-secondary modal-dismiss">取消</button>
+    <button class="btn btn-primary modal-dismiss">發佈</button>
   </div>
 </div>
 
@@ -759,5 +1341,72 @@ textarea.input { resize: vertical; min-height: 72px; }
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && backdrop.classList.contains('open')) closeModal();
   });
+
+  /* Pagination */
+  var pagNav = document.getElementById('paginationDemo');
+  if (pagNav) {
+    pagNav.addEventListener('click', function(e){
+      var btn = e.target.closest('.page-btn');
+      if (!btn || btn.disabled) return;
+      var page = btn.getAttribute('data-page');
+      if (page === 'prev' || page === 'next') return;
+      pagNav.querySelectorAll('.page-btn[data-page]').forEach(function(b){
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+    });
+  }
+
+  /* Tags — removable */
+  document.querySelectorAll('[data-tag] .tag-close').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var tag = this.parentElement;
+      tag.style.transform = 'scale(0.8)';
+      tag.style.opacity = '0';
+      tag.style.transition = 'transform 150ms var(--ease), opacity 150ms var(--ease)';
+      setTimeout(function(){ tag.remove(); }, 160);
+    });
+  });
+
+  /* Sliders — live value display */
+  document.querySelectorAll('[data-slider]').forEach(function(slider){
+    var valEl = slider.parentElement.querySelector('.slider-val');
+    if (!valEl) return;
+    function updateVal(){
+      var v = slider.value;
+      var max = parseInt(slider.max);
+      if (max === 100) valEl.textContent = v + '%';
+      else if (max > 100) valEl.textContent = v + 'ms';
+      else valEl.textContent = v + 'px';
+    }
+    slider.addEventListener('input', updateVal);
+  });
+
+  /* Table sorting */
+  var table = document.getElementById('sortableTable');
+  if (table) {
+    var ths = table.querySelectorAll('th[data-sort]');
+    ths.forEach(function(th){
+      th.addEventListener('click', function(){
+        var col = Array.prototype.indexOf.call(th.parentElement.children, th);
+        var tbody = table.querySelector('tbody');
+        var rows = Array.from(tbody.querySelectorAll('tr'));
+        var asc = !th.classList.contains('sorted') || th.getAttribute('data-dir') === 'desc';
+        ths.forEach(function(t){ t.classList.remove('sorted'); t.removeAttribute('data-dir'); });
+        th.classList.add('sorted');
+        th.setAttribute('data-dir', asc ? 'asc' : 'desc');
+        th.querySelector('.sort-icon').innerHTML = asc ? '&#9650;' : '&#9660;';
+        rows.sort(function(a, b){
+          var av = a.children[col].textContent.trim();
+          var bv = b.children[col].textContent.trim();
+          var an = parseFloat(av);
+          var bn = parseFloat(bv);
+          if (!isNaN(an) && !isNaN(bn)) return asc ? an - bn : bn - an;
+          return asc ? av.localeCompare(bv, 'zh-TW') : bv.localeCompare(av, 'zh-TW');
+        });
+        rows.forEach(function(r){ tbody.appendChild(r); });
+      });
+    });
+  }
 })();
 </script>

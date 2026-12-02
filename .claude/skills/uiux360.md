@@ -75,7 +75,7 @@ showcase/        → Interactive demos
 - Variant options (size, state, theme)
 - Interactive states (hover, focus, active, disabled, loading)
 
-**8 Core Components (from `showcase/gallery.html`):**
+**16 Core Components (from `showcase/gallery.html`):**
 
 1. **Button** — 5 variants: primary, secondary, ghost, destructive, outline + disabled + loading spinner
 2. **Input** — Plain, with icon, error state, textarea
@@ -85,6 +85,14 @@ showcase/        → Interactive demos
 6. **Toggle** — Form row with spring animation (cubic-bezier(0.34,1.56,0.64,1))
 7. **Tooltip** — 4 directions (top, bottom, left, right) with fade+translate
 8. **Modal** — Open/close with backdrop, Escape key, click-outside dismiss
+9. **Breadcrumb** — Hierarchical navigation with separator arrows
+10. **Pagination** — Prev/next + number buttons + ellipsis
+11. **Select** — Custom dropdown with options and placeholder
+12. **Tag/Chip** — Removable tags with colors and animation
+13. **Slider** — Custom range input with live value display
+14. **Table** — Sortable column headers with data rows
+15. **Empty State** — Illustration + message + action CTA
+16. **Stat Card** — Number, label, trend indicator
 
 **Component code patterns:**
 - `body { background: var(--color-bg); color: var(--color-fg); }` always explicit
@@ -125,7 +133,7 @@ showcase/        → Interactive demos
 - `.dot-pulse` — 3 bouncing dots
 - `.skeleton` / `.skeleton-text` / `.skeleton-avatar` — shimmer loading blocks
 
-**9 Advanced Components (from `showcase/interactions.html`):**
+**15 Interaction Patterns (from `showcase/interactions.html`):**
 1. **Toast** — Sonner-style, 4 types, auto-dismiss 4s, progress bar, max 3 stacked
 2. **Dropdown** — Scale+fade entrance, Escape to close, click-outside dismiss
 3. **Tabs** — Sliding ink indicator, animated content transition
@@ -133,8 +141,14 @@ showcase/        → Interactive demos
 5. **Progress** — Linear bar + circular ring (SVG) + stepped progress
 6. **Skeleton** — Toggle between shimmer loading and content reveal
 7. **Alert** — 4 severity levels (info/success/warning/error), dismissible
-8. **Hover Effects** — Lift, glow, scale, perspective tilt demos
+8. **Hover Effects** — Dramatic lift, glow, scale, perspective tilt
 9. **Loading States** — Spinner, dots, shimmer, full skeleton screen
+10. **Scroll Reveal** — IntersectionObserver fade-in with stagger
+11. **Copy to Clipboard** — Code block with copy button, success state
+12. **Drawer** — Slide-in panel from right with backdrop
+13. **Before/After Slider** — Draggable image comparison divider
+14. **Counter Animation** — Number count-up with easing
+15. **Confetti** — CSS particle celebration effect
 
 **Motion rules (always enforce):**
 - ease-out for entrances, ease-in for exits

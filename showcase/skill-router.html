@@ -1,4 +1,4 @@
-<title>UIUX360 Skill Router</title>
+<title>UIUX360 情境路由器</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
@@ -244,35 +244,35 @@ body {
 
 <div class="wrap">
   <div class="header">
-    <a href="../index.html" class="back-link">&larr; Studio</a>
-    <h1>UIUX<span>360</span> Router</h1>
-    <span class="pill">Skill Orchestrator</span>
+    <a href="../index.html" class="back-link">&larr; 工作室</a>
+    <h1>UIUX<span>360</span> 情境路由器</h1>
+    <span class="pill">Skill 調度器</span>
     <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     </button>
   </div>
 
   <div class="scenario-box">
-    <label for="scenario">Paste your design requirement or describe what you need</label>
-    <textarea class="scenario-textarea" id="scenario" placeholder="e.g., &quot;I need a settings page with toggle switches, dark mode support, and smooth transitions when sections expand...&quot;"></textarea>
+    <label for="scenario">貼上你的設計需求，或描述你需要什麼</label>
+    <textarea class="scenario-textarea" id="scenario" placeholder="例如：「我需要一個設定頁面，有 Toggle 開關、暗色模式支援，展開進階選項時有平滑的過場動畫...」"></textarea>
     <div class="scenario-actions">
-      <button class="analyze-btn" onclick="analyzeScenario()">Analyze &amp; Route</button>
-      <button class="example-btn" onclick="document.getElementById('scenario').value='';hideResult()">Clear</button>
+      <button class="analyze-btn" onclick="analyzeScenario()">分析 &amp; 路由</button>
+      <button class="example-btn" onclick="document.getElementById('scenario').value='';hideResult()">清除</button>
     </div>
   </div>
 
   <div class="result" id="result">
-    <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:0.75rem;">Pillar Match</p>
+    <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:0.75rem;">支柱匹配</p>
     <div class="pillar-match" id="pillar-match"></div>
 
     <div id="resources"></div>
 
-    <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:0.5rem;margin-top:1.5rem;">Suggested Skill Chain</p>
+    <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:0.5rem;margin-top:1.5rem;">建議 Skill 鏈</p>
     <div class="skill-chain" id="skill-chain"></div>
   </div>
 
   <div id="examples-section">
-    <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:0.75rem;">Example Scenarios</p>
+    <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:0.75rem;">情境範例</p>
     <div class="examples-grid" id="examples-grid"></div>
   </div>
 </div>
@@ -289,58 +289,58 @@ try { const s = localStorage.getItem('uiux360-theme'); if (s === 'dark' || s ===
 
 // Pillar definitions
 const pillars = [
-  { id: 'p1', name: 'P1 Aesthetics', desc: 'Color, type, spacing, brand rules', color: 'var(--p1)', bg: 'var(--p1-m)',
-    keywords: ['color','palette','typography','font','spacing','layout','brand','design system','token','style guide','visual','theme','dark mode','light mode','anti-slop','radius','shadow'] },
-  { id: 'p2', name: 'P2 Components', desc: 'Button, card, input, modal, form', color: 'var(--p2)', bg: 'var(--p2-m)',
-    keywords: ['button','input','card','badge','avatar','toggle','tooltip','modal','form','component','select','checkbox','radio','table','list','grid','nav','sidebar','header','footer','prototype'] },
-  { id: 'p3', name: 'P3 Interactions', desc: 'Animation, toast, tabs, loading', color: 'var(--p3)', bg: 'var(--p3-m)',
-    keywords: ['animation','transition','micro-interaction','toast','dropdown','tabs','accordion','progress','skeleton','loading','hover','drag','sort','slide','fade','scale','blur','stagger','motion','scroll','spring'] },
-  { id: 'p4', name: 'P4 Acceptance', desc: 'RWD, dark mode test, a11y audit', color: 'var(--p4)', bg: 'var(--p4-m)',
-    keywords: ['responsive','rwd','breakpoint','mobile','tablet','dark mode test','accessibility','a11y','wcag','contrast','preview','acceptance','qa','audit','checklist','screen reader','focus','aria','semantic'] }
+  { id: 'p1', name: 'P1 美感規範', desc: '配色、字型、間距、品牌規則', color: 'var(--p1)', bg: 'var(--p1-m)',
+    keywords: ['color','palette','typography','font','spacing','layout','brand','design system','token','style guide','visual','theme','dark mode','light mode','anti-slop','radius','shadow','配色','字型','間距','品牌','設計'] },
+  { id: 'p2', name: 'P2 基礎元件', desc: 'Button、Card、Input、Modal、表單', color: 'var(--p2)', bg: 'var(--p2-m)',
+    keywords: ['button','input','card','badge','avatar','toggle','tooltip','modal','form','component','select','checkbox','radio','table','list','grid','nav','sidebar','header','footer','prototype','元件','按鈕','卡片','表單'] },
+  { id: 'p3', name: 'P3 互動效果', desc: '動畫、Toast、頁籤、載入狀態', color: 'var(--p3)', bg: 'var(--p3-m)',
+    keywords: ['animation','transition','micro-interaction','toast','dropdown','tabs','accordion','progress','skeleton','loading','hover','drag','sort','slide','fade','scale','blur','stagger','motion','scroll','spring','動畫','互動','載入','捲動'] },
+  { id: 'p4', name: 'P4 預覽驗收', desc: 'RWD、暗色模式測試、無障礙稽核', color: 'var(--p4)', bg: 'var(--p4-m)',
+    keywords: ['responsive','rwd','breakpoint','mobile','tablet','dark mode test','accessibility','a11y','wcag','contrast','preview','acceptance','qa','audit','checklist','screen reader','focus','aria','semantic','響應式','驗收','無障礙','對比'] }
 ];
 
 const resources = {
   p1: [
-    { text: 'Color tokens', code: 'tokens/colors.css', tag: 'Token', tagColor: 'var(--p1)', tagBg: 'var(--p1-m)' },
-    { text: 'Typography scale', code: 'tokens/typography.css', tag: 'Token', tagColor: 'var(--p1)', tagBg: 'var(--p1-m)' },
-    { text: 'Spacing & motion', code: 'tokens/spacing.css', tag: 'Token', tagColor: 'var(--p1)', tagBg: 'var(--p1-m)' },
-    { text: 'Three-block dark mode pattern', code: ':root + @media + [data-theme]', tag: 'Pattern', tagColor: 'var(--fg-3)', tagBg: 'var(--bg-muted)' },
+    { text: '色彩 Token', code: 'tokens/colors.css', tag: 'Token', tagColor: 'var(--p1)', tagBg: 'var(--p1-m)' },
+    { text: '字型級距', code: 'tokens/typography.css', tag: 'Token', tagColor: 'var(--p1)', tagBg: 'var(--p1-m)' },
+    { text: '間距與動態', code: 'tokens/spacing.css', tag: 'Token', tagColor: 'var(--p1)', tagBg: 'var(--p1-m)' },
+    { text: '三段式暗色模式模式', code: ':root + @media + [data-theme]', tag: 'Pattern', tagColor: 'var(--fg-3)', tagBg: 'var(--bg-muted)' },
   ],
   p2: [
-    { text: 'Button (5 variants + loading)', code: 'showcase/gallery.html', tag: 'Component', tagColor: 'var(--p2)', tagBg: 'var(--p2-m)' },
-    { text: 'Input, Card, Badge, Avatar', code: 'showcase/gallery.html', tag: 'Component', tagColor: 'var(--p2)', tagBg: 'var(--p2-m)' },
-    { text: 'Toggle, Tooltip, Modal', code: 'showcase/gallery.html', tag: 'Component', tagColor: 'var(--p2)', tagBg: 'var(--p2-m)' },
-    { text: 'Layout grid & bento', code: 'foundations/layout.css', tag: 'Foundation', tagColor: 'var(--fg-3)', tagBg: 'var(--bg-muted)' },
-    { text: 'Reset & defaults', code: 'foundations/reset.css', tag: 'Foundation', tagColor: 'var(--fg-3)', tagBg: 'var(--bg-muted)' },
+    { text: 'Button（5 種樣式 + 載入中）', code: 'showcase/gallery.html', tag: '元件', tagColor: 'var(--p2)', tagBg: 'var(--p2-m)' },
+    { text: 'Input、Card、Badge、Avatar', code: 'showcase/gallery.html', tag: '元件', tagColor: 'var(--p2)', tagBg: 'var(--p2-m)' },
+    { text: 'Toggle、Tooltip、Modal', code: 'showcase/gallery.html', tag: '元件', tagColor: 'var(--p2)', tagBg: 'var(--p2-m)' },
+    { text: '排版 Grid 與 Bento', code: 'foundations/layout.css', tag: '基礎', tagColor: 'var(--fg-3)', tagBg: 'var(--bg-muted)' },
+    { text: 'Reset 與預設值', code: 'foundations/reset.css', tag: '基礎', tagColor: 'var(--fg-3)', tagBg: 'var(--bg-muted)' },
   ],
   p3: [
-    { text: 'Entrance animations (7 types)', code: 'animations/transitions.css', tag: 'Animation', tagColor: 'var(--p3)', tagBg: 'var(--p3-m)' },
-    { text: 'Micro-interactions (hover, press, loading)', code: 'animations/micro-interactions.css', tag: 'Pattern', tagColor: 'var(--p3)', tagBg: 'var(--p3-m)' },
-    { text: 'Toast, Dropdown, Tabs, Accordion', code: 'showcase/interactions.html', tag: 'Advanced', tagColor: 'var(--p3)', tagBg: 'var(--p3-m)' },
-    { text: 'Progress, Skeleton, Alert, Loading', code: 'showcase/interactions.html', tag: 'Advanced', tagColor: 'var(--p3)', tagBg: 'var(--p3-m)' },
+    { text: '入場動畫（7 種）', code: 'animations/transitions.css', tag: '動畫', tagColor: 'var(--p3)', tagBg: 'var(--p3-m)' },
+    { text: '微互動（Hover、Press、載入）', code: 'animations/micro-interactions.css', tag: 'Pattern', tagColor: 'var(--p3)', tagBg: 'var(--p3-m)' },
+    { text: 'Toast、Dropdown、Tabs、Accordion', code: 'showcase/interactions.html', tag: '進階', tagColor: 'var(--p3)', tagBg: 'var(--p3-m)' },
+    { text: '進度指示、骨架載入、提醒、載入狀態', code: 'showcase/interactions.html', tag: '進階', tagColor: 'var(--p3)', tagBg: 'var(--p3-m)' },
   ],
   p4: [
-    { text: 'RWD viewport simulator', code: 'showcase/preview.html#rwd', tag: 'Tool', tagColor: 'var(--p4)', tagBg: 'var(--p4-m)' },
-    { text: 'Dark mode side-by-side checker', code: 'showcase/preview.html#darkmode', tag: 'Tool', tagColor: 'var(--p4)', tagBg: 'var(--p4-m)' },
-    { text: 'Contrast ratio calculator', code: 'showcase/preview.html#darkmode', tag: 'Tool', tagColor: 'var(--p4)', tagBg: 'var(--p4-m)' },
-    { text: 'WCAG 2.1 AA checklist (26 items)', code: 'showcase/preview.html#a11y', tag: 'Checklist', tagColor: 'var(--p4)', tagBg: 'var(--p4-m)' },
+    { text: 'RWD 視窗模擬器', code: 'showcase/preview.html#rwd', tag: '工具', tagColor: 'var(--p4)', tagBg: 'var(--p4-m)' },
+    { text: '暗色模式並排檢查器', code: 'showcase/preview.html#darkmode', tag: '工具', tagColor: 'var(--p4)', tagBg: 'var(--p4-m)' },
+    { text: '對比度計算器', code: 'showcase/preview.html#darkmode', tag: '工具', tagColor: 'var(--p4)', tagBg: 'var(--p4-m)' },
+    { text: 'WCAG 2.1 AA 檢查清單（26 項）', code: 'showcase/preview.html#a11y', tag: '清單', tagColor: 'var(--p4)', tagBg: 'var(--p4-m)' },
   ]
 };
 
 const skillMap = {
-  p1: [{ name: 'morning-fog-studio', desc: 'DIP frosted glass brand' }, { name: 'po-review', desc: 'Quality audit' }],
-  p2: [{ name: 'smooth-ui-components', desc: 'Polished components' }, { name: 'prototype-builder', desc: 'Rapid prototyping' }],
-  p3: [{ name: 'smooth-ui-components', desc: 'Animation quality' }, { name: 'functional-map', desc: 'Interaction flow' }],
-  p4: [{ name: 'artifact-emulator', desc: 'Browser preview' }, { name: 'po-review', desc: 'Quality review' }]
+  p1: [{ name: 'morning-fog-studio', desc: '毛玻璃品牌風格' }, { name: 'po-review', desc: '品質稽核' }],
+  p2: [{ name: 'smooth-ui-components', desc: '精緻元件' }, { name: 'prototype-builder', desc: '快速原型' }],
+  p3: [{ name: 'smooth-ui-components', desc: '動畫品質' }, { name: 'functional-map', desc: '互動流程' }],
+  p4: [{ name: 'artifact-emulator', desc: '瀏覽器預覽' }, { name: 'po-review', desc: '品質審查' }]
 };
 
 const examples = [
-  { title: 'Settings page with toggles', desc: 'Need a settings page with section headers, toggle switches, and smooth expand/collapse for advanced options.', text: 'I need a settings page with toggle switches, section headers, smooth expand/collapse for advanced sections, and dark mode support.', pillars: ['p2','p3'] },
-  { title: 'Dashboard with data cards', desc: 'Build a metrics dashboard with stat tiles, charts, and responsive card grid layout.', text: 'Build a metrics dashboard with stat cards showing KPIs, a responsive bento grid layout, hover effects on cards, and ensure it works on mobile.', pillars: ['p1','p2','p3','p4'] },
-  { title: 'Onboarding flow', desc: 'Multi-step onboarding with progress indicator, form validation, and step transitions.', text: 'Create a multi-step onboarding flow with a stepped progress indicator, form inputs with validation errors, smooth slide transitions between steps, and accessible form labels.', pillars: ['p2','p3','p4'] },
-  { title: 'Color system review', desc: 'Audit the current color tokens for contrast compliance and dark mode consistency.', text: 'Review the color system: check all text contrast ratios meet WCAG AA, ensure dark mode tokens are consistent, and no hardcoded colors leak.', pillars: ['p1','p4'] },
-  { title: 'Notification center', desc: 'Toast notifications, dropdown panel, badge counts, and loading states.', text: 'Build a notification center with toast messages, a dropdown panel showing recent notifications, unread badge counts, and skeleton loading while fetching.', pillars: ['p2','p3'] },
-  { title: 'Landing hero section', desc: 'Hero with animated entrance, strong typography, and responsive layout.', text: 'Design a landing page hero section with display typography, animated entrance sequence, responsive layout that stacks on mobile, and anti-slop design principles.', pillars: ['p1','p2','p3'] },
+  { title: '設定頁面 + Toggle', desc: '需要一個設定頁面，有區段標題、Toggle 開關、進階選項平滑展開/收合。', text: '我需要一個設定頁面，有 toggle 開關、section headers、平滑的 accordion 展開/收合，以及 dark mode 支援。', pillars: ['p2','p3'] },
+  { title: '數據儀表板', desc: '建立指標儀表板，包含數據卡片、圖表、響應式 Bento Grid 排版。', text: '建立一個數據 dashboard，有 stat cards 顯示 KPIs、responsive bento grid layout、card hover effects，並確保 mobile 正常。', pillars: ['p1','p2','p3','p4'] },
+  { title: '新手引導流程', desc: '多步驟 Onboarding，含進度指示器、表單驗證、步驟過場動畫。', text: '建立多步驟 onboarding 流程，有 progress indicator、form input 含 validation errors、步驟間 slide transition、accessible form labels。', pillars: ['p2','p3','p4'] },
+  { title: '色彩系統審查', desc: '稽核色彩 Token 的對比度合規性與暗色模式一致性。', text: '審查 color system：檢查所有文字 contrast ratio 達 WCAG AA、確保 dark mode token 一致、無寫死色值外洩。', pillars: ['p1','p4'] },
+  { title: '通知中心', desc: 'Toast 通知、Dropdown 面板、Badge 計數、載入狀態。', text: '建立通知中心，有 toast messages、dropdown 面板顯示最近通知、未讀 badge 計數、skeleton loading。', pillars: ['p2','p3'] },
+  { title: 'Landing Hero 區塊', desc: 'Hero 區塊含動態入場、展示字型、響應式排版。', text: '設計 landing page hero 區塊，使用展示 typography、animation 入場序列、responsive layout（mobile 堆疊）、anti-slop 設計原則。', pillars: ['p1','p2','p3'] },
 ];
 
 function analyzeScenario() {
@@ -360,7 +360,7 @@ function analyzeScenario() {
       <span class="pillar-dot" style="background:${p.color}"></span>
       <span class="pillar-label">${p.name}</span>
       <div class="pillar-desc">${p.desc}</div>
-      <div class="pillar-score">${p.score > 0 ? p.score + ' keyword' + (p.score > 1 ? 's' : '') + ' matched' : 'No match'}</div>
+      <div class="pillar-score">${p.score > 0 ? '匹配 ' + p.score + ' 個關鍵字' : '未匹配'}</div>
     </div>
   `).join('');
 
@@ -372,7 +372,7 @@ function analyzeScenario() {
         <div class="resource-icon" style="background:${p.bg};color:${p.color}">
           ${p.id === 'p1' ? '&#x1f3a8;' : p.id === 'p2' ? '&#x1f9e9;' : p.id === 'p3' ? '&#x2728;' : '&#x2705;'}
         </div>
-        <div class="resource-title">${p.name} Resources</div>
+        <div class="resource-title">${p.name} 資源</div>
       </div>
       <div class="resource-items">
         ${(resources[p.id] || []).map(r => `
@@ -389,7 +389,7 @@ function analyzeScenario() {
   const chainEl = document.getElementById('skill-chain');
   const seen = new Set();
   const skills = matchedPillars.flatMap(p => (skillMap[p.id] || []).filter(s => { if (seen.has(s.name)) return false; seen.add(s.name); return true; }));
-  chainEl.innerHTML = [{ name: 'uiux360', desc: 'Orchestrator' }, ...skills].map(s =>
+  chainEl.innerHTML = [{ name: 'uiux360', desc: '調度器' }, ...skills].map(s =>
     `<span class="skill-chip"><span class="dot"></span>${s.name}<span style="color:var(--fg-3);font-size:0.6rem;margin-left:2px">${s.desc}</span></span>`
   ).join('');
 

@@ -1,4 +1,4 @@
-<title>UIUX360 Acceptance</title>
+<title>UIUX360 驗收工具</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
@@ -521,9 +521,9 @@ body {
 <div class="wrap">
   <!-- Header -->
   <div class="header">
-    <a href="../index.html" class="back-link">&larr; Studio</a>
-    <h1>UIUX<span>360</span> Acceptance</h1>
-    <span class="badge">P4 Preview</span>
+    <a href="../index.html" class="back-link">&larr; 工作室</a>
+    <h1>UIUX<span>360</span> 驗收工具</h1>
+    <span class="badge">P4 預覽</span>
     <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     </button>
@@ -535,49 +535,49 @@ body {
       <span class="icon">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
       </span>
-      RWD Test
+      RWD 測試
     </button>
     <button class="tab" role="tab" data-panel="darkmode" onclick="switchTab(this)">
       <span class="icon">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </span>
-      Dark Mode
+      暗色模式
     </button>
     <button class="tab" role="tab" data-panel="a11y" onclick="switchTab(this)">
       <span class="icon">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
       </span>
-      Accessibility
+      無障礙檢查
     </button>
   </div>
 
   <!-- ═══════ Panel 1: RWD ═══════ -->
   <div class="panel active" id="panel-rwd">
     <div class="page-select">
-      <label for="rwd-page">Page:</label>
+      <label for="rwd-page">頁面：</label>
       <select id="rwd-page" onchange="loadPage(this.value)">
-        <option value="gallery.html">Component Gallery (P2)</option>
-        <option value="interactions.html">Interactions (P3)</option>
-        <option value="../index.html">Studio Hub</option>
+        <option value="gallery.html">元件庫 (P2)</option>
+        <option value="interactions.html">互動效果 (P3)</option>
+        <option value="../index.html">工作室首頁</option>
       </select>
     </div>
 
     <div class="viewport-bar">
       <button class="vp-preset" data-w="375" data-h="667" onclick="setViewport(this)">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
-        Mobile
+        手機
       </button>
       <button class="vp-preset" data-w="768" data-h="1024" onclick="setViewport(this)">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>
-        Tablet
+        平板
       </button>
       <button class="vp-preset active" data-w="1024" data-h="768" onclick="setViewport(this)">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>
-        Desktop
+        桌機
       </button>
       <button class="vp-preset" data-w="1440" data-h="900" onclick="setViewport(this)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><rect x="1" y="4" width="22" height="14" rx="2"/><path d="M1 18h22"/></svg>
-        Wide
+        寬螢幕
       </button>
       <div class="vp-custom">
         <input type="number" id="vp-w" value="1024" min="280" max="2560" onchange="applyCustomVP()">
@@ -597,35 +597,35 @@ body {
   <!-- ═══════ Panel 2: Dark Mode ═══════ -->
   <div class="panel" id="panel-darkmode">
     <div class="page-select">
-      <label for="dm-page">Page:</label>
+      <label for="dm-page">頁面：</label>
       <select id="dm-page" onchange="loadDMPage(this.value)">
-        <option value="gallery.html">Component Gallery (P2)</option>
-        <option value="interactions.html">Interactions (P3)</option>
-        <option value="../index.html">Studio Hub</option>
+        <option value="gallery.html">元件庫 (P2)</option>
+        <option value="interactions.html">互動效果 (P3)</option>
+        <option value="../index.html">工作室首頁</option>
       </select>
     </div>
 
-    <p class="section-label">Side-by-Side Comparison</p>
+    <p class="section-label">並排比較</p>
     <div class="dm-compare">
       <div class="dm-pane">
-        <span class="dm-pane-label light">Light</span>
+        <span class="dm-pane-label light">淺色</span>
         <iframe id="dm-light" src="gallery.html" loading="lazy"></iframe>
       </div>
       <div class="dm-pane">
-        <span class="dm-pane-label dark">Dark</span>
+        <span class="dm-pane-label dark">深色</span>
         <iframe id="dm-dark" src="gallery.html" loading="lazy"></iframe>
       </div>
     </div>
 
-    <p class="section-label">Contrast Checker</p>
+    <p class="section-label">對比度檢查器</p>
     <div class="card">
       <div class="contrast-tool">
         <div class="contrast-input">
-          <label for="cc-fg">Foreground</label>
+          <label for="cc-fg">前景色</label>
           <input type="text" id="cc-fg" value="#1A1A1E" oninput="checkContrast()">
         </div>
         <div class="contrast-input">
-          <label for="cc-bg">Background</label>
+          <label for="cc-bg">背景色</label>
           <input type="text" id="cc-bg" value="#FAFAF8" oninput="checkContrast()">
         </div>
         <div>
@@ -639,11 +639,11 @@ body {
         </div>
       </div>
       <div id="cc-preview" style="padding:12px 16px;border-radius:var(--radius-xs);margin-top:8px;font-size:0.85rem;">
-        Sample text for contrast preview
+        對比度預覽文字範例
       </div>
     </div>
 
-    <p class="section-label mt-1">Token Palette</p>
+    <p class="section-label mt-1">Token 色票</p>
     <div class="token-grid" id="token-grid"></div>
   </div>
 
@@ -659,15 +659,15 @@ body {
         <div class="a11y-ring-text" id="a11y-pct">0%</div>
       </div>
       <div>
-        <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">WCAG 2.1 AA Checklist</div>
+        <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">WCAG 2.1 AA 檢查清單</div>
         <div style="font-size:0.75rem;color:var(--fg-3);">
           <span class="a11y-stats">
-            <span><span class="a11y-stat-num" id="a11y-done">0</span> <span class="a11y-stat-label">done</span></span>
-            <span><span class="a11y-stat-num" id="a11y-total">0</span> <span class="a11y-stat-label">total</span></span>
+            <span><span class="a11y-stat-num" id="a11y-done">0</span> <span class="a11y-stat-label">已完成</span></span>
+            <span><span class="a11y-stat-num" id="a11y-total">0</span> <span class="a11y-stat-label">總共</span></span>
           </span>
         </div>
       </div>
-      <button class="a11y-reset" style="margin-left:auto;" onclick="resetChecklist()">Reset All</button>
+      <button class="a11y-reset" style="margin-left:auto;" onclick="resetChecklist()">全部重設</button>
     </div>
 
     <div id="a11y-list"></div>
@@ -822,61 +822,61 @@ new MutationObserver(renderTokens).observe(document.documentElement, { attribute
 // ═══ Panel 3: Accessibility Checklist ═══
 const a11yData = [
   {
-    cat: 'Perceivable',
+    cat: '可感知',
     icon: '&#x1f441;',
     color: 'var(--info)',
     bgColor: 'var(--info-m)',
     items: [
-      { id: 'p1', text: '<strong>Non-text content</strong> — All images have descriptive alt text; decorative images use alt=""' },
-      { id: 'p2', text: '<strong>Color contrast</strong> — Text meets 4.5:1 ratio (normal) or 3:1 (large/bold) against background' },
-      { id: 'p3', text: '<strong>Resize text</strong> — Content remains readable and functional at 200% zoom' },
-      { id: 'p4', text: '<strong>Responsive layout</strong> — No horizontal scrolling at 320px width; content reflows properly' },
-      { id: 'p5', text: '<strong>Color independence</strong> — Information is not conveyed by color alone; icons or labels supplement color cues' },
-      { id: 'p6', text: '<strong>Typography</strong> — Body text uses relative units (rem/em); line height is at least 1.5' },
-      { id: 'p7', text: '<strong>Media captions</strong> — Audio/video content has captions or transcripts when applicable' },
+      { id: 'p1', text: '<strong>非文字內容</strong> — 所有圖片都有描述性 alt 文字；裝飾性圖片使用 alt=""' },
+      { id: 'p2', text: '<strong>色彩對比</strong> — 文字對比度達 4.5:1（一般文字）或 3:1（大字/粗體）' },
+      { id: 'p3', text: '<strong>文字縮放</strong> — 在 200% 縮放下內容仍可正常閱讀和操作' },
+      { id: 'p4', text: '<strong>響應式排版</strong> — 320px 寬度無水平捲動；內容正確重排' },
+      { id: 'p5', text: '<strong>色彩獨立性</strong> — 資訊不單靠色彩傳達；搭配圖示或標籤輔助' },
+      { id: 'p6', text: '<strong>排版規範</strong> — 內文使用相對單位（rem/em）；行高至少 1.5' },
+      { id: 'p7', text: '<strong>媒體字幕</strong> — 音訊/影片提供字幕或逐字稿' },
     ]
   },
   {
-    cat: 'Operable',
+    cat: '可操作',
     icon: '&#x2328;',
     color: 'var(--accent)',
     bgColor: 'var(--accent-m)',
     items: [
-      { id: 'o1', text: '<strong>Keyboard navigation</strong> — All interactive elements are reachable and operable via keyboard alone' },
-      { id: 'o2', text: '<strong>Focus visible</strong> — Focus indicator is clearly visible on all interactive elements (minimum 2px outline)' },
-      { id: 'o3', text: '<strong>Focus order</strong> — Tab order follows a logical reading sequence; no focus traps' },
-      { id: 'o4', text: '<strong>Skip navigation</strong> — A "Skip to main content" link is available on pages with repeated navigation' },
-      { id: 'o5', text: '<strong>Touch targets</strong> — Interactive elements are at least 44&times;44px for touch accessibility' },
-      { id: 'o6', text: '<strong>Motion control</strong> — Animations respect prefers-reduced-motion; no auto-playing motion > 5s' },
-      { id: 'o7', text: '<strong>No timing</strong> — Users are not forced to respond within a time limit, or can extend/disable timers' },
+      { id: 'o1', text: '<strong>鍵盤導覽</strong> — 所有互動元素都可透過鍵盤操作' },
+      { id: 'o2', text: '<strong>焦點可見</strong> — 所有互動元素的焦點指示器清晰可見（至少 2px 外框）' },
+      { id: 'o3', text: '<strong>焦點順序</strong> — Tab 順序符合邏輯閱讀順序；無焦點陷阱' },
+      { id: 'o4', text: '<strong>跳過導覽</strong> — 提供「跳至主要內容」連結' },
+      { id: 'o5', text: '<strong>觸控目標</strong> — 互動元素至少 44&times;44px' },
+      { id: 'o6', text: '<strong>動態控制</strong> — 動畫遵守 prefers-reduced-motion；無超過 5 秒的自動播放動畫' },
+      { id: 'o7', text: '<strong>無時間限制</strong> — 使用者不被強制在時限內回應，或可延長/停用計時器' },
     ]
   },
   {
-    cat: 'Understandable',
+    cat: '可理解',
     icon: '&#x1f4ac;',
     color: 'var(--success)',
     bgColor: 'var(--success-m)',
     items: [
-      { id: 'u1', text: '<strong>Language</strong> — Page has a lang attribute on &lt;html&gt;; content changes are marked with lang=""' },
-      { id: 'u2', text: '<strong>Consistent navigation</strong> — Navigation patterns are consistent across pages' },
-      { id: 'u3', text: '<strong>Error identification</strong> — Form errors are clearly described and associated with their fields' },
-      { id: 'u4', text: '<strong>Labels</strong> — All form inputs have visible labels or accessible names (aria-label)' },
-      { id: 'u5', text: '<strong>Instructions</strong> — Required fields are indicated; input formats are explained before submission' },
-      { id: 'u6', text: '<strong>Predictable</strong> — Changing settings or focus does not trigger unexpected context changes' },
+      { id: 'u1', text: '<strong>語言標示</strong> — 頁面 &lt;html&gt; 有 lang 屬性；語言切換處標示 lang=""' },
+      { id: 'u2', text: '<strong>一致性導覽</strong> — 各頁面的導覽模式保持一致' },
+      { id: 'u3', text: '<strong>錯誤辨識</strong> — 表單錯誤有明確描述且與對應欄位關聯' },
+      { id: 'u4', text: '<strong>標籤</strong> — 所有表單輸入都有可見標籤或無障礙名稱（aria-label）' },
+      { id: 'u5', text: '<strong>操作說明</strong> — 必填欄位有標示；輸入格式在送出前說明' },
+      { id: 'u6', text: '<strong>可預測性</strong> — 變更設定或焦點不會觸發意外的內容變更' },
     ]
   },
   {
-    cat: 'Robust',
+    cat: '穩健性',
     icon: '&#x1f527;',
     color: 'var(--warning)',
     bgColor: 'var(--warning-m)',
     items: [
-      { id: 'r1', text: '<strong>Valid HTML</strong> — No duplicate IDs; elements are properly nested and closed' },
-      { id: 'r2', text: '<strong>ARIA roles</strong> — ARIA roles, states and properties are used correctly (role, aria-label, aria-expanded)' },
-      { id: 'r3', text: '<strong>Semantic HTML</strong> — Headings (h1-h6) form a logical outline; lists use &lt;ul&gt;/&lt;ol&gt;; tables use &lt;th&gt;' },
-      { id: 'r4', text: '<strong>Name, Role, Value</strong> — Custom components expose accessible name, role and state to assistive tech' },
-      { id: 'r5', text: '<strong>Status messages</strong> — Dynamic content changes are announced with aria-live or role="alert"' },
-      { id: 'r6', text: '<strong>Dark mode</strong> — All tokens resolve in both themes; no hardcoded colors leak through' },
+      { id: 'r1', text: '<strong>有效 HTML</strong> — 無重複 ID；元素正確巢狀與閉合' },
+      { id: 'r2', text: '<strong>ARIA 角色</strong> — ARIA role、state 和 property 正確使用' },
+      { id: 'r3', text: '<strong>語義化 HTML</strong> — 標題（h1-h6）形成邏輯大綱；列表使用 &lt;ul&gt;/&lt;ol&gt;；表格使用 &lt;th&gt;' },
+      { id: 'r4', text: '<strong>名稱、角色、值</strong> — 自訂元件向輔助技術公開無障礙名稱、角色與狀態' },
+      { id: 'r5', text: '<strong>狀態訊息</strong> — 動態內容變更透過 aria-live 或 role="alert" 宣告' },
+      { id: 'r6', text: '<strong>暗色模式</strong> — 所有 Token 在兩種主題下都能正確解析；無寫死的色值外洩' },
     ]
   }
 ];
