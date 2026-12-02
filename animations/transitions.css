@@ -1,0 +1,81 @@
+/* UIUX360 — Transition Presets
+   Entrance / exit / state-change patterns.
+   Rule: ease-out for entrances, ease-in for exits, < 300ms for interactions. */
+
+/* --- Entrance --- */
+.fade-in {
+  animation: fadeIn var(--duration-normal, 200ms) var(--ease-out, cubic-bezier(0.16,1,0.3,1)) both;
+}
+.slide-up {
+  animation: slideUp var(--duration-slow, 300ms) var(--ease-out, cubic-bezier(0.16,1,0.3,1)) both;
+}
+.slide-down {
+  animation: slideDown var(--duration-slow, 300ms) var(--ease-out, cubic-bezier(0.16,1,0.3,1)) both;
+}
+.slide-left {
+  animation: slideLeft var(--duration-slow, 300ms) var(--ease-out, cubic-bezier(0.16,1,0.3,1)) both;
+}
+.slide-right {
+  animation: slideRight var(--duration-slow, 300ms) var(--ease-out, cubic-bezier(0.16,1,0.3,1)) both;
+}
+.scale-in {
+  animation: scaleIn var(--duration-normal, 200ms) var(--ease-spring, cubic-bezier(0.34,1.56,0.64,1)) both;
+}
+.blur-in {
+  animation: blurIn var(--duration-slow, 300ms) var(--ease-out, cubic-bezier(0.16,1,0.3,1)) both;
+}
+
+/* --- Stagger children --- */
+.stagger > * { animation-fill-mode: both; }
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 50ms; }
+.stagger > *:nth-child(3) { animation-delay: 100ms; }
+.stagger > *:nth-child(4) { animation-delay: 150ms; }
+.stagger > *:nth-child(5) { animation-delay: 200ms; }
+.stagger > *:nth-child(6) { animation-delay: 250ms; }
+.stagger > *:nth-child(7) { animation-delay: 300ms; }
+.stagger > *:nth-child(8) { animation-delay: 350ms; }
+
+/* --- Keyframes --- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes blurIn {
+  from { opacity: 0; filter: blur(8px); }
+  to   { opacity: 1; filter: blur(0); }
+}
+
+/* --- Exit (reverse) --- */
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+@keyframes slideOutDown {
+  to { opacity: 0; transform: translateY(8px); }
+}
+@keyframes slideOutUp {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes scaleOut {
+  to { opacity: 0; transform: scale(0.95); }
+}
