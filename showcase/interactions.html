@@ -313,7 +313,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
 .ripple-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:.875rem;font-weight:600;padding:12px 32px;border-radius:var(--r-md);border:none;background:var(--pri);color:var(--pri-fg);cursor:pointer;transition:background var(--df) var(--ease)}
 .ripple-btn:hover{background:var(--pri-h)}
 .ripple-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
-.ripple-span{position:absolute;border-radius:50%;background:rgba(255,255,255,0.35);transform:scale(0);animation:rippleExpand 1s ease-out forwards;pointer-events:none}
+.ripple-span{position:absolute;border-radius:50%;background:rgba(255,255,255,0.25);transform:scale(0);animation:rippleExpand 1s ease-out forwards;pointer-events:none}
 @keyframes rippleExpand{to{transform:scale(4);opacity:0}}
 
 /* ── 19. Floating Label ── */
@@ -335,7 +335,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
 @keyframes likePopHeart{0%{transform:scale(1)}30%{transform:scale(1.4)}60%{transform:scale(.9)}100%{transform:scale(1)}}
 .like-count{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg2);min-width:2ch}
 .like-particle{position:absolute;width:6px;height:6px;border-radius:50%;background:#EF4444;opacity:0;pointer-events:none}
-@keyframes particleBurst{0%{opacity:1;transform:translate(0,0) scale(1)}50%{opacity:.8;transform:var(--burst-to) scale(.8)}100%{opacity:0;transform:var(--burst-to) scale(0)}}
+@keyframes particleBurst{0%{opacity:1;transform:translate(0,0) scale(1)}40%{opacity:.9;transform:var(--burst-mid) scale(1.2)}100%{opacity:0;transform:var(--burst-to) scale(0)}}
 
 /* ── Filter Bar ── */
 .filter-bar{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
@@ -1141,12 +1141,14 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     likeBtn.classList.toggle('liked',liked);
     likeCount.textContent=count;
     if(liked){
-      var angles=[0,60,120,180,240,300];
+      var angles=[];for(var a=0;a<360;a+=30)angles.push(a);
       angles.forEach(function(deg){
         var p=document.createElement('div');
         p.className='like-particle';
         var rad=deg*Math.PI/180;
         var dx=Math.cos(rad)*40,dy=Math.sin(rad)*40;
+        var mx=Math.cos(rad)*20,my=Math.sin(rad)*20-12;
+        p.style.setProperty('--burst-mid','translate('+mx.toFixed(0)+'px,'+my.toFixed(0)+'px)');
         p.style.setProperty('--burst-to','translate('+dx.toFixed(0)+'px,'+dy.toFixed(0)+'px)');
         p.style.left='calc(50% - 3px)';p.style.top='calc(50% - 3px)';
         p.style.animation='particleBurst 1s var(--ease) forwards';
