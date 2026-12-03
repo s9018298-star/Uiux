@@ -973,12 +973,14 @@ textarea.input { resize: vertical; min-height: 72px; }
 .quad-axes{display:flex;justify-content:space-between;font-size:.6rem;color:var(--fg-3);font-weight:500;margin-top:4px;width:100%;max-width:380px;margin-inline:auto}
 
 /* ── Funnel ── */
-.funnel{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;max-width:360px;margin:0 auto}
-.funnel-step{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0;position:relative;text-align:center}
-.funnel-step .f-bar{height:28px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;transition:transform var(--dur) var(--ease)}
-.funnel-step .f-bar:hover{transform:scaleX(1.03)}
-.f-label{font-size:.7rem;font-weight:600;color:var(--fg)}
-.f-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:500;color:var(--fg-2)}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;max-width:340px;margin:0 auto}
+.funnel-step{width:100%;position:relative;display:flex;align-items:center;justify-content:center;transition:opacity var(--dur) var(--ease)}
+.funnel-step:hover{opacity:.85}
+.funnel-step .f-trap{width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:.75rem;font-weight:600;position:relative}
+.funnel-step:first-child .f-trap{border-radius:var(--r-md) var(--r-md) 0 0}
+.funnel-step:last-child .f-trap{border-radius:0 0 var(--r-md) var(--r-md)}
+.f-num{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;opacity:.9}
+.f-rate{position:absolute;right:-54px;top:50%;transform:translateY(-50%);font-size:.6rem;color:var(--fg-2);white-space:nowrap}
 
 /* ── SWOT ── */
 .swot{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%}
@@ -1887,11 +1889,11 @@ textarea.input { resize: vertical; min-height: 72px; }
       <div class="card-label">Funnel</div>
       <div class="card-desc">漏斗圖 — 轉換率視覺化，行銷與產品分析</div>
       <div class="funnel">
-        <div class="funnel-step"><div class="f-bar" style="width:100%;background:var(--primary-m);border:1px solid var(--primary);"><span class="f-label">曝光</span><span class="f-num">10,000</span></div></div>
-        <div class="funnel-step"><div class="f-bar" style="width:75%;background:var(--info-m);border:1px solid var(--info);"><span class="f-label">點擊</span><span class="f-num">7,500</span></div></div>
-        <div class="funnel-step"><div class="f-bar" style="width:50%;background:var(--warning-m);border:1px solid var(--warning);"><span class="f-label">註冊</span><span class="f-num">5,000</span></div></div>
-        <div class="funnel-step"><div class="f-bar" style="width:30%;background:var(--success-m);border:1px solid var(--success);"><span class="f-label">付費</span><span class="f-num">3,000</span></div></div>
-        <div class="funnel-step"><div class="f-bar" style="width:15%;background:var(--accent);opacity:.2;border:1px solid var(--accent);"><span class="f-label">續約</span><span class="f-num">1,500</span></div></div>
+        <div class="funnel-step"><div class="f-trap" style="background:var(--primary);clip-path:polygon(0 0,100% 0,92% 100%,8% 100%)">曝光 <span class="f-num">10,000</span></div></div>
+        <div class="funnel-step"><div class="f-trap" style="background:#6366d0;clip-path:polygon(8% 0,92% 0,82% 100%,18% 100%)">點擊 <span class="f-num">7,500</span><span class="f-rate">75%</span></div></div>
+        <div class="funnel-step"><div class="f-trap" style="background:#7c6dcf;clip-path:polygon(18% 0,82% 0,72% 100%,28% 100%)">註冊 <span class="f-num">5,000</span><span class="f-rate">67%</span></div></div>
+        <div class="funnel-step"><div class="f-trap" style="background:#9683d4;clip-path:polygon(28% 0,72% 0,65% 100%,35% 100%)">付費 <span class="f-num">3,000</span><span class="f-rate">60%</span></div></div>
+        <div class="funnel-step"><div class="f-trap" style="background:#af9ad9;clip-path:polygon(35% 0,65% 0,60% 100%,40% 100%)">續約 <span class="f-num">1,500</span><span class="f-rate">50%</span></div></div>
       </div>
     </div>
 
