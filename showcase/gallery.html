@@ -932,6 +932,65 @@ textarea.input { resize: vertical; min-height: 72px; }
 .card[data-tags]{transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease)}
 .card.hidden{opacity:0;transform:scale(0.95);pointer-events:none;position:absolute;visibility:hidden}
 
+/* ── Gantt Chart ── */
+.gantt{width:100%;overflow-x:auto}
+.gantt-head{display:grid;grid-template-columns:120px repeat(12,1fr);gap:0;font-size:.6rem;color:var(--fg-3);font-weight:600;margin-bottom:4px;text-align:center}
+.gantt-head span:first-child{text-align:left}
+.gantt-row{display:grid;grid-template-columns:120px repeat(12,1fr);gap:0;align-items:center;padding:4px 0;border-bottom:1px solid var(--border)}
+.gantt-row:last-child{border-bottom:none}
+.gantt-task{font-size:.75rem;font-weight:500;color:var(--fg)}
+.gantt-track{position:relative;height:20px;grid-column:span 12}
+.gantt-bar{position:absolute;height:100%;border-radius:var(--r-full);top:0}
+.gantt-bar.c1{background:var(--primary-m);border:1px solid var(--primary)}
+.gantt-bar.c2{background:var(--success-m);border:1px solid var(--success)}
+.gantt-bar.c3{background:var(--warning-m);border:1px solid var(--warning)}
+.gantt-bar.c4{background:var(--accent);opacity:.18;border:1px solid var(--accent)}
+
+/* ── Roadmap ── */
+.roadmap{display:flex;gap:12px;width:100%;overflow-x:auto;padding-bottom:4px}
+.rm-phase{flex:1;min-width:140px;background:var(--bg-muted);border-radius:var(--r-lg);padding:14px;display:flex;flex-direction:column;gap:8px}
+.rm-phase-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-3)}
+.rm-item{font-size:.75rem;color:var(--fg);padding:6px 10px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);display:flex;align-items:center;gap:6px}
+.rm-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.rm-dot.pri{background:var(--primary)}.rm-dot.suc{background:var(--success)}.rm-dot.warn{background:var(--warning)}.rm-dot.acc{background:var(--accent)}
+
+/* ── Concentric Circles ── */
+.concentric{display:flex;align-items:center;justify-content:center;padding:1rem 0}
+.cc-ring{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--border);position:relative}
+.cc-ring:nth-child(1){width:200px;height:200px;border-color:var(--border)}
+.cc-ring .cc-ring:nth-child(1){width:148px;height:148px;border-color:var(--primary-m)}
+.cc-ring .cc-ring .cc-ring{width:96px;height:96px;border-color:var(--primary);border-width:2px;background:var(--primary-m)}
+.cc-label{position:absolute;font-size:.65rem;font-weight:600;white-space:nowrap;color:var(--fg-3)}
+.cc-core{font-size:.7rem;font-weight:700;color:var(--primary);text-align:center;line-height:1.3}
+
+/* ── Quadrant Matrix ── */
+.quad{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;width:100%;aspect-ratio:1.2;max-width:380px;margin:0 auto}
+.quad-cell{background:var(--bg-muted);border-radius:var(--r-md);padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;transition:background var(--dur) var(--ease)}
+.quad-cell:hover{background:var(--bg-subtle)}
+.quad-icon{font-size:1.1rem}
+.quad-title{font-size:.7rem;font-weight:700;color:var(--fg)}
+.quad-desc{font-size:.6rem;color:var(--fg-3)}
+.quad-axes{display:flex;justify-content:space-between;font-size:.6rem;color:var(--fg-3);font-weight:500;margin-top:4px;width:100%;max-width:380px;margin-inline:auto}
+
+/* ── Funnel ── */
+.funnel{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;max-width:360px;margin:0 auto}
+.funnel-step{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0;position:relative;text-align:center}
+.funnel-step .f-bar{height:28px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;transition:transform var(--dur) var(--ease)}
+.funnel-step .f-bar:hover{transform:scaleX(1.03)}
+.f-label{font-size:.7rem;font-weight:600;color:var(--fg)}
+.f-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:500;color:var(--fg-2)}
+
+/* ── SWOT ── */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%}
+.swot-cell{padding:14px;border-radius:var(--r-md);display:flex;flex-direction:column;gap:6px}
+.swot-cell.s{background:rgba(22,163,74,0.08)}.swot-cell.w{background:rgba(220,38,38,0.08)}
+.swot-cell.o{background:rgba(37,99,235,0.08)}.swot-cell.t{background:rgba(217,119,6,0.08)}
+.swot-head{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.swot-cell.s .swot-head{color:var(--success)}.swot-cell.w .swot-head{color:var(--error)}
+.swot-cell.o .swot-head{color:var(--info)}.swot-cell.t .swot-head{color:var(--warning)}
+.swot-item{font-size:.7rem;color:var(--fg-2);line-height:1.4;padding-left:10px;position:relative}
+.swot-item::before{content:'';position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.4}
+
 /* ── Footer ── */
 .page-footer {
   text-align: center;
@@ -957,7 +1016,7 @@ textarea.input { resize: vertical; min-height: 72px; }
   <header class="header">
     <div class="header-left">
       <h1>UIUX<span class="num">360</span> 元件庫</h1>
-      <p>31 個核心元件 &mdash; Token-first 設計系統</p>
+      <p>37 個核心元件 &mdash; Token-first 設計系統</p>
     </div>
     <button class="theme-btn" id="themeToggle" aria-label="切換主題">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -967,9 +1026,9 @@ textarea.input { resize: vertical; min-height: 72px; }
 
   <!-- Filter Bar -->
   <div class="filter-bar">
-    <button class="filter-btn active" data-filter="all">全部 <span style="opacity:.5">31</span></button>
+    <button class="filter-btn active" data-filter="all">全部 <span style="opacity:.5">37</span></button>
     <button class="filter-btn" data-filter="web">#web <span style="opacity:.5">24</span></button>
-    <button class="filter-btn" data-filter="slides">#slides <span style="opacity:.5">7</span></button>
+    <button class="filter-btn" data-filter="slides">#slides <span style="opacity:.5">13</span></button>
   </div>
 
   <!-- Bento Grid -->
@@ -1700,7 +1759,7 @@ textarea.input { resize: vertical; min-height: 72px; }
       <div class="card-desc">數據主視覺 — 大數字 + 說明，適合成果展示頁</div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;">
         <div style="background:var(--bg-muted);border-radius:var(--r-lg);padding:1.25rem .75rem;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;color:var(--primary);line-height:1;">31</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;color:var(--primary);line-height:1;">37</div>
           <div style="font-size:.75rem;color:var(--fg-3);margin-top:4px;">核心元件</div>
         </div>
         <div style="background:var(--bg-muted);border-radius:var(--r-lg);padding:1.25rem .75rem;">
@@ -1714,11 +1773,165 @@ textarea.input { resize: vertical; min-height: 72px; }
       </div>
     </div>
 
+    <!-- 32. Gantt Chart 甘特圖 -->
+    <div class="card span-2" data-tags="slides">
+      <div class="card-label">Gantt Chart</div>
+      <div class="card-desc">甘特圖 — 專案時間排程，色彩區分不同工作項</div>
+      <div class="gantt">
+        <div class="gantt-head">
+          <span></span><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span>
+        </div>
+        <div class="gantt-row">
+          <span class="gantt-task">需求分析</span>
+          <div class="gantt-track"><div class="gantt-bar c1" style="left:0%;width:25%"></div></div>
+        </div>
+        <div class="gantt-row">
+          <span class="gantt-task">UI 設計</span>
+          <div class="gantt-track"><div class="gantt-bar c2" style="left:16.6%;width:25%"></div></div>
+        </div>
+        <div class="gantt-row">
+          <span class="gantt-task">前端開發</span>
+          <div class="gantt-track"><div class="gantt-bar c3" style="left:25%;width:41.6%"></div></div>
+        </div>
+        <div class="gantt-row">
+          <span class="gantt-task">QA 測試</span>
+          <div class="gantt-track"><div class="gantt-bar c4" style="left:58.3%;width:25%"></div></div>
+        </div>
+        <div class="gantt-row">
+          <span class="gantt-task">部署上線</span>
+          <div class="gantt-track"><div class="gantt-bar c1" style="left:83.3%;width:16.7%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 33. Product Roadmap 產品路線圖 -->
+    <div class="card span-2" data-tags="slides">
+      <div class="card-label">Product Roadmap</div>
+      <div class="card-desc">產品路線圖 — 階段式功能規劃，適合提案與季度回顧</div>
+      <div class="roadmap">
+        <div class="rm-phase">
+          <div class="rm-phase-title">Q1 基礎</div>
+          <div class="rm-item"><span class="rm-dot pri"></span>Token 系統</div>
+          <div class="rm-item"><span class="rm-dot pri"></span>核心元件庫</div>
+          <div class="rm-item"><span class="rm-dot suc"></span>暗色模式</div>
+        </div>
+        <div class="rm-phase">
+          <div class="rm-phase-title">Q2 擴展</div>
+          <div class="rm-item"><span class="rm-dot suc"></span>互動模式</div>
+          <div class="rm-item"><span class="rm-dot warn"></span>手機元件</div>
+          <div class="rm-item"><span class="rm-dot warn"></span>簡報元件</div>
+        </div>
+        <div class="rm-phase">
+          <div class="rm-phase-title">Q3 進階</div>
+          <div class="rm-item"><span class="rm-dot acc"></span>圖表系統</div>
+          <div class="rm-item"><span class="rm-dot acc"></span>動效引擎</div>
+        </div>
+        <div class="rm-phase">
+          <div class="rm-phase-title">Q4 成熟</div>
+          <div class="rm-item"><span class="rm-dot pri"></span>Skill 封裝</div>
+          <div class="rm-item"><span class="rm-dot pri"></span>自動驗收</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 34. Concentric Circles 核心圈 -->
+    <div class="card" data-tags="slides">
+      <div class="card-label">Concentric Circles</div>
+      <div class="card-desc">核心圈 / 洋蔥圖 — 由內而外的層次結構</div>
+      <div class="concentric">
+        <div class="cc-ring">
+          <div class="cc-label" style="top:-14px;left:50%;transform:translateX(-50%)">生態系</div>
+          <div class="cc-ring">
+            <div class="cc-label" style="top:-14px;left:50%;transform:translateX(-50%)">平台</div>
+            <div class="cc-ring">
+              <div class="cc-core">核心<br>產品</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 35. Quadrant Matrix 象限圖 -->
+    <div class="card" data-tags="slides">
+      <div class="card-label">Quadrant Matrix</div>
+      <div class="card-desc">象限圖 — 二維分析框架，優先序與決策用</div>
+      <div style="width:100%;">
+        <div class="quad">
+          <div class="quad-cell">
+            <div class="quad-icon" style="color:var(--success);">&#9733;</div>
+            <div class="quad-title">高價值 低成本</div>
+            <div class="quad-desc">立即執行</div>
+          </div>
+          <div class="quad-cell">
+            <div class="quad-icon" style="color:var(--primary);">&#9670;</div>
+            <div class="quad-title">高價值 高成本</div>
+            <div class="quad-desc">策略規劃</div>
+          </div>
+          <div class="quad-cell">
+            <div class="quad-icon" style="color:var(--fg-3);">&#9679;</div>
+            <div class="quad-title">低價值 低成本</div>
+            <div class="quad-desc">填補空閒</div>
+          </div>
+          <div class="quad-cell">
+            <div class="quad-icon" style="color:var(--error);">&#9888;</div>
+            <div class="quad-title">低價值 高成本</div>
+            <div class="quad-desc">避免投入</div>
+          </div>
+        </div>
+        <div class="quad-axes"><span>&#8592; 低成本</span><span>高成本 &#8594;</span></div>
+      </div>
+    </div>
+
+    <!-- 36. Funnel 漏斗圖 -->
+    <div class="card" data-tags="slides">
+      <div class="card-label">Funnel</div>
+      <div class="card-desc">漏斗圖 — 轉換率視覺化，行銷與產品分析</div>
+      <div class="funnel">
+        <div class="funnel-step"><div class="f-bar" style="width:100%;background:var(--primary-m);border:1px solid var(--primary);"><span class="f-label">曝光</span><span class="f-num">10,000</span></div></div>
+        <div class="funnel-step"><div class="f-bar" style="width:75%;background:var(--info-m);border:1px solid var(--info);"><span class="f-label">點擊</span><span class="f-num">7,500</span></div></div>
+        <div class="funnel-step"><div class="f-bar" style="width:50%;background:var(--warning-m);border:1px solid var(--warning);"><span class="f-label">註冊</span><span class="f-num">5,000</span></div></div>
+        <div class="funnel-step"><div class="f-bar" style="width:30%;background:var(--success-m);border:1px solid var(--success);"><span class="f-label">付費</span><span class="f-num">3,000</span></div></div>
+        <div class="funnel-step"><div class="f-bar" style="width:15%;background:var(--accent);opacity:.2;border:1px solid var(--accent);"><span class="f-label">續約</span><span class="f-num">1,500</span></div></div>
+      </div>
+    </div>
+
+    <!-- 37. SWOT 分析 -->
+    <div class="card span-2" data-tags="slides">
+      <div class="card-label">SWOT Analysis</div>
+      <div class="card-desc">SWOT 分析 — 優勢、劣勢、機會、威脅四象限</div>
+      <div class="swot">
+        <div class="swot-cell s">
+          <div class="swot-head">S 優勢</div>
+          <div class="swot-item">Token-first 架構一致性</div>
+          <div class="swot-item">元件涵蓋三大平台</div>
+          <div class="swot-item">暗色模式完整支援</div>
+        </div>
+        <div class="swot-cell w">
+          <div class="swot-head">W 劣勢</div>
+          <div class="swot-item">尚未支援 React/Vue</div>
+          <div class="swot-item">缺少圖表元件</div>
+          <div class="swot-item">文件待完善</div>
+        </div>
+        <div class="swot-cell o">
+          <div class="swot-head">O 機會</div>
+          <div class="swot-item">Skill 封裝跨對話使用</div>
+          <div class="swot-item">整合 AI 驅動設計</div>
+          <div class="swot-item">社群開源貢獻</div>
+        </div>
+        <div class="swot-cell t">
+          <div class="swot-head">T 威脅</div>
+          <div class="swot-item">競品設計系統成熟</div>
+          <div class="swot-item">平台 API 變動風險</div>
+          <div class="swot-item">使用者習慣遷移成本</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- Footer -->
   <footer class="page-footer">
-    <strong>31</strong> 個元件 &middot; Token-first 設計系統 &middot; UIUX<strong>360</strong> 元件庫
+    <strong>37</strong> 個元件 &middot; Token-first 設計系統 &middot; UIUX<strong>360</strong> 元件庫
   </footer>
 </div>
 

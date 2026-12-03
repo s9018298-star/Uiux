@@ -27,7 +27,7 @@ animations/      → Motion library
   micro-interactions.css → Hover, press, loading, skeleton patterns
 
 showcase/        → Interactive demos
-  gallery.html      → 31 core components (P2)
+  gallery.html      → 37 core components (P2)
   interactions.html → 26 interaction patterns (P3)
   preview.html      → Acceptance tools (P4)
 ```
@@ -75,7 +75,7 @@ showcase/        → Interactive demos
 - Variant options (size, state, theme)
 - Interactive states (hover, focus, active, disabled, loading)
 
-**31 Core Components (from `showcase/gallery.html`):**
+**37 Core Components (from `showcase/gallery.html`):**
 
 1. **Button** — 5 variants: primary, secondary, ghost, destructive, outline + disabled + loading spinner
 2. **Input** — Plain, with icon, error state, textarea
@@ -108,6 +108,12 @@ showcase/        → Interactive demos
 29. **Quote Block** — Large pull quote with attribution bar (slides)
 30. **Process Flow** — Horizontal 4-step process with arrow connectors (slides)
 31. **Stat Hero** — 4-column stat display with large numbers and labels (slides)
+32. **Gantt Chart** — Project timeline with color-coded task bars across 12 months (slides)
+33. **Product Roadmap** — Phased feature roadmap with quarterly columns and status dots (slides)
+34. **Concentric Circles** — Onion/bullseye diagram for layered hierarchy visualization (slides)
+35. **Quadrant Matrix** — 2×2 priority/decision matrix with axis labels (slides)
+36. **Funnel** — Conversion funnel with progressive narrowing bars and numbers (slides)
+37. **SWOT Analysis** — Strengths/Weaknesses/Opportunities/Threats four-quadrant grid (slides)
 
 **Component code patterns:**
 - `body { background: var(--color-bg); color: var(--color-fg); }` always explicit
