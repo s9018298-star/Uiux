@@ -27,8 +27,8 @@ animations/      → Motion library
   micro-interactions.css → Hover, press, loading, skeleton patterns
 
 showcase/        → Interactive demos
-  gallery.html      → 24 core components (P2)
-  interactions.html → 20 interaction patterns (P3)
+  gallery.html      → 31 core components (P2)
+  interactions.html → 26 interaction patterns (P3)
   preview.html      → Acceptance tools (P4)
 ```
 
@@ -75,7 +75,7 @@ showcase/        → Interactive demos
 - Variant options (size, state, theme)
 - Interactive states (hover, focus, active, disabled, loading)
 
-**24 Core Components (from `showcase/gallery.html`):**
+**31 Core Components (from `showcase/gallery.html`):**
 
 1. **Button** — 5 variants: primary, secondary, ghost, destructive, outline + disabled + loading spinner
 2. **Input** — Plain, with icon, error state, textarea
@@ -101,6 +101,13 @@ showcase/        → Interactive demos
 22. **Command Palette** — ⌘K modal with search and command items
 23. **Chat Bubble** — User/assistant message alternation with avatar initials
 24. **Calendar** — Mini month grid with today highlight and date selection
+25. **Hero Section** — Full-width presentation hero with display typography (slides)
+26. **Feature Grid** — 2×2 bento grid for feature highlights (slides)
+27. **Timeline** — Vertical timeline with connecting lines and status dots (slides)
+28. **Comparison Table** — Side-by-side feature comparison with check/cross icons (slides)
+29. **Quote Block** — Large pull quote with attribution bar (slides)
+30. **Process Flow** — Horizontal 4-step process with arrow connectors (slides)
+31. **Stat Hero** — 4-column stat display with large numbers and labels (slides)
 
 **Component code patterns:**
 - `body { background: var(--color-bg); color: var(--color-fg); }` always explicit
@@ -141,7 +148,7 @@ showcase/        → Interactive demos
 - `.dot-pulse` — 3 bouncing dots
 - `.skeleton` / `.skeleton-text` / `.skeleton-avatar` — shimmer loading blocks
 
-**20 Interaction Patterns (from `showcase/interactions.html`):**
+**26 Interaction Patterns (from `showcase/interactions.html`):**
 1. **Toast** — Sonner-style, 4 types, auto-dismiss 4s, progress bar, max 3 stacked
 2. **Dropdown** — Scale+fade entrance, Escape to close, click-outside dismiss
 3. **Tabs** — Sliding ink indicator, animated content transition
@@ -162,6 +169,12 @@ showcase/        → Interactive demos
 18. **Ripple Effect** — Material-style click ripple expanding from touch point
 19. **Floating Label** — Input label that animates up on focus/content
 20. **Like Animation** — Heart overshoot bounce with particle burst and counter
+21. **Bottom Tab Bar** — iOS/Android-style bottom navigation with sliding indicator (mobile)
+22. **Pull to Refresh** — Drag-down list refresh with spinner animation (mobile)
+23. **Swipe Actions** — Left-swipe to reveal pin/delete actions on list items (mobile)
+24. **Bottom Sheet** — Slide-up modal panel with handle and backdrop (mobile)
+25. **Navigation Drawer** — Hamburger menu slide-in sidebar with page links (mobile)
+26. **Carousel** — Swipeable slide deck with dot indicators and arrow nav (mobile)
 
 **Motion rules (always enforce):**
 - ease-out for entrances, ease-in for exits

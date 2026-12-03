@@ -241,7 +241,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
 .mini-skel div{border-radius:4px}
 
 /* ── 10. Scroll Reveal ── */
-.sr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.sr-scroll{max-height:180px;overflow-y:auto;border-radius:var(--r-lg);border:1px solid var(--brd);padding:10px;scroll-behavior:smooth}
+.sr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding-bottom:120px}
 .sr-card{background:var(--bg-m);border-radius:var(--r-lg);padding:1.25rem;text-align:center;opacity:0;transform:translateY(20px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .sr-card.visible{opacity:1;transform:translateY(0)}
 .sr-card .sr-num{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:700;color:var(--pri);margin-bottom:4px}
@@ -287,8 +288,9 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
 .confetti-area{position:relative;min-height:100px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:var(--r-md)}
 .confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;opacity:0;pointer-events:none}
 @keyframes confettiFall{
-  0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
-  100%{opacity:0;transform:translateY(160px) rotate(720deg) scale(0.3)}
+  0%{opacity:1;transform:translateY(0) translateX(0) rotate(0deg) scale(1)}
+  30%{opacity:1;transform:translateY(-80px) translateX(var(--drift)) rotate(260deg) scale(1)}
+  100%{opacity:0;transform:translateY(200px) translateX(calc(var(--drift) * 1.5)) rotate(720deg) scale(0.3)}
 }
 
 /* ── 16. Streaming Text ── */
@@ -311,15 +313,15 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
 .ripple-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:.875rem;font-weight:600;padding:12px 32px;border-radius:var(--r-md);border:none;background:var(--pri);color:var(--pri-fg);cursor:pointer;transition:background var(--df) var(--ease)}
 .ripple-btn:hover{background:var(--pri-h)}
 .ripple-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
-.ripple-span{position:absolute;border-radius:50%;background:rgba(255,255,255,0.35);transform:scale(0);animation:rippleExpand .6s ease-out forwards;pointer-events:none}
+.ripple-span{position:absolute;border-radius:50%;background:rgba(255,255,255,0.35);transform:scale(0);animation:rippleExpand 1s ease-out forwards;pointer-events:none}
 @keyframes rippleExpand{to{transform:scale(4);opacity:0}}
 
 /* ── 19. Floating Label ── */
 .fl-group{position:relative;margin-bottom:16px}
-.fl-input{width:100%;padding:14px 12px 6px;font-size:.875rem;font-family:inherit;border:1px solid var(--brd);border-radius:var(--r-md);background:var(--bg-s);color:var(--fg);outline:none;transition:border-color var(--d) var(--ease),box-shadow var(--d) var(--ease)}
+.fl-input{width:100%;padding:20px 12px 6px;font-size:.875rem;font-family:inherit;border:1px solid var(--brd);border-radius:var(--r-md);background:var(--bg-s);color:var(--fg);outline:none;transition:border-color var(--d) var(--ease),box-shadow var(--d) var(--ease)}
 .fl-input:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--ring)}
 .fl-label{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.875rem;color:var(--fg3);pointer-events:none;transition:all var(--d) var(--ease);transform-origin:left center}
-.fl-input:focus~.fl-label,.fl-input:not(:placeholder-shown)~.fl-label{top:6px;transform:translateY(0);font-size:.65rem;color:var(--pri);font-weight:500}
+.fl-input:focus~.fl-label,.fl-input:not(:placeholder-shown)~.fl-label{top:4px;transform:translateY(0);font-size:.6rem;color:var(--pri);font-weight:500}
 
 /* ── 20. Like Animation ── */
 .like-wrap{display:flex;align-items:center;gap:14px}
@@ -333,7 +335,94 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
 @keyframes likePopHeart{0%{transform:scale(1)}30%{transform:scale(1.4)}60%{transform:scale(.9)}100%{transform:scale(1)}}
 .like-count{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg2);min-width:2ch}
 .like-particle{position:absolute;width:6px;height:6px;border-radius:50%;background:#EF4444;opacity:0;pointer-events:none}
-@keyframes particleBurst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:var(--burst-to) scale(0)}}
+@keyframes particleBurst{0%{opacity:1;transform:translate(0,0) scale(1)}50%{opacity:.8;transform:var(--burst-to) scale(.8)}100%{opacity:0;transform:var(--burst-to) scale(0)}}
+
+/* ── Filter Bar ── */
+.filter-bar{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.filter-btn{font-family:inherit;font-size:.8125rem;font-weight:500;padding:6px 16px;border-radius:var(--r-full);border:1px solid var(--brd);background:var(--bg-s);color:var(--fg2);cursor:pointer;transition:all var(--d) var(--ease);user-select:none}
+.filter-btn:hover{border-color:var(--brd-h);background:var(--bg-m)}
+.filter-btn.active{background:var(--pri);color:var(--pri-fg);border-color:var(--pri)}
+.filter-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
+.cd[data-tags]{transition:opacity var(--ds) var(--ease),transform var(--ds) var(--ease)}
+.cd.hidden{opacity:0;transform:scale(0.95);pointer-events:none;position:absolute;visibility:hidden}
+
+/* ── 21. Bottom Tab Bar ── */
+.btab-wrap{background:var(--bg-m);border-radius:var(--r-lg);padding:12px 0 0;overflow:hidden;position:relative;height:200px}
+.btab-screen{padding:16px;text-align:center;font-size:.8rem;color:var(--fg2);height:148px;display:flex;align-items:center;justify-content:center}
+.btab-bar{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--bg-s);border-top:1px solid var(--brd);padding:8px 0 10px}
+.btab-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.6rem;color:var(--fg3);cursor:pointer;background:none;border:none;font-family:inherit;padding:4px 8px;border-radius:var(--r-sm);transition:color var(--df) var(--ease)}
+.btab-item:hover{color:var(--fg2)}
+.btab-item.active{color:var(--pri)}
+.btab-item svg{width:20px;height:20px}
+.btab-indicator{position:absolute;top:-1px;height:2px;background:var(--pri);border-radius:1px;transition:left var(--ds) var(--ease),width var(--ds) var(--ease)}
+
+/* ── 22. Pull to Refresh ── */
+.ptr-wrap{background:var(--bg-m);border-radius:var(--r-lg);overflow:hidden;position:relative;height:200px;cursor:grab;user-select:none;touch-action:none}
+.ptr-wrap:active{cursor:grabbing}
+.ptr-spinner{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:28px;height:28px;border:2.5px solid var(--bg-sub);border-top-color:var(--pri);border-radius:50%;transition:top var(--ds) var(--ease),opacity var(--ds) var(--ease);opacity:0}
+.ptr-spinner.show{top:12px;opacity:1}
+.ptr-spinner.spin{animation:spin .6s linear infinite}
+.ptr-list{padding:12px}
+.ptr-item{background:var(--bg-s);border-radius:var(--r-md);padding:10px 14px;margin-bottom:6px;font-size:.8rem;color:var(--fg2);display:flex;align-items:center;gap:10px;transition:opacity var(--ds) var(--ease)}
+.ptr-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ── 23. Swipe Actions ── */
+.swipe-wrap{overflow:hidden;border-radius:var(--r-lg)}
+.swipe-track{position:relative}
+.swipe-item{background:var(--bg-s);border:1px solid var(--brd);border-radius:var(--r-md);padding:14px 16px;display:flex;align-items:center;gap:12px;position:relative;z-index:1;transition:transform var(--ds) var(--ease);cursor:grab;user-select:none;touch-action:pan-y;margin-bottom:6px}
+.swipe-item:active{cursor:grabbing}
+.swipe-item .sw-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:white;flex-shrink:0}
+.swipe-item .sw-info{flex:1;min-width:0}
+.swipe-item .sw-name{font-size:.8rem;font-weight:600}
+.swipe-item .sw-msg{font-size:.7rem;color:var(--fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swipe-actions{position:absolute;top:0;right:0;bottom:0;display:flex;border-radius:0 var(--r-md) var(--r-md) 0;overflow:hidden}
+.swipe-action{display:flex;align-items:center;justify-content:center;width:60px;color:white;border:none;cursor:pointer;font-size:.65rem;font-weight:600;font-family:inherit}
+.swipe-action.sa-pin{background:var(--info)}
+.swipe-action.sa-del{background:var(--err)}
+
+/* ── 24. Bottom Sheet ── */
+.bsheet-trigger{text-align:center}
+.bsheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;opacity:0;pointer-events:none;transition:opacity var(--ds) var(--ease)}
+.bsheet-backdrop.open{opacity:1;pointer-events:auto}
+.bsheet{position:fixed;bottom:0;left:0;right:0;max-height:70vh;background:var(--bg-s);border-radius:var(--r-xl) var(--r-xl) 0 0;z-index:201;transform:translateY(100%);transition:transform var(--ds) var(--ease);display:flex;flex-direction:column;padding:0 0 max(16px,env(safe-area-inset-bottom,0px))}
+.bsheet.open{transform:translateY(0)}
+.bsheet-handle{width:36px;height:4px;background:var(--bg-sub);border-radius:var(--r-full);margin:10px auto 0}
+.bsheet-head{padding:1rem 1.25rem .5rem;font-size:.95rem;font-weight:700}
+.bsheet-body{padding:0 1.25rem 1rem;overflow-y:auto;font-size:.85rem;color:var(--fg2);line-height:1.7}
+.bsheet-body p{margin:0 0 .75rem}
+.bsheet-actions{display:flex;gap:8px;padding:0 1.25rem 1rem}
+
+/* ── 25. Navigation Drawer (Mobile) ── */
+.navd-wrap{background:var(--bg-m);border-radius:var(--r-lg);overflow:hidden;position:relative;height:220px}
+.navd-topbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg-s);border-bottom:1px solid var(--brd)}
+.navd-hamburger{width:28px;height:28px;border:none;background:transparent;color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm);padding:0;transition:background var(--df) var(--ease)}
+.navd-hamburger:hover{background:var(--bg-m)}
+.navd-hamburger svg{width:18px;height:18px}
+.navd-title{font-size:.8rem;font-weight:600}
+.navd-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.4);z-index:2;opacity:0;pointer-events:none;transition:opacity var(--ds) var(--ease)}
+.navd-overlay.open{opacity:1;pointer-events:auto}
+.navd-panel{position:absolute;top:0;left:0;bottom:0;width:200px;background:var(--bg-s);z-index:3;transform:translateX(-100%);transition:transform var(--ds) var(--ease);display:flex;flex-direction:column;border-right:1px solid var(--brd)}
+.navd-panel.open{transform:translateX(0)}
+.navd-panel-head{padding:14px;border-bottom:1px solid var(--brd);font-size:.8rem;font-weight:700;color:var(--pri)}
+.navd-link{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:.8rem;color:var(--fg2);cursor:pointer;border:none;background:transparent;width:100%;text-align:left;font-family:inherit;transition:background var(--df) var(--ease)}
+.navd-link:hover{background:var(--bg-m)}
+.navd-link.active{color:var(--pri);background:var(--pri-m)}
+.navd-link svg{width:16px;height:16px;flex-shrink:0}
+.navd-screen{padding:16px;font-size:.8rem;color:var(--fg2);text-align:center;display:flex;align-items:center;justify-content:center;height:calc(100% - 48px)}
+
+/* ── 26. Carousel ── */
+.carousel-wrap{position:relative;overflow:hidden;border-radius:var(--r-lg)}
+.carousel-track{display:flex;transition:transform var(--ds) var(--ease);will-change:transform}
+.carousel-slide{min-width:100%;padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:140px}
+.carousel-slide .cs-num{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;opacity:.6}
+.carousel-slide .cs-label{font-size:.85rem;font-weight:600}
+.carousel-slide .cs-desc{font-size:.75rem;color:var(--fg2);text-align:center;max-width:36ch}
+.carousel-nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 0 4px}
+.carousel-dot{width:8px;height:8px;border-radius:50%;border:none;background:var(--bg-sub);cursor:pointer;padding:0;transition:background var(--df) var(--ease),transform var(--df) var(--ease)}
+.carousel-dot.active{background:var(--pri);transform:scale(1.3)}
+.carousel-arrow{width:32px;height:32px;border-radius:50%;border:1px solid var(--brd);background:var(--bg-s);color:var(--fg2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:border-color var(--df) var(--ease),background var(--df) var(--ease)}
+.carousel-arrow:hover{border-color:var(--brd-h);background:var(--bg-m)}
+.carousel-arrow svg{width:16px;height:16px}
 
 /* ── Footer ── */
 .ft{text-align:center;padding:2.5rem 0;font-size:.75rem;color:var(--fg3);border-top:1px solid var(--brd);margin-top:2rem}
@@ -349,7 +438,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
   <header class="hdr">
     <div class="hdr-l">
       <h1>UIUX<span class="n">360</span></h1>
-      <p>互動效果與進階元件</p>
+      <p>26 種互動效果與進階元件</p>
     </div>
     <button class="tbtn" id="themeToggle" aria-label="切換主題">
       <svg class="is" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -357,10 +446,16 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </button>
   </header>
 
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">全部 <strong>26</strong></button>
+    <button class="filter-btn" data-filter="web">#web <strong>20</strong></button>
+    <button class="filter-btn" data-filter="mobile">#mobile <strong>6</strong></button>
+  </div>
+
   <div class="bento">
 
     <!-- 1. 通知訊息 Toast -->
-    <div class="cd s2">
+    <div class="cd s2" data-tags="web">
       <div class="cl">通知訊息 Toast</div>
       <div class="cdm">
         <button class="btn btn-ok btn-sm" onclick="showToast('ok')">成功</button>
@@ -372,7 +467,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 2. 下拉選單 Dropdown -->
-    <div class="cd">
+    <div class="cd" data-tags="web">
       <div class="cl">下拉選單 Dropdown</div>
       <div class="cdm">
         <div class="dd-wrap" id="ddWrap">
@@ -389,7 +484,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 4. 摺疊面板 Accordion -->
-    <div class="cd">
+    <div class="cd" data-tags="web">
       <div class="cl">摺疊面板 Accordion</div>
       <div>
         <div class="acc-item open" data-acc>
@@ -412,7 +507,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 3. 頁籤切換 Tabs -->
-    <div class="cd s2">
+    <div class="cd s2" data-tags="web">
       <div class="cl">頁籤切換 Tabs</div>
       <div>
         <div class="tabs-bar" id="tabsBar">
@@ -432,7 +527,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 5. 進度指示 Progress -->
-    <div class="cd s2">
+    <div class="cd s2" data-tags="web">
       <div class="cl">進度指示 Progress</div>
       <div>
         <div class="prog-row">
@@ -462,7 +557,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 6. 骨架載入 Skeleton -->
-    <div class="cd">
+    <div class="cd" data-tags="web">
       <div class="cl">骨架載入 Skeleton</div>
       <div>
         <div class="skel-card" id="skelView">
@@ -481,7 +576,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 7. 提醒訊息 Alert -->
-    <div class="cd s2">
+    <div class="cd s2" data-tags="web">
       <div class="cl">提醒訊息 Alert</div>
       <div id="alertZone">
         <div class="alert alert-info">
@@ -508,7 +603,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 8. 滑鼠特效 Hover Effects -->
-    <div class="cd s2">
+    <div class="cd s2" data-tags="web">
       <div class="cl">滑鼠特效 Hover Effects</div>
       <div class="hfx">
         <div class="hfx-card hfx-lift"><div class="dot"></div>上浮 Lift</div>
@@ -519,7 +614,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 9. 載入狀態 Loading States -->
-    <div class="cd s2">
+    <div class="cd s2" data-tags="web">
       <div class="cl">載入狀態 Loading States</div>
       <div class="ldg">
         <div class="ldg-item"><div class="spinner"></div><div class="ldg-label">Spinner</div></div>
@@ -537,9 +632,10 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 10. 捲動顯示 Scroll Reveal -->
-    <div class="cd s2">
+    <div class="cd s2" data-tags="web">
       <div class="cl">捲動顯示 Scroll Reveal</div>
       <p class="sr-hint">向下捲動此區域以觸發動畫</p>
+      <div class="sr-scroll" id="srScroll">
       <div class="sr-grid" id="srGrid">
         <div class="sr-card" data-sr style="transition-delay:0ms"><div class="sr-num">01</div><div class="sr-text">Token 系統</div></div>
         <div class="sr-card" data-sr style="transition-delay:80ms"><div class="sr-num">02</div><div class="sr-text">基礎元件</div></div>
@@ -547,10 +643,11 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
         <div class="sr-card" data-sr style="transition-delay:240ms"><div class="sr-num">04</div><div class="sr-text">瀏覽器驗收</div></div>
         <div class="sr-card" data-sr style="transition-delay:320ms"><div class="sr-num">05</div><div class="sr-text">統一路由</div></div>
       </div>
+      </div>
     </div>
 
     <!-- 11. 複製功能 Copy to Clipboard -->
-    <div class="cd">
+    <div class="cd" data-tags="web">
       <div class="cl">複製功能 Clipboard</div>
       <div style="position:relative">
         <div class="copy-block" id="copyBlock">:root {
@@ -568,7 +665,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 12. 抽屜面板 Drawer -->
-    <div class="cd">
+    <div class="cd" data-tags="web">
       <div class="cl">抽屜面板 Drawer</div>
       <div class="cdm">
         <button class="btn btn-p btn-sm" id="drawerOpen">開啟側邊面板</button>
@@ -577,7 +674,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 13. 前後對比 Before/After -->
-    <div class="cd s2">
+    <div class="cd s2" data-tags="web">
       <div class="cl">前後對比 Before/After</div>
       <div class="ba-wrap" id="baWrap">
         <div class="ba-layer ba-before">淺色主題 Light</div>
@@ -587,7 +684,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 14. 數字動畫 Counter -->
-    <div class="cd">
+    <div class="cd" data-tags="web">
       <div class="cl">數字動畫 Counter</div>
       <div class="counter-row">
         <div class="counter-box">
@@ -607,7 +704,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 15. 慶祝動畫 Confetti -->
-    <div class="cd">
+    <div class="cd" data-tags="web">
       <div class="cl">慶祝動畫 Confetti</div>
       <div class="confetti-area" id="confettiArea">
         <button class="btn btn-p" id="confettiBtn">發射慶祝動畫</button>
@@ -615,7 +712,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 16. 串流文字 Streaming Text -->
-    <div class="cd s2">
+    <div class="cd s2" data-tags="web">
       <div class="cl">串流文字 Streaming Text</div>
       <div class="stream-box">
         <div class="stream-avatar">AI</div>
@@ -628,7 +725,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 17. 打字指示器 Typing Indicator -->
-    <div class="cd">
+    <div class="cd" data-tags="web">
       <div class="cl">打字指示器 Typing Indicator</div>
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
         <div class="typing-bubble">
@@ -639,7 +736,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 18. 漣漪效果 Ripple Effect -->
-    <div class="cd">
+    <div class="cd" data-tags="web">
       <div class="cl">漣漪效果 Ripple Effect</div>
       <div class="cdm" style="justify-content:center;padding:1rem 0">
         <button class="ripple-btn" id="rippleBtn">點擊試試</button>
@@ -648,7 +745,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 19. 浮動標籤 Floating Label -->
-    <div class="cd">
+    <div class="cd" data-tags="web">
       <div class="cl">浮動標籤 Floating Label</div>
       <div>
         <div class="fl-group">
@@ -663,7 +760,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     </div>
 
     <!-- 20. 按讚動畫 Like Animation -->
-    <div class="cd s2">
+    <div class="cd s2" data-tags="web">
       <div class="cl">按讚動畫 Like Animation</div>
       <div style="display:flex;align-items:center;justify-content:center;padding:.5rem 0">
         <div class="like-wrap">
@@ -676,10 +773,101 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
       </div>
     </div>
 
+    <!-- 21. 底部導覽列 Bottom Tab Bar -->
+    <div class="cd s2" data-tags="mobile">
+      <div class="cl">底部導覽列 Bottom Tab Bar</div>
+      <div class="btab-wrap" id="btabWrap">
+        <div class="btab-screen" id="btabScreen">首頁內容</div>
+        <div class="btab-bar" id="btabBar">
+          <div class="btab-indicator" id="btabInk"></div>
+          <button class="btab-item active" data-btab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>首頁</button>
+          <button class="btab-item" data-btab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>搜尋</button>
+          <button class="btab-item" data-btab="notify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>通知</button>
+          <button class="btab-item" data-btab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>我的</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 22. 下拉刷新 Pull to Refresh -->
+    <div class="cd" data-tags="mobile">
+      <div class="cl">下拉刷新 Pull to Refresh</div>
+      <div class="ptr-wrap" id="ptrWrap">
+        <div class="ptr-spinner" id="ptrSpinner"></div>
+        <div class="ptr-list" id="ptrList">
+          <div class="ptr-item"><div class="ptr-dot" style="background:var(--pri)"></div>設計稿已完成初審</div>
+          <div class="ptr-item"><div class="ptr-dot" style="background:var(--ok)"></div>Token 樣式表更新</div>
+          <div class="ptr-item"><div class="ptr-dot" style="background:var(--acc)"></div>互動元件待驗收</div>
+        </div>
+      </div>
+      <div style="font-size:.7rem;color:var(--fg3);text-align:center;margin-top:6px">向下拖曳列表以刷新</div>
+    </div>
+
+    <!-- 23. 滑動操作 Swipe Actions -->
+    <div class="cd" data-tags="mobile">
+      <div class="cl">滑動操作 Swipe Actions</div>
+      <div class="swipe-wrap">
+        <div class="swipe-track">
+          <div class="swipe-actions"><button class="swipe-action sa-pin">釘選</button><button class="swipe-action sa-del">刪除</button></div>
+          <div class="swipe-item" id="swipe1"><div class="sw-avatar" style="background:var(--pri)">AK</div><div class="sw-info"><div class="sw-name">Alice K.</div><div class="sw-msg">新版 Token 規格已確認</div></div></div>
+        </div>
+        <div class="swipe-track">
+          <div class="swipe-actions"><button class="swipe-action sa-pin">釘選</button><button class="swipe-action sa-del">刪除</button></div>
+          <div class="swipe-item" id="swipe2"><div class="sw-avatar" style="background:var(--acc)">BL</div><div class="sw-info"><div class="sw-name">Bob L.</div><div class="sw-msg">請確認深色模式配色方案</div></div></div>
+        </div>
+      </div>
+      <div style="font-size:.7rem;color:var(--fg3);text-align:center;margin-top:6px">向左滑動可顯示操作</div>
+    </div>
+
+    <!-- 24. 底部彈出面板 Bottom Sheet -->
+    <div class="cd" data-tags="mobile">
+      <div class="cl">底部彈出面板 Bottom Sheet</div>
+      <div class="bsheet-trigger">
+        <button class="btn btn-p btn-sm" id="bsheetOpen">開啟底部面板</button>
+        <span style="font-size:.75rem;color:var(--fg3);margin-left:8px">向下拖曳關閉</span>
+      </div>
+    </div>
+
+    <!-- 25. 導覽抽屜 Navigation Drawer -->
+    <div class="cd s2" data-tags="mobile">
+      <div class="cl">導覽抽屜 Navigation Drawer</div>
+      <div class="navd-wrap" id="navdWrap">
+        <div class="navd-topbar">
+          <button class="navd-hamburger" id="navdToggle" aria-label="開啟導覽"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+          <div class="navd-title">我的應用程式</div>
+        </div>
+        <div class="navd-overlay" id="navdOverlay"></div>
+        <div class="navd-panel" id="navdPanel">
+          <div class="navd-panel-head">UIUX360</div>
+          <button class="navd-link active" data-navd="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>儀表板</button>
+          <button class="navd-link" data-navd="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>專案</button>
+          <button class="navd-link" data-navd="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>設定</button>
+        </div>
+        <div class="navd-screen" id="navdScreen">儀表板內容</div>
+      </div>
+    </div>
+
+    <!-- 26. 輪播 Carousel -->
+    <div class="cd s2" data-tags="mobile">
+      <div class="cl">輪播 Carousel</div>
+      <div class="carousel-wrap" id="carouselWrap">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide" style="background:linear-gradient(135deg,var(--pri-m),var(--bg-m))"><div class="cs-num">01</div><div class="cs-label">設計系統</div><div class="cs-desc">統一的 Token 語彙，從色彩到動效一站管理</div></div>
+          <div class="carousel-slide" style="background:linear-gradient(135deg,var(--ok-m),var(--bg-m))"><div class="cs-num">02</div><div class="cs-label">元件庫</div><div class="cs-desc">31 個核心元件，涵蓋 Web 與簡報場景</div></div>
+          <div class="carousel-slide" style="background:linear-gradient(135deg,var(--warn-m),var(--bg-m))"><div class="cs-num">03</div><div class="cs-label">互動動效</div><div class="cs-desc">26 種互動模式，60fps 流暢動態體驗</div></div>
+          <div class="carousel-slide" style="background:linear-gradient(135deg,var(--info-m),var(--bg-m))"><div class="cs-num">04</div><div class="cs-label">驗收工具</div><div class="cs-desc">RWD、暗色模式、無障礙一次檢查</div></div>
+        </div>
+        <div class="carousel-nav">
+          <button class="carousel-arrow" id="carPrev" aria-label="上一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+          <div id="carDots"></div>
+          <button class="carousel-arrow" id="carNext" aria-label="下一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <footer class="ft">
-    <strong>20</strong> 種互動模式 &middot; UIUX<strong>360</strong> 互動效果庫 &middot; <a href="gallery.html">元件展示</a> &middot; <a href="preview.html">預覽驗收</a>
+    <strong>26</strong> 種互動模式 &middot; UIUX<strong>360</strong> 互動效果庫 &middot; <a href="gallery.html">元件展示</a> &middot; <a href="preview.html">預覽驗收</a>
   </footer>
 </div>
 
@@ -702,6 +890,21 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     <p>所有的顏色、間距與動效時間皆定義在 CSS Custom Properties 中，可輕鬆覆寫自訂。</p>
     <p><strong>匯出選項</strong></p>
     <p>支援匯出為純 CSS、SCSS 變數，或 JSON Token 格式，方便整合至任何前端框架。</p>
+  </div>
+</div>
+
+<!-- Bottom Sheet -->
+<div class="bsheet-backdrop" id="bsheetBackdrop"></div>
+<div class="bsheet" id="bsheetPanel">
+  <div class="bsheet-handle"></div>
+  <div class="bsheet-head">分享選項</div>
+  <div class="bsheet-body">
+    <p>選擇你想要的分享方式，將設計稿傳送給團隊成員。</p>
+    <p>支援複製連結、Email 寄送、或直接匯出為 PDF / PNG 格式。</p>
+  </div>
+  <div class="bsheet-actions">
+    <button class="btn btn-p btn-sm" onclick="closeBSheet()">複製連結</button>
+    <button class="btn btn-s btn-sm" onclick="closeBSheet()">取消</button>
   </div>
 </div>
 
@@ -798,13 +1001,14 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
 
   /* ── 10. Scroll Reveal ── */
   if('IntersectionObserver' in window){
+    var srRoot=document.getElementById('srScroll');
     var srObs=new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if(entry.isIntersecting){
           entry.target.classList.add('visible');
         }
       });
-    },{threshold:0.2});
+    },{root:srRoot,threshold:0.2});
     document.querySelectorAll('[data-sr]').forEach(function(el){srObs.observe(el)});
   } else {
     document.querySelectorAll('[data-sr]').forEach(function(el){el.classList.add('visible')});
@@ -884,6 +1088,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
       piece.style.width=(Math.random()*6+5)+'px';
       piece.style.height=(Math.random()*6+5)+'px';
       piece.style.borderRadius=Math.random()>0.5?'50%':'2px';
+      piece.style.setProperty('--drift',(Math.random()*120-60)+'px');
       piece.style.animation='confettiFall '+(Math.random()*1+0.8).toFixed(2)+'s ease-out '+(Math.random()*0.3).toFixed(2)+'s both';
       confArea.appendChild(piece);
     }
@@ -925,7 +1130,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
     span.style.left=(e.clientX-rect.left-size/2)+'px';
     span.style.top=(e.clientY-rect.top-size/2)+'px';
     this.appendChild(span);
-    setTimeout(function(){span.remove()},600);
+    setTimeout(function(){span.remove()},1100);
   });
 
   /* ── 20. Like Animation ── */
@@ -941,14 +1146,127 @@ body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system
         var p=document.createElement('div');
         p.className='like-particle';
         var rad=deg*Math.PI/180;
-        var dx=Math.cos(rad)*24,dy=Math.sin(rad)*24;
+        var dx=Math.cos(rad)*40,dy=Math.sin(rad)*40;
         p.style.setProperty('--burst-to','translate('+dx.toFixed(0)+'px,'+dy.toFixed(0)+'px)');
         p.style.left='calc(50% - 3px)';p.style.top='calc(50% - 3px)';
-        p.style.animation='particleBurst .5s var(--ease) forwards';
+        p.style.animation='particleBurst 1s var(--ease) forwards';
         likeBtn.appendChild(p);
-        setTimeout(function(){p.remove()},500);
+        setTimeout(function(){p.remove()},1100);
       });
     }
+  });
+  /* ── Tag Filter ── */
+  document.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var filter=btn.getAttribute('data-filter');
+      document.querySelectorAll('.cd[data-tags]').forEach(function(card){
+        if(filter==='all'||card.getAttribute('data-tags').indexOf(filter)!==-1){
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  /* ── 21. Bottom Tab Bar ── */
+  var btabBar=document.getElementById('btabBar'),btabInk=document.getElementById('btabInk'),btabScreen=document.getElementById('btabScreen');
+  var btabLabels={home:'首頁內容',search:'搜尋結果',notify:'通知中心',profile:'個人檔案'};
+  function moveBtabInk(btn){btabInk.style.left=btn.offsetLeft+'px';btabInk.style.width=btn.offsetWidth+'px'}
+  btabBar.querySelectorAll('.btab-item').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btabBar.querySelectorAll('.btab-item').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      btabScreen.textContent=btabLabels[btn.getAttribute('data-btab')]||'';
+      moveBtabInk(btn);
+    });
+  });
+  moveBtabInk(btabBar.querySelector('.btab-item.active'));
+
+  /* ── 22. Pull to Refresh ── */
+  var ptrWrap=document.getElementById('ptrWrap'),ptrSpinner=document.getElementById('ptrSpinner'),ptrList=document.getElementById('ptrList');
+  var ptrY0=null,ptrActive=false;
+  ptrWrap.addEventListener('pointerdown',function(e){ptrY0=e.clientY;ptrActive=true;ptrWrap.setPointerCapture(e.pointerId)});
+  ptrWrap.addEventListener('pointermove',function(e){
+    if(!ptrActive||ptrY0===null)return;
+    var dy=e.clientY-ptrY0;
+    if(dy>30){ptrSpinner.classList.add('show')}
+  });
+  ptrWrap.addEventListener('pointerup',function(){
+    if(ptrSpinner.classList.contains('show')){
+      ptrSpinner.classList.add('spin');
+      ptrList.style.opacity='0.4';
+      setTimeout(function(){
+        ptrSpinner.classList.remove('show','spin');
+        ptrList.style.opacity='1';
+      },1200);
+    }
+    ptrY0=null;ptrActive=false;
+  });
+  ptrWrap.addEventListener('pointercancel',function(){ptrY0=null;ptrActive=false;ptrSpinner.classList.remove('show','spin')});
+
+  /* ── 23. Swipe Actions ── */
+  document.querySelectorAll('.swipe-item').forEach(function(item){
+    var sx=null,moved=false;
+    item.addEventListener('pointerdown',function(e){sx=e.clientX;moved=false;item.setPointerCapture(e.pointerId)});
+    item.addEventListener('pointermove',function(e){
+      if(sx===null)return;
+      var dx=e.clientX-sx;
+      if(dx<-10){moved=true;item.style.transform='translateX('+Math.max(dx,-120)+'px)'}
+    });
+    item.addEventListener('pointerup',function(e){
+      if(sx===null)return;
+      var dx=e.clientX-sx;
+      item.style.transform=dx<-60?'translateX(-120px)':'translateX(0)';
+      sx=null;
+    });
+    item.addEventListener('pointercancel',function(){item.style.transform='translateX(0)';sx=null});
+  });
+
+  /* ── 24. Bottom Sheet ── */
+  var bsBd=document.getElementById('bsheetBackdrop'),bsP=document.getElementById('bsheetPanel');
+  document.getElementById('bsheetOpen').addEventListener('click',function(){bsBd.classList.add('open');bsP.classList.add('open')});
+  window.closeBSheet=function(){bsBd.classList.remove('open');bsP.classList.remove('open')};
+  bsBd.addEventListener('click',closeBSheet);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bsP.classList.contains('open'))closeBSheet()});
+
+  /* ── 25. Navigation Drawer ── */
+  var navdPanel=document.getElementById('navdPanel'),navdOverlay=document.getElementById('navdOverlay'),navdScreen=document.getElementById('navdScreen');
+  var navdLabels={dashboard:'儀表板內容',projects:'專案列表',settings:'設定頁面'};
+  document.getElementById('navdToggle').addEventListener('click',function(){navdPanel.classList.add('open');navdOverlay.classList.add('open')});
+  function closeNavd(){navdPanel.classList.remove('open');navdOverlay.classList.remove('open')}
+  navdOverlay.addEventListener('click',closeNavd);
+  document.querySelectorAll('.navd-link').forEach(function(link){
+    link.addEventListener('click',function(){
+      document.querySelectorAll('.navd-link').forEach(function(l){l.classList.remove('active')});
+      link.classList.add('active');
+      navdScreen.textContent=navdLabels[link.getAttribute('data-navd')]||'';
+      closeNavd();
+    });
+  });
+
+  /* ── 26. Carousel ── */
+  var carTrack=document.getElementById('carouselTrack'),carDots=document.getElementById('carDots');
+  var slides=carTrack.querySelectorAll('.carousel-slide'),carIdx=0;
+  for(var ci=0;ci<slides.length;ci++){
+    var dot=document.createElement('button');
+    dot.className='carousel-dot'+(ci===0?' active':'');
+    dot.setAttribute('data-idx',ci);
+    dot.setAttribute('aria-label','第 '+(ci+1)+' 張');
+    carDots.appendChild(dot);
+  }
+  function goSlide(idx){
+    carIdx=((idx%slides.length)+slides.length)%slides.length;
+    carTrack.style.transform='translateX(-'+carIdx*100+'%)';
+    carDots.querySelectorAll('.carousel-dot').forEach(function(d,i){d.classList.toggle('active',i===carIdx)});
+  }
+  document.getElementById('carPrev').addEventListener('click',function(){goSlide(carIdx-1)});
+  document.getElementById('carNext').addEventListener('click',function(){goSlide(carIdx+1)});
+  carDots.addEventListener('click',function(e){
+    var t=e.target.closest('.carousel-dot');
+    if(t)goSlide(parseInt(t.getAttribute('data-idx'),10));
   });
 })();
 </script>
